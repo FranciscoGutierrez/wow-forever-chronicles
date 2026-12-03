@@ -69,7 +69,9 @@
   Object.entries(info).forEach(([id, d], i) => {
     const section = document.getElementById(id), hero = section.querySelector(".reporthead");
     section.dataset.hero = id;
-    const original = [...section.children].slice(2);
+    const biography = hero.nextElementSibling;
+    const hasBiography = biography?.tagName === "P";
+    const original = [...section.children].slice(2).filter(el => !hasBiography || el !== biography);
     const statsIndex = original.findIndex((el) => el.tagName === "H2");
     const relatedIndex = original.findIndex((el) => el.tagName === "H3" && el.textContent.includes("In the chronicles"));
     const copy = (nodes) => nodes.map((el) => el.outerHTML).join("");
@@ -77,6 +79,18 @@
     const attributes = readSheet(original.slice(statsIndex + 1, relatedIndex), hero, i);
     const holder = document.createElement("div");
     hero.after(holder);
+    if (hasBiography) {
+      const card = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.id = id + "-story-title";
+      heading.innerHTML = '<span lang="en">Character story</span><span lang="es">Historia del personaje</span>';
+      card.setAttribute("aria-labelledby", heading.id);
+      card.style.cssText = "margin:1.2rem 0;padding:clamp(1rem,3vw,2rem);border:1px solid var(--rule);border-inline-start:4px solid var(--gold);border-radius:5px;background:color-mix(in srgb,var(--gold) 6%,transparent)";
+      heading.style.cssText = "font-size:clamp(1.55rem,3vw,2rem);margin:0 0 .6rem";
+      biography.style.cssText = "max-width:76ch;margin:0;line-height:1.65";
+      card.append(heading, biography);
+      holder.before(card);
+    }
     profileData.push({ id, d, holder, overview, attributes, original });
     document.querySelectorAll('.card[href="#' + id + '"]').forEach((card) => {
       card.classList.add("folio");
