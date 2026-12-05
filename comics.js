@@ -3,6 +3,11 @@ const comicStrips = [
   {
     id: 'comic-2026-12-03', folder: '2026-12-03', character: 'Rayven Witherstorm',
     title: ['The Road Can Wait', 'El camino puede esperar'], cover: 4,
+    published: '2026-12-03',
+    synopsis: [
+      "Rayven studies his map at a fork in the road. A tauren knows the way, but a nearby pool catches the rogue’s eye.",
+      "Rayven consulta el mapa en una bifurcación. Un tauren conoce el camino, pero una poza cercana le llama la atención al pícaro."
+    ],
     panels: [
       ['Rayven opens a map beside a tauren at a fork in the road.', 'Rayven abre un mapa junto a un tauren en una bifurcación.'],
       ['The tauren points down the dusty road.', 'El tauren señala el camino polvoriento.'],
@@ -13,6 +18,11 @@ const comicStrips = [
   {
     id: 'comic-2026-12-04', folder: '2026-12-04', character: 'Rosaline Witherstorm',
     title: ['One Stitch', 'Una puntada'], cover: 3,
+    published: '2026-12-04',
+    synopsis: [
+      "Rosaline lays her greatsword in the grass to tend a traveler’s wounded hand. His glove has seen better days, too.",
+      "Rosaline deja el espadón en la hierba para curarle la mano a un viajero. Su guante también ha visto mejores días."
+    ],
     panels: [
       ['Rosaline sets down her greatsword and takes the traveler’s wounded hand.', 'Rosaline deja el espadón en la hierba y toma la mano herida del viajero.'],
       ['Golden light gathers under her fingers. The cut closes.', 'Una luz dorada se concentra bajo sus dedos. El corte se cierra.'],
@@ -23,6 +33,11 @@ const comicStrips = [
   {
     id: 'comic-blue-feather', folder: 'blue-feather', character: 'Rowan Ravenshade',
     title: ['A Blue Feather', 'Una pluma azul'], cover: 1,
+    published: '2026-12-05',
+    synopsis: [
+      "While Rowan laces his boot, a blue jay watches him from a mossy log. For a moment, the hunter has company.",
+      "Mientras Rowan se ata la bota, un arrendajo azul lo observa desde un tronco cubierto de musgo. Por un momento, el cazador tiene compañía."
+    ],
     panels: [
       ['Rowan laces his boot. A jay watches from a mossy log.', 'Rowan se ata la bota. Un arrendajo lo observa desde un tronco cubierto de musgo.'],
       ['The bird takes flight. A blue feather lies beside Rowan’s boot.', 'El ave levanta el vuelo. Una pluma azul queda junto a la bota de Rowan.'],
@@ -33,6 +48,11 @@ const comicStrips = [
   {
     id: 'comic-changing-watch', folder: 'changing-watch', character: 'Aveline Ravenshade',
     title: ['The Morning Watch', 'El relevo'], cover: 2,
+    published: '2026-12-05',
+    synopsis: [
+      "Dawn finds the sentry at the snowy gate, blowing on his hands. Aveline comes out of the kitchen carrying two steaming mugs.",
+      "Amanece en el portón nevado. El centinela se sopla las manos y Aveline sale de la cocina con dos tazas humeantes."
+    ],
     panels: [
       ['An older sentry warms his hands with his breath at the snowy gate.', 'Un centinela se calienta las manos con el aliento junto al portón nevado.'],
       ['Aveline steps out of a warm kitchen carrying two steaming mugs.', 'Aveline sale de la cocina con dos tazas humeantes.'],
@@ -43,6 +63,11 @@ const comicStrips = [
   {
     id: 'comic-lamplight', folder: 'lamplight', character: 'Rayven Witherstorm',
     title: ['By Lamplight', 'A la luz del farol'], cover: 3,
+    published: '2026-12-05',
+    synopsis: [
+      "Dusk catches Rayven with a satchel to mend. Before he can thread a needle, he needs a little light.",
+      "El anochecer sorprende a Rayven con la bolsa por remendar. Antes de enhebrar la aguja, necesita un poco de luz."
+    ],
     panels: [
       ['At dusk Rayven sits down beside his lantern and open satchel.', 'Al caer la tarde, Rayven se sienta junto a su farol y su bolsa abierta.'],
       ['He wipes soot off a glass pane with a rag.', 'Con un trapo limpia el hollín del cristal.'],
@@ -56,6 +81,9 @@ const comicStrips = [
   const main = document.querySelector('main');
   const gallery = document.querySelector('#comics');
   const localized = ([en, es]) => `<span lang="en">${en}</span><span lang="es">${es}</span>`;
+  const dateFormats = ['en-US', 'es-MX'].map(locale =>
+    new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' })
+  );
   const panelPath = (strip, number) => `comics/${strip.folder}/${number}.webp`;
   const covers = comicStrips.map(strip => `
     <a class="comic-cover" href="#${strip.id}">
@@ -83,32 +111,30 @@ const comicStrips = [
     </nav>`;
   }
 
-  const views = [
-    ['compact', ['Compact', 'Compacta']],
-    ['wide', ['Large grid', 'Cuadrícula grande']],
-    ['strip', ['Vertical strip', 'Tira vertical']]
-  ];
-
-  function viewSelector(id) {
-    const options = views.map(([value, label]) =>
-      `<button type="button" data-comic-view="${value}" aria-pressed="${value === 'compact'}" aria-controls="${id}-panels">${localized(label)}</button>`
-    ).join('');
-    return `<div class="comic-views" role="group" aria-labelledby="${id}-view-label">
-      <span id="${id}-view-label">${localized(['View', 'Vista'])}</span>
-      <div class="comic-view-options">${options}</div>
-    </div>`;
-  }
+  // Render through the site's ConfigProvider so the reader follows its theme.
+  window.ComicViewPicker = function ComicViewPicker({ lang }) {
+    const { React, Select, createPortal } = window.ChronicleUI;
+    const [view, setView] = React.useState('compact');
+    const es = lang === 'es';
+    const options = [
+      { value: 'compact', label: es ? 'Compacta' : 'Compact', short: es ? 'Compacta' : 'Compact' },
+      { value: 'wide', label: es ? 'Cuadrícula grande' : 'Large grid', short: es ? 'Amplia' : 'Large grid' },
+      { value: 'strip', label: es ? 'Tira vertical' : 'Vertical strip', short: 'Vertical' }
+    ];
+    function changeView(value) {
+      main.dataset.readerView = value;
+      setView(value);
+    }
+    return Array.from(main.querySelectorAll('.comic-view-picker'), host => createPortal(
+      React.createElement(Select, {
+        'aria-label': es ? 'Vista del cómic' : 'Comic view',
+        size: 'small', value: view, options, optionLabelProp: 'short',
+        popupMatchSelectWidth: false, virtual: false, onChange: changeView
+      }), host, host.id
+    ));
+  };
 
   main.addEventListener('click', event => {
-    const viewButton = event.target.closest('[data-comic-view]');
-    if (viewButton) {
-      const view = viewButton.dataset.comicView;
-      main.dataset.readerView = view;
-      main.querySelectorAll('[data-comic-view]').forEach(option => {
-        option.setAttribute('aria-pressed', String(option.dataset.comicView === view));
-      });
-      return;
-    }
     const button = event.target.closest('[data-random-from]');
     if (!button) return;
     const otherStrips = comicStrips.filter((strip, index) => index !== Number(button.dataset.randomFrom));
@@ -124,13 +150,21 @@ const comicStrips = [
     const frames = strip.panels.map(([en, es], i) => `
       <img width="623" height="623" loading="lazy" decoding="async" src="${panelPath(strip, i + 1)}"
            alt="${en}" data-comic-en="${en}" data-comic-es="${es}">`).join('');
+    const date = new Date(strip.published + 'T00:00:00Z');
     section.innerHTML = `<article class="silent-strip">
       <h1>${localized(strip.title)}</h1>
-      <p class="comic-byline"><a href="#${strip.character.split(' ')[0].toLowerCase()}">${strip.character}</a>
-        <span aria-hidden="true">·</span> <a href="#comics">${localized(['Comic archive', 'Archivo de cómics'])}</a></p>
+      <div class="comic-byline"><a href="#${strip.character.split(' ')[0].toLowerCase()}">${strip.character}</a>
+        <span aria-hidden="true">·</span> <a href="#comics">${localized(['Comic archive', 'Archivo de cómics'])}</a>
+        <div class="comic-view-picker" id="${strip.id}-view"></div>
+      </div>
       ${navigation(index, 'top')}
-      ${viewSelector(strip.id)}
       <div class="comic-panels" id="${strip.id}-panels">${frames}</div>
+      <div class="comic-note">
+        <p>${localized(strip.synopsis)}</p>
+        <div class="comic-date">${localized(['Published', 'Publicado el'])}
+          <time datetime="${strip.published}">${localized(dateFormats.map(format => format.format(date)))}</time>
+        </div>
+      </div>
       ${navigation(index, 'bottom')}
     </article>`;
     main.append(section);
