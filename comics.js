@@ -83,7 +83,32 @@ const comicStrips = [
     </nav>`;
   }
 
+  const views = [
+    ['compact', ['Compact', 'Compacta']],
+    ['wide', ['Large grid', 'Cuadrícula grande']],
+    ['strip', ['Vertical strip', 'Tira vertical']]
+  ];
+
+  function viewSelector(id) {
+    const options = views.map(([value, label]) =>
+      `<button type="button" data-comic-view="${value}" aria-pressed="${value === 'compact'}" aria-controls="${id}-panels">${localized(label)}</button>`
+    ).join('');
+    return `<div class="comic-views" role="group" aria-labelledby="${id}-view-label">
+      <span id="${id}-view-label">${localized(['View', 'Vista'])}</span>
+      <div class="comic-view-options">${options}</div>
+    </div>`;
+  }
+
   main.addEventListener('click', event => {
+    const viewButton = event.target.closest('[data-comic-view]');
+    if (viewButton) {
+      const view = viewButton.dataset.comicView;
+      main.dataset.readerView = view;
+      main.querySelectorAll('[data-comic-view]').forEach(option => {
+        option.setAttribute('aria-pressed', String(option.dataset.comicView === view));
+      });
+      return;
+    }
     const button = event.target.closest('[data-random-from]');
     if (!button) return;
     const otherStrips = comicStrips.filter((strip, index) => index !== Number(button.dataset.randomFrom));
@@ -104,7 +129,8 @@ const comicStrips = [
       <p class="comic-byline"><a href="#${strip.character.split(' ')[0].toLowerCase()}">${strip.character}</a>
         <span aria-hidden="true">·</span> <a href="#comics">${localized(['Comic archive', 'Archivo de cómics'])}</a></p>
       ${navigation(index, 'top')}
-      <div class="comic-panels">${frames}</div>
+      ${viewSelector(strip.id)}
+      <div class="comic-panels" id="${strip.id}-panels">${frames}</div>
       ${navigation(index, 'bottom')}
     </article>`;
     main.append(section);
