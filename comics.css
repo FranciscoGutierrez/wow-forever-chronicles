@@ -1,0 +1,17 @@
+#comics { padding-bottom: 4rem }
+#comics h1 { margin: .25em 0 .55em }
+.comic-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.25rem }
+.comic-cover { display: block; text-decoration: none }
+.comic-cover img, .comic-panels img { display: block; width: 100%; height: auto }
+.comic-cover h2 { margin: .4em 0 .1em; font-size: clamp(1.5rem, 3vw, 2.2rem) }
+.comic-cover p { margin: 0 }
+.silent-strip { max-width: 920px; margin: .8rem auto 3rem }
+.silent-strip h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); margin-bottom: .1em }
+.silent-strip .sub { margin: 0 0 1.4rem }
+.comic-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem }
+.comic-turn { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1rem }
+.comic-turn a:last-child { margin-inline-start: auto }
+@media (max-width: 720px) {
+  .comic-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .8rem }
+  .comic-panels { grid-template-columns: minmax(0, 1fr) }
+}
