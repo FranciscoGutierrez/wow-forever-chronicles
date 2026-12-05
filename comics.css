@@ -41,3 +41,14 @@ main[data-reader-view=strip] .comic-panels { width: 100%; grid-template-columns:
   .comic-turn { gap: 2px; padding-inline: 2px }
   .comic-turn > :is(a, button, .unavailable) { padding-inline: .2em; font-size: .77rem }
 }
+
+.comic-blog { width: min(100%, 660px); margin: 0 auto 3rem; padding: 1.4rem 0 0; border-top: 1px solid var(--rule) }
+.comic-blog h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3vw, 2.15rem) }
+.comic-blog article { padding-block: 1rem; border-top: 1px solid var(--rule) }
+.comic-blog h3 { margin: .2em 0; font-size: clamp(1.35rem, 2.6vw, 1.7rem) }
+.comic-blog h3 a { text-decoration-thickness: 1px; text-underline-offset: .16em }
+.comic-blog p { margin: .5em 0 0; line-height: 1.55 }
+.back-to-comic { display: inline-block; margin-inline-end: 1rem }
+@media (max-width: 720px) {
+  .comic-blog { padding-inline: 1rem }
+}

@@ -170,6 +170,45 @@ const comicStrips = [
     main.append(section);
   });
 
+  // Use the Chronicles index for editorial order and the articles for their excerpts.
+  const blog = document.createElement('section');
+  blog.className = 'comic-blog';
+  blog.hidden = true;
+  blog.setAttribute('aria-labelledby', 'comic-blog-title');
+  const stories = Array.from(document.querySelectorAll('#chronicles > a[href^="#"]')).flatMap(link => {
+    const article = document.getElementById(link.hash.slice(1))?.querySelector('.reading');
+    if (!article) return [];
+    const title = article.querySelector('h1').innerHTML;
+    const details = article.querySelector('.label')?.innerHTML;
+    const excerpt = article.querySelector('p:not(.label)')?.innerHTML;
+    return [`<article>
+      ${details ? `<div class="sub">${details}</div>` : ''}
+      <h3><a href="${link.hash}" data-story="${link.hash}">${title}</a></h3>
+      ${excerpt ? `<p>${excerpt}</p>` : ''}
+    </article>`];
+  });
+  blog.innerHTML = `<h2 id="comic-blog-title">${localized(['From the blog', 'Entradas del blog'])}</h2>${stories.join('')}`;
+  main.append(blog);
+
+  const backToComic = document.createElement('a');
+  backToComic.className = 'back-to-comic';
+  backToComic.innerHTML = localized(['← Back to comic', '← Volver al cómic']);
+  window.updateComicBlog = page => {
+    blog.hidden = !page.classList.contains('comic-page') || !stories.length;
+    if (!blog.hidden) {
+      blog.querySelectorAll('[data-story]').forEach(link => {
+        link.href = `${link.dataset.story}?from=${page.id}`;
+      });
+    }
+    backToComic.remove();
+    const source = new URLSearchParams(location.hash.split('?')[1]).get('from');
+    const reading = page.querySelector('.reading');
+    if (reading && comicStrips.some(strip => strip.id === source)) {
+      backToComic.href = '#' + source;
+      reading.prepend(backToComic);
+    }
+  };
+
   window.setComicLanguage = lang => {
     document.querySelectorAll('.comic-turn').forEach(nav => {
       nav.setAttribute('aria-label', lang === 'es' ? nav.dataset.navEs : nav.dataset.navEn);
