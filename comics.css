@@ -5,13 +5,29 @@
 .comic-cover img, .comic-panels img { display: block; width: 100%; height: auto }
 .comic-cover h2 { margin: .4em 0 .1em; font-size: clamp(1.5rem, 3vw, 2.2rem) }
 .comic-cover p { margin: 0 }
-.silent-strip { max-width: 920px; margin: .8rem auto 3rem }
-.silent-strip h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); margin-bottom: .1em }
-.silent-strip .sub { margin: 0 0 1.4rem }
-.comic-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem }
-.comic-turn { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1rem }
-.comic-turn a:last-child { margin-inline-start: auto }
+.comic-page { padding-block: clamp(.75rem, 2vw, 1.5rem) 2rem }
+.silent-strip { width: min(100%, 623px); margin: 0 auto; text-align: center }
+.silent-strip h1 { margin: .2em 0; font-size: clamp(2.1rem, 5vw, 3.4rem); text-wrap: balance }
+.comic-byline { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 .5em; margin: 0; font: .85rem/1.5 system-ui, sans-serif; color: var(--muted) }
+.comic-byline a { text-decoration-thickness: 1px }
+.comic-panels { display: grid; gap: clamp(4px, 1vw, 10px) }
+.comic-turn { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: .3rem; margin: .9rem 0; width: 100% }
+.comic-turn > :is(a, button, .unavailable) {
+  display: inline-grid; place-items: center; min-height: 44px; padding: .25em .8em;
+  border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--paper);
+  font: 600 .85rem/1.2 system-ui, sans-serif; text-decoration: none;
+}
+.comic-turn button { color: var(--gold) }
+.comic-turn :is(a, button):hover { border-color: var(--gold); color: var(--gold) }
+.comic-turn .unavailable, .comic-turn button:disabled { opacity: .46 }
 @media (max-width: 720px) {
   .comic-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .8rem }
-  .comic-panels { grid-template-columns: minmax(0, 1fr) }
+  main:has(.comic-page:not([hidden])) { padding-inline: 0 }
+  .comic-byline, .silent-strip h1 { padding-inline: .5rem }
+  .comic-turn { gap: .2rem; padding-inline: .25rem; margin: .7rem 0 }
+  .comic-turn > :is(a, button, .unavailable) { padding-inline: clamp(.3rem, 1.35vw, .65rem); font-size: .8rem }
+}
+@media (max-width: 359px) {
+  .comic-turn { gap: 2px; padding-inline: 2px }
+  .comic-turn > :is(a, button, .unavailable) { padding-inline: .2em; font-size: .77rem }
 }

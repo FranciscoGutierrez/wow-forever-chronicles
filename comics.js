@@ -56,7 +56,6 @@ const comicStrips = [
   const main = document.querySelector('main');
   const gallery = document.querySelector('#comics');
   const localized = ([en, es]) => `<span lang="en">${en}</span><span lang="es">${es}</span>`;
-  const link = (id, label) => `<a href="#${id}">${localized(label)}</a>`;
   const panelPath = (strip, number) => `comics/${strip.folder}/${number}.webp`;
   const covers = comicStrips.map(strip => `
     <a class="comic-cover" href="#${strip.id}">
@@ -65,28 +64,56 @@ const comicStrips = [
     </a>`).join('');
   gallery.innerHTML = `<h1>${localized(['Comics', 'Cómics'])}</h1><div class="comic-shelf">${covers}</div>`;
 
+  function turnLink(strip, label) {
+    const text = localized(label);
+    return strip ? `<a href="#${strip.id}">${text}</a>` : `<span class="unavailable" aria-disabled="true">${text}</span>`;
+  }
+
+  function navigation(index, position) {
+    const last = comicStrips.length - 1;
+    const name = position === 'top'
+      ? ['Episode navigation', 'Navegación de episodios']
+      : ['Episode navigation after the strip', 'Navegación al final de la tira'];
+    return `<nav class="comic-turn" aria-label="${name[0]}" data-nav-en="${name[0]}" data-nav-es="${name[1]}">
+      ${turnLink(index > 0 && comicStrips[0], ['First', 'Primero'])}
+      ${turnLink(comicStrips[index - 1], ['Previous', 'Anterior'])}
+      <button type="button" data-random-from="${index}" ${last === 0 ? 'disabled' : ''}>${localized(['Random', 'Al azar'])}</button>
+      ${turnLink(comicStrips[index + 1], ['Next', 'Siguiente'])}
+      ${turnLink(index < last && comicStrips[last], ['Latest', 'Último'])}
+    </nav>`;
+  }
+
+  main.addEventListener('click', event => {
+    const button = event.target.closest('[data-random-from]');
+    if (!button) return;
+    const otherStrips = comicStrips.filter((strip, index) => index !== Number(button.dataset.randomFrom));
+    const choice = otherStrips[Math.floor(Math.random() * otherStrips.length)];
+    if (choice) location.hash = choice.id;
+  });
+
   comicStrips.forEach((strip, index) => {
     const section = document.createElement('section');
-    section.className = 'page';
+    section.className = 'page comic-page';
     section.id = strip.id;
     section.hidden = true;
     const frames = strip.panels.map(([en, es], i) => `
       <img width="623" height="623" loading="lazy" decoding="async" src="${panelPath(strip, i + 1)}"
            alt="${en}" data-comic-en="${en}" data-comic-es="${es}">`).join('');
-    const previous = comicStrips[index - 1];
-    const next = comicStrips[index + 1];
     section.innerHTML = `<article class="silent-strip">
-      ${link('comics', ['← All comics', '← Todos los cómics'])}
       <h1>${localized(strip.title)}</h1>
-      <p class="sub"><a href="#${strip.character.split(' ')[0].toLowerCase()}">${strip.character}</a></p>
+      <p class="comic-byline"><a href="#${strip.character.split(' ')[0].toLowerCase()}">${strip.character}</a>
+        <span aria-hidden="true">·</span> <a href="#comics">${localized(['Comic archive', 'Archivo de cómics'])}</a></p>
+      ${navigation(index, 'top')}
       <div class="comic-panels">${frames}</div>
-      <div class="comic-turn">${previous ? link(previous.id, previous.title.map(t => '← ' + t)) : ''}
-      ${next ? link(next.id, next.title.map(t => t + ' →')) : link('comics', ['All comics →', 'Todos los cómics →'])}</div>
+      ${navigation(index, 'bottom')}
     </article>`;
     main.append(section);
   });
 
   window.setComicLanguage = lang => {
+    document.querySelectorAll('.comic-turn').forEach(nav => {
+      nav.setAttribute('aria-label', lang === 'es' ? nav.dataset.navEs : nav.dataset.navEn);
+    });
     document.querySelectorAll('[data-comic-en]').forEach(img => {
       img.alt = lang === 'es' ? img.dataset.comicEs : img.dataset.comicEn;
     });
