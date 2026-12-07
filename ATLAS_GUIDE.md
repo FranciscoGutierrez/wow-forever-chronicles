@@ -8,7 +8,7 @@ Draft for Frank's review. No merge or publication without explicit approval. No 
 - Review provenance, translation, canon, visual coherence, links, and geographic accuracy with Frank before publishing. Do not assign Aveline a camp location without evidence. Do not record future destinations as visits.
 
 ## Cartography
-Public preview uses Classic game map images referenced from Wowcalc (Azeroth, Eastern Kingdoms and Kalimdor), with attribution to Blizzard Entertainment. Image URLs are external and may become unavailable; confirm permission and stable local assets before final release. Locations use percent positions estimated visually on the respective continent image, not in-game coordinates. No exact position is claimed. The world overview opens each continent; individual pins select its recorded memories. Verify each coordinate against Forever game geography before treating it as canonical.
+The public preview v0.3 uses verified external Forever terrain reference images from Azeroth Tools and an archival 2004 world overview from Legacy of Warcraft. Pin positions use continent percentages based on published Forever landmarks or approximate regional positions. Do not treat them as exact visit coordinates. Third-party images are attributed to Blizzard Entertainment; permission and stable local storage remain pending. If the external image fails, the location list remains available. Validate in an actual browser before marking the atlas complete.
 
 ## Review
 Check filters, keyboard navigation, zoom/reset, mobile layout, English/Spanish, all site themes and deep links. Verify each draft event against its source. Existing site and comics must remain unchanged on main until approved.
