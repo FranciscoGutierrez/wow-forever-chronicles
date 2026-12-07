@@ -1,0 +1,145 @@
+[
+  {
+    "id": "elwynn",
+    "name": "Elwynn Forest",
+    "continent": "ek",
+    "zone": "Elwynn Forest",
+    "type": "zone",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "loch-modan",
+    "name": "Loch Modan",
+    "continent": "ek",
+    "zone": "Loch Modan",
+    "type": "zone",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "duskwood",
+    "name": "Duskwood",
+    "continent": "ek",
+    "zone": "Duskwood",
+    "type": "zone",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "deadmines",
+    "name": "The Deadmines",
+    "continent": "ek",
+    "zone": "Westfall",
+    "type": "dungeon",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "stockades",
+    "name": "The Stockade",
+    "continent": "ek",
+    "zone": "Stormwind City",
+    "type": "dungeon",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "tirisfal",
+    "name": "Tirisfal Glades",
+    "continent": "ek",
+    "zone": "Tirisfal Glades",
+    "type": "zone",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "silverpine",
+    "name": "Silverpine Forest",
+    "continent": "ek",
+    "zone": "Silverpine Forest",
+    "type": "zone",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "hillsbrad",
+    "name": "Hillsbrad Foothills",
+    "continent": "ek",
+    "zone": "Hillsbrad Foothills",
+    "type": "zone",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "undercity",
+    "name": "Undercity",
+    "continent": "ek",
+    "zone": "Tirisfal Glades",
+    "type": "city",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": "tirisfal"
+  },
+  {
+    "id": "sepulcher",
+    "name": "The Sepulcher",
+    "continent": "ek",
+    "zone": "Silverpine Forest",
+    "type": "settlement",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": "silverpine"
+  },
+  {
+    "id": "forgotten-pools",
+    "name": "The Forgotten Pools",
+    "continent": "kal",
+    "zone": "The Barrens",
+    "type": "landmark",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "thunder-bluff",
+    "name": "Thunder Bluff",
+    "continent": "kal",
+    "zone": "Mulgore",
+    "type": "city",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  },
+  {
+    "id": "ragefire-chasm",
+    "name": "Ragefire Chasm",
+    "continent": "kal",
+    "zone": "Orgrimmar",
+    "type": "dungeon",
+    "coordinates": null,
+    "precision": "unverified",
+    "source": "Classic geographic region; map alignment pending",
+    "parentId": null
+  }
+]
