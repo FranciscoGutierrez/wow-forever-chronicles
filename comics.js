@@ -74,6 +74,21 @@ const comicStrips = [
       ['Rayven lights the wick. A little flame glows behind the glass.', 'Rayven enciende la mecha. La llama brilla detrás del cristal.'],
       ['By the light of the lantern, he mends his satchel.', 'A la luz del farol, se pone a remendar la bolsa.']
     ]
+  },
+  {
+    id: 'comic-2026-12-06', folder: '2026-12-06', character: 'Aveline Ravenshade',
+    title: ['A Change in the Wind', 'Cambio de viento'], cover: 1,
+    published: '2026-12-06',
+    synopsis: [
+      'At camp, two soldiers find a dry spot behind Aveline’s shield. Then the rain starts coming from the other side.',
+      'En el campamento, dos soldados encuentran un rincón seco detrás del escudo de Aveline. Entonces empieza a llover del otro lado.'
+    ],
+    panels: [
+      ['Aveline rests the rim of her shield in the mud as rain slants across the tents.', 'Aveline apoya el canto del escudo en el barro mientras la lluvia cae de lado sobre las tiendas.'],
+      ['Two soldiers crouch beside Aveline under the tilted shield.', 'Dos soldados se agachan junto a Aveline bajo el escudo inclinado.'],
+      ['Rain strikes her other cheek. Aveline plants her feet and turns the shield with both hands.', 'La lluvia le pega en la otra mejilla. Aveline afirma los pies y gira el escudo con ambas manos.'],
+      ['A whole line of soldiers crouches behind the shield. Aveline looks back over her shoulder and smiles.', 'Toda una fila de soldados se acomoda detrás del escudo. Aveline mira por encima del hombro y sonríe.']
+    ]
   }
 ];
 
