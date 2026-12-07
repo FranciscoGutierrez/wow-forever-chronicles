@@ -5,9 +5,14 @@
     "continent": "ek",
     "zone": "Elwynn Forest",
     "type": "zone",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 46,
+      "y": 70,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -16,9 +21,14 @@
     "continent": "ek",
     "zone": "Loch Modan",
     "type": "zone",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 56,
+      "y": 54,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -27,9 +37,14 @@
     "continent": "ek",
     "zone": "Duskwood",
     "type": "zone",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 47.5,
+      "y": 77.5,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -38,9 +53,14 @@
     "continent": "ek",
     "zone": "Westfall",
     "type": "dungeon",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 41,
+      "y": 79,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -49,9 +69,14 @@
     "continent": "ek",
     "zone": "Stormwind City",
     "type": "dungeon",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 41.5,
+      "y": 66.5,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -60,9 +85,14 @@
     "continent": "ek",
     "zone": "Tirisfal Glades",
     "type": "zone",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 43,
+      "y": 22,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -71,9 +101,14 @@
     "continent": "ek",
     "zone": "Silverpine Forest",
     "type": "zone",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 40.3,
+      "y": 33,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -82,9 +117,14 @@
     "continent": "ek",
     "zone": "Hillsbrad Foothills",
     "type": "zone",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 46,
+      "y": 36,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": null
   },
   {
@@ -93,9 +133,14 @@
     "continent": "ek",
     "zone": "Tirisfal Glades",
     "type": "city",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 44,
+      "y": 27,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": "tirisfal"
   },
   {
@@ -104,9 +149,14 @@
     "continent": "ek",
     "zone": "Silverpine Forest",
     "type": "settlement",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "ek",
+      "x": 40.1,
+      "y": 38,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/eastern-kingdoms",
     "parentId": "silverpine"
   },
   {
@@ -115,9 +165,14 @@
     "continent": "kal",
     "zone": "The Barrens",
     "type": "landmark",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "kal",
+      "x": 51,
+      "y": 49,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/kalimdor",
     "parentId": null
   },
   {
@@ -126,9 +181,14 @@
     "continent": "kal",
     "zone": "Mulgore",
     "type": "city",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "kal",
+      "x": 46,
+      "y": 59,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/kalimdor",
     "parentId": null
   },
   {
@@ -137,9 +197,14 @@
     "continent": "kal",
     "zone": "Orgrimmar",
     "type": "dungeon",
-    "coordinates": null,
-    "precision": "unverified",
-    "source": "Classic geographic region; map alignment pending",
+    "coordinates": {
+      "map": "kal",
+      "x": 59.2,
+      "y": 42,
+      "unit": "percent"
+    },
+    "precision": "approximate visual region",
+    "source": "https://wowcalc.net/en/classic/map/kalimdor",
     "parentId": null
   }
 ]
