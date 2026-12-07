@@ -1,0 +1,369 @@
+[
+  {
+    "id": "rowan-elwynn",
+    "locationId": "elwynn",
+    "characters": [
+      "rowan"
+    ],
+    "date": null,
+    "level": null,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Elwynn",
+      "es": "Elwynn"
+    },
+    "summary": {
+      "en": "Recorded journey through Elwynn.",
+      "es": "Ruta registrada por Elwynn."
+    },
+    "relatedContent": [
+      "#rowan"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rowan-loch",
+    "locationId": "loch-modan",
+    "characters": [
+      "rowan"
+    ],
+    "date": null,
+    "level": null,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Loch Modan",
+      "es": "Loch Modan"
+    },
+    "summary": {
+      "en": "Continued his journey through Loch Modan.",
+      "es": "Continuó su recorrido por Loch Modan."
+    },
+    "relatedContent": [
+      "#rowan"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rowan-dusk",
+    "locationId": "duskwood",
+    "characters": [
+      "rowan"
+    ],
+    "date": "2026-11-25",
+    "level": 25,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Ghostfang returns",
+      "es": "El regreso de Ghostfang"
+    },
+    "summary": {
+      "en": "Reached level 25, unlocked Trueshot and called Ghostfang again.",
+      "es": "Llegó al nivel 25, desbloqueó Trueshot y volvió a llamar a Ghostfang."
+    },
+    "relatedContent": [
+      "#rowan",
+      "#journal"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rowan-deadmines",
+    "locationId": "deadmines",
+    "characters": [
+      "rowan"
+    ],
+    "date": null,
+    "level": null,
+    "category": "dungeon",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "The Deadmines",
+      "es": "Las Minas de la Muerte"
+    },
+    "summary": {
+      "en": "Dungeon recorded in his character profile.",
+      "es": "Mazmorra registrada en su ficha."
+    },
+    "relatedContent": [
+      "#rowan"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rowan-stockades",
+    "locationId": "stockades",
+    "characters": [
+      "rowan"
+    ],
+    "date": null,
+    "level": null,
+    "category": "dungeon",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "The Stockade",
+      "es": "Las Mazmorras"
+    },
+    "summary": {
+      "en": "Dungeon recorded in his character profile.",
+      "es": "Mazmorra registrada en su ficha."
+    },
+    "relatedContent": [
+      "#rowan"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rosaline-tirisfal",
+    "locationId": "tirisfal",
+    "characters": [
+      "rosaline"
+    ],
+    "date": null,
+    "level": null,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Through Tirisfal",
+      "es": "Por Tirisfal"
+    },
+    "summary": {
+      "en": "Tirisfal is part of her recorded journey.",
+      "es": "Tirisfal forma parte de su ruta registrada."
+    },
+    "relatedContent": [
+      "#rosaline"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rosaline-silverpine",
+    "locationId": "silverpine",
+    "characters": [
+      "rosaline"
+    ],
+    "date": null,
+    "level": null,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Silverpine",
+      "es": "Silverpine"
+    },
+    "summary": {
+      "en": "Continued through Silverpine Forest.",
+      "es": "Continuó por el bosque de Silverpine."
+    },
+    "relatedContent": [
+      "#rosaline"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rosaline-hillsbrad",
+    "locationId": "hillsbrad",
+    "characters": [
+      "rosaline"
+    ],
+    "date": "2026-11-29",
+    "level": 23,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Hillsbrad at level 23",
+      "es": "Hillsbrad al nivel 23"
+    },
+    "summary": {
+      "en": "Recorded 239 attack power at level 23.",
+      "es": "Registró 239 de poder de ataque al nivel 23."
+    },
+    "relatedContent": [
+      "#rosaline",
+      "#journal"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rayven-undercity",
+    "locationId": "undercity",
+    "characters": [
+      "rayven"
+    ],
+    "date": null,
+    "level": null,
+    "category": "travel",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Leaving Undercity",
+      "es": "Salida de Undercity"
+    },
+    "summary": {
+      "en": "Set out from Undercity towards Thunder Bluff.",
+      "es": "Partió de Undercity rumbo a Thunder Bluff."
+    },
+    "relatedContent": [
+      "#rayven",
+      "#the-forgotten-pools"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rayven-pools",
+    "locationId": "forgotten-pools",
+    "characters": [
+      "rayven"
+    ],
+    "date": "2026-12-03",
+    "level": 15,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "The road can wait",
+      "es": "El camino puede esperar"
+    },
+    "summary": {
+      "en": "Stopped at the Forgotten Pools at level 15.",
+      "es": "Se detuvo en The Forgotten Pools al nivel 15."
+    },
+    "relatedContent": [
+      "#rayven",
+      "#journal",
+      "#the-forgotten-pools",
+      "#comic-2026-12-03"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rayven-thunder",
+    "locationId": "thunder-bluff",
+    "characters": [
+      "rayven"
+    ],
+    "date": null,
+    "level": null,
+    "category": "quest",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "A stop in Thunder Bluff",
+      "es": "Una parada en Thunder Bluff"
+    },
+    "summary": {
+      "en": "Picked up quests before Ragefire Chasm.",
+      "es": "Recogió misiones antes de Ragefire Chasm."
+    },
+    "relatedContent": [
+      "#rayven"
+    ],
+    "source": "Player conversation"
+  },
+  {
+    "id": "rayven-ragefire",
+    "locationId": "ragefire-chasm",
+    "characters": [
+      "rayven"
+    ],
+    "date": null,
+    "level": null,
+    "category": "dungeon",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Ragefire Chasm",
+      "es": "Ragefire Chasm"
+    },
+    "summary": {
+      "en": "Completed the dungeon, as reported by the player.",
+      "es": "Completó la mazmorra, según el jugador."
+    },
+    "relatedContent": [
+      "#rayven"
+    ],
+    "source": "Player conversation"
+  },
+  {
+    "id": "rayven-sepulcher",
+    "locationId": "sepulcher",
+    "characters": [
+      "rayven"
+    ],
+    "date": "2026-12-06",
+    "level": 19,
+    "category": "travel",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Back at The Sepulcher",
+      "es": "De vuelta en The Sepulcher"
+    },
+    "summary": {
+      "en": "Last recorded at The Sepulcher at level 19.",
+      "es": "Último avistamiento registrado en The Sepulcher al nivel 19."
+    },
+    "relatedContent": [
+      "#rayven"
+    ],
+    "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rayven-delilah",
+    "locationId": "silverpine",
+    "characters": [
+      "rayven"
+    ],
+    "date": null,
+    "level": null,
+    "category": "item",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "For Delilah",
+      "es": "For Delilah"
+    },
+    "summary": {
+      "en": "Recovered the ring For Delilah; exact location and date not recorded.",
+      "es": "Recuperó el anillo For Delilah; lugar exacto y fecha sin registrar."
+    },
+    "relatedContent": [
+      "#rayven"
+    ],
+    "source": "Player conversation"
+  },
+  {
+    "id": "aveline-25",
+    "locationId": null,
+    "characters": [
+      "aveline"
+    ],
+    "date": "2026-11-17",
+    "level": 25,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Holding the line",
+      "es": "Mantener la línea"
+    },
+    "summary": {
+      "en": "Reached level 25 with her Protection build. Location unknown.",
+      "es": "Llegó al nivel 25 con su build de Protección. Lugar desconocido."
+    },
+    "relatedContent": [
+      "#aveline",
+      "#journal"
+    ],
+    "source": "Existing character profile / adventure log"
+  }
+]
