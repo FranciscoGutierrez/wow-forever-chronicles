@@ -387,8 +387,35 @@
     },
     "relatedContent": [
       "#rayven",
-      "#journal"
+      "#journal",
+      "#beneath-the-shadows-of-silverpine"
     ],
     "source": "Player conversation, 2026-12-07"
+  },
+  {
+    "id": "rayven-level21-2026-12-07",
+    "locationId": "silverpine",
+    "characters": [
+      "rayven"
+    ],
+    "date": "2026-12-07",
+    "level": 21,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Level 21 at Beren's Peril",
+      "es": "Nivel 21 en Beren's Peril"
+    },
+    "summary": {
+      "en": "Reached level 21 during the Beren's Peril expedition. The cave is represented by the Silverpine Forest regional pin.",
+      "es": "Alcanzó el nivel 21 durante la expedición a Beren's Peril. La cueva se representa mediante el pin regional de Silverpine Forest."
+    },
+    "relatedContent": [
+      "#rayven",
+      "#journal",
+      "#beneath-the-shadows-of-silverpine"
+    ],
+    "source": "Player confirmation, 2026-12-07"
   }
 ]
