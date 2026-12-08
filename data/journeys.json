@@ -365,5 +365,30 @@
       "#journal"
     ],
     "source": "Existing character profile / adventure log"
+  },
+  {
+    "id": "rayven-berens-peril-2026-12-07",
+    "locationId": "silverpine",
+    "characters": [
+      "rayven"
+    ],
+    "date": "2026-12-07",
+    "level": 20,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "draft",
+    "title": {
+      "en": "Beren's Peril",
+      "es": "Beren's Peril"
+    },
+    "summary": {
+      "en": "Defeating Ravenclaw Guardians inside Beren's Peril, nearing level 21. Shown at the Silverpine Forest regional pin; exact cave pin pending.",
+      "es": "Elimina Ravenclaw Guardians dentro de Beren's Peril, a punto de llegar al nivel 21. Se muestra en el pin regional de Silverpine Forest; falta ubicar el pin exacto de la cueva."
+    },
+    "relatedContent": [
+      "#rayven",
+      "#journal"
+    ],
+    "source": "Player conversation, 2026-12-07"
   }
 ]
