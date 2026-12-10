@@ -89,6 +89,18 @@ const comicStrips = [
       ['Rain strikes her other cheek. Aveline plants her feet and turns the shield with both hands.', 'La lluvia le pega en la otra mejilla. Aveline afirma los pies y gira el escudo con ambas manos.'],
       ['A whole line of soldiers crouches behind the shield. Aveline looks back over her shoulder and smiles.', 'Toda una fila de soldados se acomoda detrás del escudo. Aveline mira por encima del hombro y sonríe.']
     ]
+  },
+  {
+    id: 'comic-98-chests', folder: '98-chests', character: 'Rayven Witherstorm',
+    title: ['98 Chests Later', '98 cofres después'], cover: 1,
+    published: '2026-12-09',
+    synopsis: [
+      'When you want to learn poisons, but Azeroth makes you study locksmithing first. Lockpicking: 2 / 100.',
+      'Cuando quieres aprender a envenenar tus dagas, pero Azeroth te obliga a estudiar cerrajería. Lockpicking: 2 / 100.'
+    ],
+    panels: [
+      ['Rayven picks a lock in a pirate ship hold near Ratchet, surrounded by a mountain of chests.', 'Rayven fuerza una cerradura en la bodega de un barco pirata cerca de Ratchet, rodeado por una montaña de cofres.']
+    ]
   }
 ];
 
@@ -173,7 +185,7 @@ const comicStrips = [
         <div class="comic-view-picker" id="${strip.id}-view"></div>
       </div>
       ${navigation(index, 'top')}
-      <div class="comic-panels" id="${strip.id}-panels">${frames}</div>
+      <div class="comic-panels" ${strip.panels.length === 1 ? 'style="grid-template-columns:minmax(0,1fr);max-width:623px;margin-inline:auto"' : ''} id="${strip.id}-panels">${frames}</div>
       <div class="comic-note">
         <p>${localized(strip.synopsis)}</p>
         <div class="comic-date">${localized(['Published', 'Publicado el'])}
