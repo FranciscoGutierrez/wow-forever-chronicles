@@ -10,9 +10,14 @@
 .silent-strip h1 { margin: .2em 0; font-size: clamp(2.1rem, 5vw, 3.4rem); text-wrap: balance }
 .comic-byline { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .2rem .5em; margin: 0; font: .85rem/1.5 system-ui, sans-serif; color: var(--muted) }
 .comic-byline a { text-decoration-thickness: 1px }
-.comic-view-picker .ant-select { width: 6rem; text-align: start }
-@media (pointer: coarse) {
-  .comic-view-picker .ant-select { min-height: 32px }
+.comic-size-link {
+  padding: 0 .2em;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 .comic-panels { display: grid; grid-template-columns: minmax(0, 1fr); width: min(76%, 320px); margin-inline: auto }
 main[data-reader-view=wide] .comic-panels { width: calc(100% - 16px); max-width: 623px }

@@ -124,39 +124,29 @@ const comicStrips = [
     return strip ? `<a href="#${strip.id}">${text}</a>` : `<span class="unavailable" aria-disabled="true">${text}</span>`;
   }
 
-  function navigation(index, position) {
-    const last = comicStrips.length - 1;
-    const name = position === 'top'
-      ? ['Episode navigation', 'Navegación de episodios']
-      : ['Episode navigation after the strip', 'Navegación al final de la tira'];
-    return `<nav class="comic-turn" aria-label="${name[0]}" data-nav-en="${name[0]}" data-nav-es="${name[1]}">
-      ${turnLink(index > 0 && comicStrips[0], ['First', 'Primero'])}
+  function navigation(index) {
+    return `<nav class="comic-turn" aria-label="Episode navigation" data-nav-en="Episode navigation" data-nav-es="Navegación de episodios">
       ${turnLink(comicStrips[index - 1], ['Previous', 'Anterior'])}
-      <button type="button" data-random-from="${index}" ${last === 0 ? 'disabled' : ''}>${localized(['Random', 'Al azar'])}</button>
+      <button type="button" data-random-from="${index}" ${comicStrips.length === 1 ? 'disabled' : ''}>${localized(['Random', 'Al azar'])}</button>
       ${turnLink(comicStrips[index + 1], ['Next', 'Siguiente'])}
-      ${turnLink(index < last && comicStrips[last], ['Latest', 'Último'])}
     </nav>`;
   }
 
-  // Render through the site's ConfigProvider so the reader follows its theme.
   window.ComicViewPicker = function ComicViewPicker({ lang }) {
-    const { React, Select, createPortal } = window.ChronicleUI;
-    const [view, setView] = React.useState('compact');
-    const es = lang === 'es';
-    const options = [
-      { value: 'compact', label: es ? 'Compacta' : 'Compact', short: es ? 'Compacta' : 'Compact' },
-      { value: 'wide', label: es ? 'Imagen grande' : 'Large image', short: es ? 'Amplia' : 'Large' }
-    ];
-    function changeView(value) {
-      main.dataset.readerView = value;
-      setView(value);
+    const { React, createPortal } = window.ChronicleUI;
+    const [wide, setWide] = React.useState(false);
+    const labels = lang === 'es' ? ['Ampliar imagen', 'Reducir imagen'] : ['Enlarge image', 'Reduce image'];
+
+    function toggleSize() {
+      main.dataset.readerView = wide ? 'compact' : 'wide';
+      setWide(!wide);
     }
+
     return Array.from(main.querySelectorAll('.comic-view-picker'), host => createPortal(
-      React.createElement(Select, {
-        'aria-label': es ? 'Vista del cómic' : 'Comic view',
-        size: 'small', value: view, options, optionLabelProp: 'short',
-        popupMatchSelectWidth: false, virtual: false, onChange: changeView
-      }), host, host.id
+      React.createElement('button', {
+        type: 'button', className: 'comic-size-link', onClick: toggleSize,
+        'aria-controls': host.dataset.panels
+      }, labels[wide ? 1 : 0]), host, host.id
     ));
   };
 
@@ -181,9 +171,9 @@ const comicStrips = [
       <h1>${localized(strip.title)}</h1>
       <div class="comic-byline"><a href="#${strip.character.split(' ')[0].toLowerCase()}">${strip.character}</a>
         <span aria-hidden="true">·</span> <a href="#comics">${localized(['Comic archive', 'Archivo de cómics'])}</a>
-        <div class="comic-view-picker" id="${strip.id}-view"></div>
+        <div class="comic-view-picker" id="${strip.id}-view" data-panels="${strip.id}-panels"></div>
       </div>
-      ${navigation(index, 'top')}
+      ${navigation(index)}
       <div class="comic-panels" id="${strip.id}-panels">${frames}</div>
       <div class="comic-note">
         <p>${localized(strip.synopsis)}</p>
@@ -191,7 +181,6 @@ const comicStrips = [
           <time datetime="${strip.published}">${localized(dateFormats.map(format => format.format(date)))}</time>
         </div>
       </div>
-      ${navigation(index, 'bottom')}
     </article>`;
     main.append(section);
   });

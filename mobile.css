@@ -81,8 +81,7 @@
   .reading p { font-size: 1.06rem; line-height: 1.68 }
   .listrow { grid-template-columns: clamp(58px, 20vw, 90px) minmax(0, 1fr); gap: .8rem }
   .card h3, .listrow h2, .atlas-top h2 { overflow-wrap: anywhere }
-  .comic-view-picker .ant-select { width: 7rem }
-  .comic-view-picker .ant-select, .comic-byline a { min-height: 44px }
+  .comic-size-link, .comic-byline a { min-height: 44px }
   .comic-byline a { display: inline-flex; align-items: center }
   .comic-page .comic-turn { width: auto }
   .comic-turn > :is(a, button, .unavailable) { flex: 1 1 auto }
