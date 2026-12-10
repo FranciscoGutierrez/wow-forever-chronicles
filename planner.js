@@ -72,7 +72,7 @@
     useEffect(() => {
       if (shared && classes.includes(qs().get("c"))) choose(qs().get("c"));
     }, [url, shared]);
-    return /* @__PURE__ */ React.createElement("section", { className: "atlas" }, /* @__PURE__ */ React.createElement("div", { className: "atlas-top" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("small", null, t("Interactive planner", "Planificador interactivo")), /* @__PURE__ */ React.createElement("h2", null, t("Talent atlas", "Atlas de talentos"))), !hero && /* @__PURE__ */ React.createElement("select", { "aria-label": t("Class", "Clase"), value: c, onChange: (e) => {
+    return /* @__PURE__ */ React.createElement("section", { className: "atlas" }, /* @__PURE__ */ React.createElement("div", { className: "atlas-top" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("small", null, t("Interactive planner", "Planificador interactivo")), /* @__PURE__ */ React.createElement("h2", null, t("Talent Tree", "Árbol de talentos"))), !hero && /* @__PURE__ */ React.createElement("select", { "aria-label": t("Class", "Clase"), value: c, onChange: (e) => {
       choose(e.target.value);
       history.replaceState(null, "", "#calculator?c=" + e.target.value);
       setUrl(location.hash);
