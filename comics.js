@@ -1,12 +1,12 @@
-// Each panel has a visual description in both reading languages.
+// Each episode displays one selected illustration. Original panel descriptions and assets are retained.
 const comicStrips = [
   {
     id: 'comic-2026-12-03', folder: '2026-12-03', character: 'Rayven Witherstorm',
-    title: ['The Road Can Wait', 'El camino puede esperar'], cover: 4,
+    title: ['The Road Can Wait', 'El camino puede esperar'], cover: 3,
     published: '2026-12-03',
     synopsis: [
-      "Rayven studies his map at a fork in the road. A tauren knows the way, but a nearby pool catches the rogue’s eye.",
-      "Rayven consulta el mapa en una bifurcación. Un tauren conoce el camino, pero una poza cercana le llama la atención al pícaro."
+      "After consulting his map with a tauren, Rayven takes off his boots and decides the road can wait.",
+      "Después de consultar el mapa con un tauren, Rayven se quita las botas y decide que el camino puede esperar."
     ],
     panels: [
       ['Rayven opens a map beside a tauren at a fork in the road.', 'Rayven abre un mapa junto a un tauren en una bifurcación.'],
@@ -17,11 +17,11 @@ const comicStrips = [
   },
   {
     id: 'comic-2026-12-04', folder: '2026-12-04', character: 'Rosaline Witherstorm',
-    title: ['One Stitch', 'Una puntada'], cover: 3,
+    title: ['One Stitch', 'Una puntada'], cover: 4,
     published: '2026-12-04',
     synopsis: [
-      "Rosaline lays her greatsword in the grass to tend a traveler’s wounded hand. His glove has seen better days, too.",
-      "Rosaline deja el espadón en la hierba para curarle la mano a un viajero. Su guante también ha visto mejores días."
+      "After healing a traveler’s hand, Rosaline mends his torn glove while he enjoys an apple.",
+      "Después de curarle la mano a un viajero, Rosaline remienda su guante mientras él disfruta de una manzana."
     ],
     panels: [
       ['Rosaline sets down her greatsword and takes the traveler’s wounded hand.', 'Rosaline deja el espadón en la hierba y toma la mano herida del viajero.'],
@@ -32,11 +32,11 @@ const comicStrips = [
   },
   {
     id: 'comic-blue-feather', folder: 'blue-feather', character: 'Rowan Ravenshade',
-    title: ['A Blue Feather', 'Una pluma azul'], cover: 1,
+    title: ['A Blue Feather', 'Una pluma azul'], cover: 3,
     published: '2026-12-05',
     synopsis: [
-      "While Rowan laces his boot, a blue jay watches him from a mossy log. For a moment, the hunter has company.",
-      "Mientras Rowan se ata la bota, un arrendajo azul lo observa desde un tronco cubierto de musgo. Por un momento, el cazador tiene compañía."
+      "A blue jay leaves a feather behind. Rowan tucks it into his quiver before continuing his journey.",
+      "Un arrendajo deja una pluma azul. Rowan la guarda en su carcaj antes de continuar el viaje."
     ],
     panels: [
       ['Rowan laces his boot. A jay watches from a mossy log.', 'Rowan se ata la bota. Un arrendajo lo observa desde un tronco cubierto de musgo.'],
@@ -47,11 +47,11 @@ const comicStrips = [
   },
   {
     id: 'comic-changing-watch', folder: 'changing-watch', character: 'Aveline Ravenshade',
-    title: ['The Morning Watch', 'El relevo'], cover: 2,
+    title: ['The Morning Watch', 'El relevo'], cover: 3,
     published: '2026-12-05',
     synopsis: [
-      "Dawn finds the sentry at the snowy gate, blowing on his hands. Aveline comes out of the kitchen carrying two steaming mugs.",
-      "Amanece en el portón nevado. El centinela se sopla las manos y Aveline sale de la cocina con dos tazas humeantes."
+      "Aveline shares a hot drink with the old sentry as dawn breaks over the snowy gate.",
+      "Aveline comparte una bebida caliente con el viejo centinela mientras amanece sobre el portón nevado."
     ],
     panels: [
       ['An older sentry warms his hands with his breath at the snowy gate.', 'Un centinela se calienta las manos con el aliento junto al portón nevado.'],
@@ -62,11 +62,11 @@ const comicStrips = [
   },
   {
     id: 'comic-lamplight', folder: 'lamplight', character: 'Rayven Witherstorm',
-    title: ['By Lamplight', 'A la luz del farol'], cover: 3,
+    title: ['By Lamplight', 'A la luz del farol'], cover: 4,
     published: '2026-12-05',
     synopsis: [
-      "Dusk catches Rayven with a satchel to mend. Before he can thread a needle, he needs a little light.",
-      "El anochecer sorprende a Rayven con la bolsa por remendar. Antes de enhebrar la aguja, necesita un poco de luz."
+      "By the light of his lantern, Rayven quietly mends his satchel as dusk settles in.",
+      "A la luz del farol, Rayven remienda su bolsa tranquilamente mientras cae la noche."
     ],
     panels: [
       ['At dusk Rayven sits down beside his lantern and open satchel.', 'Al caer la tarde, Rayven se sienta junto a su farol y su bolsa abierta.'],
@@ -77,11 +77,11 @@ const comicStrips = [
   },
   {
     id: 'comic-2026-12-06', folder: '2026-12-06', character: 'Aveline Ravenshade',
-    title: ['A Change in the Wind', 'Cambio de viento'], cover: 1,
+    title: ['A Change in the Wind', 'Cambio de viento'], cover: 2,
     published: '2026-12-06',
     synopsis: [
-      'At camp, two soldiers find a dry spot behind Aveline’s shield. Then the rain starts coming from the other side.',
-      'En el campamento, dos soldados encuentran un rincón seco detrás del escudo de Aveline. Entonces empieza a llover del otro lado.'
+      "At camp, two soldiers find a dry spot beneath Aveline’s shield. For once, it is shelter rather than armor.",
+      "En el campamento, dos soldados encuentran un rincón seco bajo el escudo de Aveline. Por una vez, sirve de refugio en lugar de armadura."
     ],
     panels: [
       ['Aveline rests the rim of her shield in the mud as rain slants across the tents.', 'Aveline apoya el canto del escudo en el barro mientras la lluvia cae de lado sobre las tiendas.'],
@@ -145,8 +145,7 @@ const comicStrips = [
     const es = lang === 'es';
     const options = [
       { value: 'compact', label: es ? 'Compacta' : 'Compact', short: es ? 'Compacta' : 'Compact' },
-      { value: 'wide', label: es ? 'Cuadrícula grande' : 'Large grid', short: es ? 'Amplia' : 'Large grid' },
-      { value: 'strip', label: es ? 'Tira vertical' : 'Vertical strip', short: 'Vertical' }
+      { value: 'wide', label: es ? 'Imagen grande' : 'Large image', short: es ? 'Amplia' : 'Large' }
     ];
     function changeView(value) {
       main.dataset.readerView = value;
@@ -174,9 +173,9 @@ const comicStrips = [
     section.className = 'page comic-page';
     section.id = strip.id;
     section.hidden = true;
-    const frames = strip.panels.map(([en, es], i) => `
-      <img width="623" height="623" loading="lazy" decoding="async" src="${panelPath(strip, i + 1)}"
-           alt="${en}" data-comic-en="${en}" data-comic-es="${es}">`).join('');
+    const [en, es] = strip.panels[strip.cover - 1];
+    const frames = `<img width="623" height="623" loading="lazy" decoding="async" src="${panelPath(strip, strip.cover)}"
+           alt="${en}" data-comic-en="${en}" data-comic-es="${es}">`;
     const date = new Date(strip.published + 'T00:00:00Z');
     section.innerHTML = `<article class="silent-strip">
       <h1>${localized(strip.title)}</h1>
@@ -185,7 +184,7 @@ const comicStrips = [
         <div class="comic-view-picker" id="${strip.id}-view"></div>
       </div>
       ${navigation(index, 'top')}
-      <div class="comic-panels" ${strip.panels.length === 1 ? 'style="grid-template-columns:minmax(0,1fr);max-width:623px;margin-inline:auto"' : ''} id="${strip.id}-panels">${frames}</div>
+      <div class="comic-panels" id="${strip.id}-panels">${frames}</div>
       <div class="comic-note">
         <p>${localized(strip.synopsis)}</p>
         <div class="comic-date">${localized(['Published', 'Publicado el'])}
