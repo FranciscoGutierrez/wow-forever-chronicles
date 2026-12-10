@@ -1,4 +1,4 @@
-# Atlas of Journeys / Atlas de viajes
+# Journey Map / Mapa de viajes
 
 Draft for Frank's review. No merge or publication without explicit approval. No scheduled content.
 
