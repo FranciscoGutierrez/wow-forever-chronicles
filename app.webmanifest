@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "WoW Forever Chronicles",
+  "short_name": "WoW Forever",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111b18",
+  "theme_color": "#111b18",
+  "icons": [
+    { "src": "./icons/chronicles-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/chronicles-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
