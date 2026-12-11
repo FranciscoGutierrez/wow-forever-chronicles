@@ -101,6 +101,18 @@ const comicStrips = [
     panels: [
       ['Rayven picks a lock in a pirate ship hold near Ratchet, surrounded by a mountain of chests.', 'Rayven fuerza una cerradura en la bodega de un barco pirata cerca de Ratchet, rodeado por una montaña de cofres.']
     ]
+  },
+  {
+    id: 'comic-first-poison', folder: 'first-poison', character: 'Rayven Witherstorm',
+    title: ['The First Vial', 'El primer frasco'], cover: 1,
+    published: '2026-12-10',
+    synopsis: [
+      'After the ordeal of learning lockpicking, Rayven finally prepares his first poisons at Ravenholdt Manor.',
+      'Después de la odisea de aprender cerrajería, Rayven por fin prepara sus primeros venenos en Ravenholdt Manor.'
+    ],
+    panels: [
+      ['Rayven fills a vial of green poison by candlelight, with his two daggers resting on the workbench.', 'Rayven llena un frasco de veneno verde a la luz de las velas, con sus dos dagas sobre la mesa.']
+    ]
   }
 ];
 
