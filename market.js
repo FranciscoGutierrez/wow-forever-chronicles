@@ -129,6 +129,29 @@
       h('p',{className:'mr-note'},t('Ranked by estimated extra per unit among priced candidates, not by gold per hour. No sale or yield is guaranteed.','Orden por extra estimado por unidad entre los candidatos con precio, no por oro/hora. No se garantiza venta ni rendimiento.')));
   }
 
+  function ProfitHelp({lang}){
+    const [hover,Hover]=useState(false),[pin,Pin]=useState(false);
+    const es=lang==='es', open=hover||pin;
+    const desc=es?'Ganancia = extra frente al NPC si se vende. Incluye la comisión del 5% de la subasta; no incluye depósitos perdidos.':'Profit = extra over the NPC if it sells. Includes the 5% AH cut; excludes lost deposits.';
+    return h('span',{
+      style:{position:'relative',display:'inline-flex',marginBlockStart:'.12rem'},
+      onPointerEnter:e=>{if(e.pointerType==='mouse')Hover(true)},
+      onPointerLeave:()=>Hover(false),
+      onKeyDown:e=>{if(e.key==='Escape'&&open){e.stopPropagation();Pin(false);Hover(false)}}
+    },
+    h('button',{type:'button',className:'mr-item',
+      'aria-label':es?'Cómo se calcula la ganancia':'How profit is calculated',
+      'aria-expanded':open,'aria-describedby':open?'mr-profit-tooltip':undefined,
+      onClick:()=>{if(pin){Pin(false);Hover(false)}else Pin(true)},onBlur:()=>{Pin(false);Hover(false)},
+      style:{padding:'0',inlineSize:'2rem',blockSize:'2rem',borderRadius:'50%',color:'var(--gold)',fontWeight:650}
+    },'i'),
+    open?h('span',{id:'mr-profit-tooltip',role:'tooltip',style:{
+      position:'absolute',zIndex:10,insetInlineEnd:0,top:'100%',
+      width:'min(15rem, 70vw)',padding:'.55rem .7rem',border:'1px solid var(--rule)',
+      borderRadius:'6px',background:'var(--ink)',color:'var(--paper)',
+      boxShadow:'0 6px 16px #0005',fontSize:'.77rem',lineHeight:1.45,textAlign:'start'
+    }},desc):null);
+  }
   function App(){
     const [skin,Skin]=useState(document.documentElement.dataset.theme||'');
     const [lang,Lang]=useState(locale());
@@ -184,7 +207,7 @@
           h('div',{className:'mr-stamp'},h(Tag,{color:hours>48?'orange':'green'},hoursLabel),h('div',null,new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt))),h('div',{className:'mr-note'},t('Auctionator · Mexico City time · not live prices','Auctionator · hora de CDMX · no son precios en tiempo real')))),
         h('div',{className:'mr-grid'},
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
-            h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),
+            h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
             h('p',{className:'mr-note'},t('Observed minimum per unit. If you already own the item, compare the extra over NPC.','Mínimo observado por unidad. Si ya tienes el objeto, compara cuánto extra te deja la subasta.')),
             sellRows.length?h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
               h('tbody',null,sellRows.map(i=>{
@@ -192,8 +215,7 @@
                 const values=[coin(i.vendor,lang),raw===null?'—':coin(raw,lang),delta===null?'—':'≈ '+(delta>0?'+':'')+coin(delta,lang)];
                 return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>Item(i.id),'aria-pressed':i.id===displayed?.id,className:'mr-item'},lang==='es'?i.es:i.en)),
                   values.map((v,j)=>h('td',{key:j,'data-col':fields[j+1],className:j===2&&delta!==null?(delta>0?'mr-pos':delta<0?'mr-neg':''):' '},v)));
-              })))):h('p',{className:'mr-note'},t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.')),
-            h('p',{className:'mr-note'},t('Profit = extra over the NPC if it sells. Includes the 5% AH cut; excludes lost deposits.','Ganancia = extra frente al NPC si se vende. Incluye la comisión del 5% de la subasta; no incluye depósitos perdidos.'))),
+              })))):h('p',{className:'mr-note'},t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'))),
           h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
             h('h3',null,char[0]),h('p',{className:'mr-note'},marketName(faction)+' · '+(char[2]===null?t('Level not verified','Nivel sin verificar'):t('Last known level: ','Último nivel conocido: ')+char[2])),
