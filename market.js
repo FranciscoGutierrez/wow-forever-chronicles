@@ -67,7 +67,7 @@
       redirect();
       const read=path=>fetch(path).then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()});
       Promise.all([read('./data/market-preview.json?v=5'),read('./data/auctionator-coverage.json?v=1'),read('./data/market-catalog.json?v=1'),
-        read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=2'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
+        read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=3'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
         .then(([preview,snapshot,catalog,sources,context,icons])=>Data(engine.hydrate(preview,snapshot,catalog,sources,context,icons))).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
@@ -161,6 +161,7 @@
       const isFarm=item.id===farm?.item.id;
       const isSale=item.id===best?.item.id;
       const stats=farmByItem.get(item.id), info=stats?.evidence;
+      const reference=data.marketContext?.dropReferences?.[item.id];
       const hourly=stats?.farm?.[farmMetric];
       const drop=info?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(info.chance):null;
       const detail=info?(info.actor||info.zone)+' · '+info.zone+' · '+
@@ -169,7 +170,12 @@
         (farmMetric==='afterCostsCopperPerHour'?t(' After recorded costs.',' Después de costos registrados.'):t(' Before unrecorded costs.',' Antes de costos no registrados.'))
         :t('No supported hourly estimate for this route.','Sin estimación por hora respaldada para esta ruta.');
       const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry),
-        info?h('a',{href:info.source,title:detail,className:'mr-quantity'},drop):h('span',{title:detail,className:'mr-note'},'—'),
+        info?h('span',null,h('a',{href:info.source,title:detail,className:'mr-quantity'},drop),
+          stats.geography.type==='remote'||stats.geography.type==='nearby'?h('small',{className:'mr-note mr-potential'},info.zone):null):
+          h('span',{title:detail,className:'mr-note'},'—',
+            reference?.edition==='classic'?h('small',{className:'mr-note mr-potential'},h('a',{href:reference.source,
+              title:t('Classic reference only; not observed in Forever','Solo referencia de Classic; no verificada en Forever')+' · '+reference.actor+' · '+reference.zone},
+              new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(reference.chance)+' Classic')):null),
         h('span',{title:valueHint,className:Number.isFinite(hourly)?'mr-quantity':'mr-note'},Number.isFinite(hourly)?coin(Math.round(hourly),lang):'—')];
       if(showPopularity)values.push(popular(entry));
       return h('tr',{key:item.id},h('th',{scope:'row'},h('span',{className:'mr-item-cell'},
