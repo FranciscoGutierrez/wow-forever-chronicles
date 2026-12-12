@@ -68,6 +68,9 @@
     const info=id=>data.items.find(o=>o.id===id);
     const quote=id=>data.observations.filter(x=>x.market===m&&x.id===id).sort((a,b)=>b.day.localeCompare(a.day))[0]?.minimum??null;
     const auction=id=>{const q=quote(id);return q===null?null:Math.round(q*(1-data.auctionCut));};
+    const positiveItems=data.items.filter(i=>auction(i.id)!==null&&auction(i.id)>i.vendor)
+      .sort((a,b)=>(auction(b.id)-b.vendor)-(auction(a.id)-a.vendor));
+    const classStock=positiveItems.filter(i=>i.surplus&&char[3].includes(i.surplus));
     const cashOf=id=>{const i=info(id);return Math.max(i.vendor,ah&&!expired?auction(id)??0:0);};
     const action=id=>{const i=info(id);const v=auction(id);return ah&&!expired&&v!==null&&v>i.vendor?t('AH','Subasta'):t('NPC','Vendedor');};
     const fit=r=>level!==null&&level>=r.minLevel&&(!r.profession||char[3].includes(r.profession));
@@ -77,12 +80,13 @@
       const extra=a===null?null:a-it.vendor;
       return {...r,it,a,extra,qualifies};
     }).filter(r=>r.extra!==null&&r.extra>0&&quote(r.id)>0).sort((a,b)=>b.extra-a.extra||a.id-b.id);
-    const queried=info(Number(bagId)),q=Math.min(200,Math.max(0,Number(amount)||0));
+    const queried=positiveItems.find(i=>i.id===Number(bagId)),q=Math.min(200,Math.max(0,Number(amount)||0));
     const supp=(data.transforms||[]).filter(o=>char[3].includes(o.profession)).map(o=>{
       const before=o.inputs.reduce((a,[id,n])=>a+cashOf(id)*n,0);
       const gain=cashOf(o.id)-before;
       return {...o,before,gain,it:info(o.id),qualifies:ah&&ready['craft'+o.id]===true&&actual[o.profession]!==undefined&&actual[o.profession]!==''&&Number(actual[o.profession])>=o.skill};
-    }).filter(o=>!expired&&quote(o.id)>0&&o.inputs.every(([id])=>quote(id)>0));
+    }).filter(o=>!expired&&quote(o.id)>0&&o.inputs.every(([id])=>quote(id)>0)
+      && auction(o.id)>o.inputs.reduce((a,[id,n])=>a+Math.max(info(id).vendor,auction(id))*n,0));
     const yes=r=>h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:ready[r.id]===true,onChange:e=>Ready({...ready,[r.id]:e.target.checked})}),t('I have access and the tool; I can gather this','Tengo acceso y herramienta; puedo recolectarlo'));
     const priced=r=>h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(r.it.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(r.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(r.a,lang),' · ',h('a',{href:r.it.source},t('Item source','Ficha del objeto')));
     const simple=hero==='luna'&&level===4;
@@ -94,14 +98,21 @@
           simple?t('Keep leveling; do not buy crafting materials for profit yet. Only sell spare loot you already own.','Sigue subiendo de nivel; no compres materiales para fabricar por ganancia. Si tienes botín que no necesitas, revisa dónde venderlo.'):
           level===null?t('No verified level. Add bag quantities below to compare selling options without assuming a farming route.','No tengo un nivel verificado. Compara lo que ya tienes en las bolsas sin asumir una ruta de farmeo.'):
           t('The list uses your known level, professions and faction. Verify travel, tools and skills before going out of your way.','La lista usa tu nivel, profesiones y facción conocidos. Confirma acceso, herramientas y habilidad antes de desviarte.'))),
+      !expired&&classStock.length?h('div',{className:'mr-section'},
+        h('h3',null,t('Sell these if you already have a surplus','Qué vender si ya te sobra')),
+        classStock.map(i=>h('details',{key:i.id,className:'mr-op'},
+          h('summary',null,name(i)+' · ≈ +'+coin(auction(i.id)-i.vendor,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
+          h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(i.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(i.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(auction(i.id),lang)),
+          h('p',null,t('Sell on the AH if accessible and after checking the current price. This does not estimate profit from buying or disenchanting gear.','Véndelo en subasta si tienes acceso y el precio sigue parecido. Esto no estima ganancia por comprar o desencantar equipo.')),
+          h('a',{href:i.source},t('Item source','Ficha del objeto'))))):null,
       h('details',{className:'mr-section'},
         h('summary',null,t('My access, skills and bag','Mi acceso, habilidades y bolsas')),
         h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:ah,onChange:e=>AH(e.target.checked)}),t('I can post to this faction’s auction house','Puedo publicar en la subasta de mi facción')),
         h('div',{className:'mr-inputs'},char[3].filter(p=>['Herbalism','Mining','Engineering'].includes(p)).map(p=>h('label',{key:p},p+' · '+t('current skill','habilidad actual'),h('input',{type:'number',min:0,max:300,placeholder:'—',value:actual[p]??'',onChange:e=>Actual({...actual,[p]:inputNum(e,0,300)})})))),
         h('div',{className:'mr-bag'},h('label',null,t('Spare item','Objeto que te sobra'),h('select',{value:bagId,onChange:e=>BagId(+e.target.value)},
-          h('option',{value:0},t('Choose an item','Elige un objeto')),data.items.map(i=>h('option',{key:i.id,value:i.id},name(i))))),
+          h('option',{value:0},t('Choose an item','Elige un objeto')),positiveItems.map(i=>h('option',{key:i.id,value:i.id},name(i))))),
           h('label',null,t('Owned units','Unidades que tienes'),h('input',{type:'number',min:0,max:200,value:amount,onChange:e=>Amount(inputNum(e,0,200))}))),
-        queried&&q>0?h('div',{role:'status',className:'mr-revenue'},h('strong',null,action(queried.id)+': ≈ '+coin(cashOf(queried.id)*q,lang)+' / '+q),
+        queried&&q>0&&ah&&!expired?h('div',{role:'status',className:'mr-revenue'},h('strong',null,action(queried.id)+': ≈ '+coin(cashOf(queried.id)*q,lang)+' / '+q),
           h('p',{className:'mr-note'},t('Estimated proceeds, not profit. No inventory is uploaded.','Ingreso estimado, no ganancia. No se sube tu inventario.'))):null),
       readyRows.length?h('div',{className:'mr-section'},h('h3',null,t('Ready to try','Listas para probar')),
         ...readyRows.map((r,k)=>h('details',{className:'mr-op',key:r.id},h('summary',null,(k+1)+'. '+name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),priced(r),h('p',null,t(r.en,r.es)),h('button',{type:'button',className:'mr-item',onClick:()=>onItem(r.id)},t('See history','Ver histórico')),r.profession?yes(r):null))):null,
@@ -114,7 +125,7 @@
           h('p',null,o.profession+' '+o.skill+'+ · ',h('a',{href:o.source},t('Recipe and requirements','Receta y requisitos'))),
           h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:ready['craft'+o.id]===true,onChange:e=>Ready({...ready,['craft'+o.id]:e.target.checked})}),t('I know the recipe and have the material and station','Sé la receta y tengo el material y acceso a la estación')),
           ah?h('p',{className:'mr-note'},t('Raw sale ≈ ','Venta en bruto ≈ ')+coin(o.before,lang)+' · '+t('After transformation ≈ ','Tras transformar ≈ ')+coin(cashOf(o.id),lang)+' · '+t('Difference ≈ ','Diferencia ≈ ')+coin(o.gain,lang)):null,
-          o.qualifies&&o.gain<=0?h('strong',null,t('Sell raw at this price instead.','A este precio, mejor vende en bruto.')):null))):null,
+          null))):null,
       h('p',{className:'mr-note'},t('Ranked by estimated extra per unit among priced candidates, not by gold per hour. No sale or yield is guaranteed.','Orden por extra estimado por unidad entre los candidatos con precio, no por oro/hora. No se garantiza venta ni rendimiento.')));
   }
 
@@ -138,7 +149,7 @@
       ob.observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});
       const redirect=()=>{if(location.hash.split('?')[0]==='#market-intelligence')chooseHero(byHash());};
       window.addEventListener('hashchange',redirect);
-      fetch('./data/market-preview.json?v=2').then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()}).then(Data).catch(()=>ErrorState(true));
+      fetch('./data/market-preview.json?v=3').then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()}).then(Data).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
@@ -155,7 +166,10 @@
         const points=r=>net(quote(r.id,market))-data.items.find(i=>i.id===r.id).vendor;
         return points(b)-points(a);
       });
-    const displayed=data.items.find(x=>x.id===(itemId??relevant[0]?.id))||data.items[0];
+    const score=i=>{const m=quote(i.id,market);return m===null?null:net(m)-i.vendor;};
+    const scoped=new Set([...relevant.map(r=>r.id),...data.items.filter(i=>i.surplus&&char[3].includes(i.surplus)).map(i=>i.id)]);
+    const sellRows=data.items.filter(i=>scoped.has(i.id)&&score(i)>0).sort((a,b)=>score(b)-score(a));
+    const displayed=sellRows.find(x=>x.id===itemId)||sellRows[0];
     const sim=mode==='explore';
     const isTailor=char[3].includes('Tailoring');
     const cloth=quote(2589,faction),bag=quote(4238,faction), bagItem=data.items.find(x=>x.id===4238);
@@ -174,13 +188,13 @@
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(Select,{'aria-label':t('Market','Mercado'),value:market,onChange:Market,options:marketOptions,className:'mr-select'})),
             h('p',{className:'mr-note'},t('Observed minimum per unit. If you already own the item, compare the extra over NPC.','Mínimo observado por unidad. Si ya tienes el objeto, compara cuánto extra te deja la subasta.')),
-            h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
-              h('tbody',null,data.items.map(i=>{
+            sellRows.length?h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
+              h('tbody',null,sellRows.map(i=>{
                 const raw=quote(i.id,market), after=raw===null?null:net(raw), delta=after===null?null:after-i.vendor;
                 const values=[coin(i.vendor,lang),raw===null?'—':coin(raw,lang),after===null?'—':'≈ '+coin(after,lang),delta===null?'—':'≈ '+(delta>0?'+':'')+coin(delta,lang)];
-                return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>Item(i.id),'aria-pressed':i.id===displayed.id,className:'mr-item'},lang==='es'?i.es:i.en)),
+                return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>Item(i.id),'aria-pressed':i.id===displayed?.id,className:'mr-item'},lang==='es'?i.es:i.en)),
                   values.map((v,j)=>h('td',{key:j,'data-col':fields[j+1],className:j===3&&delta!==null?(delta>0?'mr-pos':delta<0?'mr-neg':''):' '},v)));
-              })))),
+              })))):h('p',{className:'mr-note'},t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.')),
             h('p',{className:'mr-note'},t('¹ If it sells at that price, using a 5% fee and rounding to copper. Lost deposits are not included.','¹ Si se vende a ese precio, con un 5% de comisión estimada y redondeo a cobre. No incluye depósitos perdidos.')),
             h('div',{className:'mr-market-stats'},['alliance','horde'].map(m=>h('span',{key:m},marketName(m)+' · '+new Intl.NumberFormat(lang==='es'?'es-MX':'en-US').format(data.counts[m])+' '+t('item/variant records','registros de objetos y variantes'))))),
           h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
@@ -198,10 +212,10 @@
             !sim?h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,onItem:id=>{Market(faction);Item(id)}}):h('div',{className:'mr-call',role:'status'},
               h('strong',null,hypotReady?t('Linen Bag · simulated','Linen Bag · simulación'):t('Exploration example, not a recommendation','Ejemplo de exploración, no recomendación')),
               h('p',null,isTailor?t('Linen Bag requires Tailoring 5 and the learned recipe. The threshold does not confirm that you know it.','Linen Bag requiere Sastrería 5 y receta aprendida. Alcanzar el umbral no confirma que ya la sepas.'):t('No verified crafting scenario for this character yet.','Aún no hay un escenario de fabricación verificado para este personaje.')))),
-          h(History,{item:displayed,observations:data.observations,market,lang}),
+          displayed?h(History,{item:displayed,observations:data.observations,market,lang}):null,
           h('section',{className:'mr-card','aria-labelledby':'mr-breakdown'},
             h('h2',{id:'mr-breakdown'},t('Crafting breakdown','Cómo sale la ganancia')),
-            sim&&isTailor&&makeCost!==null&&bag!==null?h(React.Fragment,null,
+            hypotReady&&isTailor&&makeCost!==null&&bag!==null&&Math.max(bagItem.vendor-makeCost,net(bag)-makeCost)>0?h(React.Fragment,null,
               h('p',{className:'mr-note'},t('Linen Bag · makes one per craft. Uses the cloth price from the character’s faction, not the table filter.','Linen Bag · una bolsa por fabricación. Usa el precio de la facción del personaje, no el filtro de la tabla.')),
               h('label',{className:'mr-qty'},t('Bags to simulate','Bolsas a simular'),h('input',{type:'number',min:1,max:20,value:quantity,onChange:e=>Quantity(inputNum(e,1,20))})),
               h('dl',{className:'mr-calc'},
@@ -209,9 +223,9 @@
                  [t('Coarse Thread: 3 × ','Coarse Thread: 3 × ')+coin(data.coarseThread,lang),3*data.coarseThread],
                  [t('Material cost','Costo de materiales'),makeCost],
                  [t('Margin if sold to NPC','Margen si vendes al NPC'),bagItem.vendor-makeCost],
-                 [t('Margin if sold on AH at observed price','Margen si vendes en AH al precio observado'),net(bag)-makeCost]].map(([label,v])=>h('div',{key:label},h('dt',null,label),h('dd',null,'≈ '+coin(v*count,lang))))),
+                 [t('Margin if sold on AH at observed price','Margen si vendes en AH al precio observado'),net(bag)-makeCost]].filter(([,v],i)=>i<3||v>0).map(([label,v])=>h('div',{key:label},h('dt',null,label),h('dd',null,'≈ '+coin(v*count,lang))))),
               h('p',{className:'mr-note'},t('Scenario assumes linen bolts are crafted from cloth. Single-bag estimate scaled by quantity; excludes training, time, market depth and lost deposits. Not realized profit.','Supone que haces las madejas con tela. Estimación por bolsa multiplicada por cantidad; no incluye entrenamiento, tiempo, disponibilidad a ese precio ni depósitos perdidos. No es ganancia realizada.')))
-              :h('p',{className:'mr-note'},t('In Now, see the NPC and AH breakdown next to each candidate. The tailored crafting example is in Explore.','En Ahora, abre cada candidato para ver la comparación de vendedor y subasta. El ejemplo de fabricación está en Explorar.')))),
+              :h('p',{className:'mr-note'},t('In Now, see the NPC and AH breakdown next to each candidate. The example in Explore shows only positive estimates after you confirm the simulated requirements.','En Ahora, abre cada candidato para ver la comparación de vendedor y subasta. En Explorar, el ejemplo solo muestra estimaciones positivas al confirmar los requisitos simulados.')))),
         h('p',{className:'mr-sources'},t('Sources: Auctionator snapshot; ','Fuentes: captura de Auctionator; '),h('a',{href:'https://wowfah.com/item/linen-cloth'},t('NPC prices and AH fee','precios NPC y comisión AH')),', ',h('a',{href:'https://wowfah.com/item/linen-bag'},t('bag and thread','bolsa e hilo')),', ',h('a',{href:'https://wowforever.ninja/professions/tailoring/3755-linen-bag/'},t('observed recipe requirement','requisito observado de la receta')),', ',h('a',{href:'https://umbralmarket.com/forever'},'Umbral Market (recipes / recetas)'),', ',h('a',{href:'https://azerothprime.com/en/forever/professions/tailoring'},t('training thresholds','rangos de entrenamiento')),'.')));
   }
   createRoot(mount).render(h(App));

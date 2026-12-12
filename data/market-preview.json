@@ -12,7 +12,8 @@
       "en": "Linen Cloth",
       "es": "Paño de lino",
       "vendor": 13,
-      "source": "https://wowfah.com/item/linen-cloth"
+      "source": "https://wowfah.com/item/linen-cloth",
+      "surplus": "Tailoring"
     },
     {
       "id": 4238,
@@ -104,6 +105,22 @@
       "es": "Pólvora férrea",
       "vendor": 4,
       "source": "https://wowfah.com/item/rough-blasting-powder"
+    },
+    {
+      "id": 10938,
+      "en": "Lesser Magic Essence",
+      "es": "Esencia mágica inferior",
+      "vendor": 1,
+      "source": "https://wowfah.com/item/lesser-magic-essence",
+      "surplus": "Enchanting"
+    },
+    {
+      "id": 10940,
+      "en": "Strange Dust",
+      "es": "Polvo extraño",
+      "vendor": 1,
+      "source": "https://wowfah.com/item/strange-dust",
+      "surplus": "Enchanting"
     }
   ],
   "observations": [
@@ -274,6 +291,30 @@
       "market": "horde",
       "day": "2026-12-11",
       "minimum": 18
+    },
+    {
+      "id": 10938,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 186
+    },
+    {
+      "id": 10938,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 167
+    },
+    {
+      "id": 10940,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 105
+    },
+    {
+      "id": 10940,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 140
     }
   ],
   "routes": [
