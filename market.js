@@ -139,7 +139,6 @@
     const allLow=groups.length>0&&groups.every(([,rows])=>rows.every(entry=>entry.priceConfidence.status==='low'));
     const fields=[t('Item','Objeto'),'Vendor','AH','Profit','%','G/Hr'];
     if(showPopularity)fields.push(t('Popularity','Popularidad'));
-    const geoLabel=entry=>({local:t('Local','Local'),nearby:t('Nearby','Cercano'),remote:t('Remote','Remoto'),unknown:t('Source unverified','Origen sin verificar')})[entry.geography.type];
     const choices={bolt:t('Linen bolt vs. two cloth','Pieza de lino vs. dos paños'),
       bag:t('Bag from six cloth and thread','Bolsa desde seis paños e hilo'),
       'lesser-wand':t('Lesser Magic Wand','Varita mágica inferior'),'greater-wand':t('Greater Magic Wand','Varita mágica superior'),
@@ -157,7 +156,7 @@
     const farmLabel=bestFarm?t('Best to Farm','Mejor para farmear'):t('Local farm option · no hourly estimate','Opción local de farmeo · sin estimación por hora');
     const star=(className,label)=>h('span',{role:'img','aria-label':label,title:label,className:'mr-star '+className},'★');
     const row=(entry,k)=>{
-      const {item,potential}=entry;
+      const {item}=entry;
       const isFarm=item.id===farm?.item.id;
       const isSale=item.id===best?.item.id;
       const stats=farmByItem.get(item.id), info=stats?.evidence;
@@ -180,7 +179,7 @@
         WoWIcon?h(WoWIcon,{iconName:item.iconName,size:24,quality:item.quality}):null,h('span',null,
           (k==null?'':(k+1)+'. ')+t(item.en,item.es),isSale?star('mr-star-sale',saleLabel):null,isFarm?star('mr-star-farm',farmLabel):null,
           isFarm&&info?h('small',{className:'mr-note mr-potential'},info.actor||info.zone):
-          entry.geography.type!=='unknown'||potential?h('small',{className:'mr-note mr-potential',title:entry.geography.source?.zone},geoLabel(entry)+(potential?' · '+t('Potential','Potencial'):'')):null))),
+          null))),
         values.map((v,n)=>h('td',{key:n,'data-col':fields[n+1],className:n===2?(entry.premium>0?'mr-pos':'mr-neg'):undefined},v)));
     };
     return h(ConfigProvider,{theme:{algorithm:[skin==='parchment'?theme.defaultAlgorithm:theme.darkAlgorithm,theme.compactAlgorithm],token:{colorPrimary:getColor('--accent','#e1bd82'),colorBgContainer:getColor('--panel','#1e3027')}}},
