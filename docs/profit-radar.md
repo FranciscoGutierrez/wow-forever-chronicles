@@ -85,3 +85,5 @@ La categoría general **Loot** se conserva en los datos de origen para futuro an
 La columna G/Hr se retiró de la interfaz. El Radar conserva margen por unidad, porcentaje de drop, procedencia y sugerencias de venta/farmeo sin mostrar una proyección horaria.
 
 Cuando se guarda un escaneo nuevo, la fecha de actualización se conserva por facción. Si Auctionator agrupa dos capturas en el mismo día, los precios distintos o nuevos se entienden como valores observados en capturas guardadas, no como fecha de una subasta específica ni evidencia de ventas. Los importes que no cambian conservan la precisión diaria.
+
+**Pesca:** para consulta, los dos peces de Valanaar (Zephras Isle) usan la [muestra de 31 lanzamientos de Forever Drop Rate](https://www.foreverdroprate.com/fishing/4), con versión, fuente y muestra en el tooltip. Los datos de referencia no conceden al personaje requisitos de pesca ni cambian las recomendaciones.
