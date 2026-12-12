@@ -282,8 +282,9 @@
   }
   function rank(data,character,now){
     const book=priceBook(data,character.market,now);
-    const routesById=new Map();
+    const routesById=new Map(),materialProfessions=new Map();
     for(const route of data.routes||[]){
+      if(route.kind==='gather'&&route.profession&&!materialProfessions.has(route.id))materialProfessions.set(route.id,route.profession);
       if(routeEligibility(route,character)!=='ineligible'&&!routesById.has(route.id))routesById.set(route.id,route);
     }
     const unique=new Set((data.observations||[]).filter(o=>o.market===character.market&&positiveInt(o.id)).map(o=>o.id));
@@ -312,7 +313,10 @@
       const notes=popularity(item,series,data.scans,character.market,now);
       // Market groups describe the item, not abilities the character learned.
       // Fish can be a cooking reagent too, but still belongs in exactly one group.
-      const group=rawFish?'RawFish':rawFood?'RawFood':surplus||route?.profession||'Loot';
+      const group=rawFish?'RawFish':rawFood?'RawFood':
+        item.commercialProfession||item.surplus||materialProfessions.get(item.id)||route?.profession||'Loot';
+      // Retain the source data and coverage; keep general loot out of every recommendation.
+      if(group==='Loot')continue;
       const potentialReason=eligibility==='potential'&&!surplus&&!cooking&&!fishing?'skill':
         !route&&!surplus&&!cooking&&!fishing&&catalogLoot?'loot':null;
       const entry={item,group,premium:premium.copper,latest,previous:series[1]||null,popularity:notes,
