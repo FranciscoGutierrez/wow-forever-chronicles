@@ -215,17 +215,23 @@
     const score=i=>{const m=quote(i.id,market);return m===null?null:net(m)-i.vendor;};
     const scoped=new Set([...relevant.map(r=>r.id),...data.items.filter(i=>(i.surplus&&char[3].includes(i.surplus))||((i.rawCooking||i.rawFishing)&&char[2]!==null&&char[2]>=(i.rawCooking||i.rawFishing))).map(i=>i.id)]);
     const fresh=(Date.now()-Date.parse(data.savedAt))/3600000<=48;
-    const ranked=data.items.filter(i=>scoped.has(i.id)&&score(i)>0).sort((a,b)=>score(b)-score(a)||a.id-b.id).slice(0,5);
+    const positive=data.items.filter(i=>scoped.has(i.id)&&score(i)>0).sort((a,b)=>score(b)-score(a)||a.id-b.id);
+    const ranked=positive.slice(0,5);
     const sellRows=fresh?ranked:[];
     const topIds=new Set(sellRows.map(i=>i.id));
     const byProfession=new Map();
     const labels={Fishing:'Pesca',Cooking:'Cocina',Enchanting:'Encantamiento',Tailoring:'Sastrería',Mining:'Minería',Skinning:'Desuello',Herbalism:'Herboristería',Engineering:'Ingeniería',Loot:'Botín'};
+    const professionOf=i=>i.rawFishing?'Fishing':i.rawCooking?'Cooking':i.surplus||relevant.find(r=>r.id===i.id)?.profession||'Loot';
     sellRows.forEach((i,rank)=>{
-      const key=i.rawFishing?'Fishing':i.rawCooking?'Cooking':i.surplus||relevant.find(r=>r.id===i.id)?.profession||'Loot';
+      const key=professionOf(i);
       if(!byProfession.has(key))byProfession.set(key,[]);
       byProfession.get(key).push({i,rank:rank+1});
     });
-    const displayed=ranked.find(x=>x.id===itemId)||ranked[0];
+    const extras=fresh?char[3].filter(key=>!byProfession.has(key)).flatMap(key=>{
+      const item=positive.find(i=>professionOf(i)===key);
+      return item?[{key,item}]:[];
+    }):[];
+    const displayed=[...ranked,...extras.map(entry=>entry.item)].find(x=>x.id===itemId)||ranked[0];
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
     const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia')];
@@ -251,7 +257,13 @@
                   return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>{Item(i.id);HistoryOpen(true)},'aria-pressed':i.id===displayed?.id,className:'mr-item'},rank+'. '+(lang==='es'?i.es:i.en))),
                     values.map((v,k)=>h('td',{key:k,'data-col':fields[k+1],className:k===2?'mr-pos':undefined},v)));
                 })
-              ])))):h('p',{className:'mr-note'},fresh?t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'):t('Update the snapshot to rank current opportunities.','Actualiza la captura para ordenar oportunidades actuales.'))),
+              ])))):h('p',{className:'mr-note'},fresh?t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'):t('Update the snapshot to rank current opportunities.','Actualiza la captura para ordenar oportunidades actuales.')),
+            extras.length?h('section',{className:'mr-section','aria-labelledby':'mr-extra-heading'},
+              h('h3',{id:'mr-extra-heading'},t('Outside the Top 5','Fuera del Top 5')),
+              h('ul',{style:{margin:'0',paddingInlineStart:'1.15rem'}},extras.map(({key,item})=>h('li',{key},
+                t(key,labels[key]||key)+': ',
+                h('button',{type:'button',className:'mr-item','aria-pressed':item.id===displayed?.id,onClick:()=>{Item(item.id);HistoryOpen(true)}},t(item.en,item.es)),
+                ' ',h('span',{className:'mr-pos'},'≈ +'+coin(score(item),lang)),' ',h('span',{className:'mr-note'},t('per unit vs. NPC','por unidad frente al NPC')))))):null),
           displayed?h('details',{className:'mr-card mr-history-card',open:historyOpen,onToggle:e=>HistoryOpen(e.currentTarget.open)},
             h('summary',null,t('Price history','Histórico de precios')),
             h(History,{item:displayed,observations:data.observations,market,lang})):null),
