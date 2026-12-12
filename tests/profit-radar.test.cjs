@@ -219,3 +219,36 @@ test('economics keep different metrics and require verified requirements and cos
   assert.deepEqual(E.disenchantingExpectedProfit(de),{kind:'disenchanting-expected-profit',copper:42.5});
   assert.equal(E.disenchantingExpectedProfit({...de,outcomes:de.outcomes.slice(0,1)}),null);
 });
+
+test('coverage counts base IDs, recent quotes and context separately before limiting each category',()=>{
+  const preview={auctionCut:.05,items:[{id:2,en:'Negative',es:'Negativo',vendor:60,rawCooking:4}],routes:[]};
+  const alliance={records:1000,quotes:[[1,2536,100],[2,2536,10],[3,2536,99],[4,2530,99],[5,null,99],[6,2536,99]]};
+  const horde={records:10,quotes:[[1,2536,900]]};
+  const feed={schema:1,savedAt:new Date(now).toISOString(),markets:{alliance,horde}};
+  const catalog={schema:1,rows:[
+    [1,'Zone-eligible',1,4,null,{alliance:{'Zephras Isle':4}}],
+    [4,'Stale',1,1,null,{alliance:{'Zephras Isle':1}}],
+    [5,'Undated',1,1,null,{alliance:{'Zephras Isle':1}}],
+    [6,'Other starter',1,4,null,{alliance:{'Dun Morogh':4}}],
+  ]};
+  const data=E.hydrate(preview,feed,catalog);
+  const result=E.rank(data,{...luna,startingZone:'Zephras Isle'},now);
+  assert.deepEqual(result.coverage,{records:1000,analyzed:6,current:4,eligible:2});
+  assert.deepEqual(items(result).map(x=>x.item.id),[1]);
+  assert.equal(result.best.latest.minimum,100);
+  assert.equal(result.best.potentialReason,'loot');
+  assert.deepEqual(E.rank(data,{...luna,startingZone:'Zephras Isle'},now+72*3600000).coverage,
+    {records:1000,analyzed:6,current:0,eligible:0});
+});
+test('analyzes thousands without an analysis cap or more than five displayed per category',()=>{
+  const n=7100;
+  const quotes=Array.from({length:n},(_,i)=>[10000+i,2536,100+i]);
+  const catalog={schema:1,rows:quotes.map(([id])=>[id,'Market item',1,18,null])};
+  const feed={schema:1,savedAt:new Date(now).toISOString(),markets:{alliance:{records:n*3,quotes},horde:{records:0,quotes:[]}}};
+  const result=E.rank(E.hydrate({auctionCut:.05},feed,catalog),rowan,now);
+  assert.deepEqual(result.coverage,{records:n*3,analyzed:n,current:n,eligible:n});
+  assert.equal(items(result).length,5);
+  assert.equal(result.best.item.id,10000+n-1);
+  const dup={...feed,markets:{...feed.markets,alliance:{records:n*3,quotes:[...quotes,quotes[0]]}}};
+  assert.throws(()=>E.hydrate({auctionCut:.05},dup,catalog),/Duplicate base IDs/);
+});

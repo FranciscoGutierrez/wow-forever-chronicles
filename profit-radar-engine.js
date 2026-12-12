@@ -112,31 +112,71 @@
     }
     return {kind:'disenchanting-expected-profit',copper:revenue-cost-expectedLostDeposit-otherCopperCosts};
   }
+  function hydrate(preview,source,catalog){
+    if(source?.schema!==1||catalog?.schema!==1||!Number.isFinite(parseTime(source.savedAt)))throw Error('Invalid coverage data');
+    const items=new Map((preview.items||[]).map(i=>[i.id,i]));
+    for(const [id,name,vendor,alliance,horde,starterZones] of catalog.rows){
+      if(!positiveInt(id)||typeof name!=='string'||!name||!isCopper(vendor))continue;
+      const evidence={alliance:positiveInt(alliance)?alliance:null,horde:positiveInt(horde)?horde:null};
+      const curated=items.get(id);
+      if(curated)items.set(id,{...curated,catalogLoot:evidence,starterZones});
+      else items.set(id,{id,en:name,es:name,vendor,catalogLoot:evidence,starterZones});
+    }
+    const counts={};
+    const observations=[];
+    const epoch=Date.UTC(2020,0,1);
+    const dayString=d=>Number.isInteger(d)&&d>=0&&d<40000?new Date(epoch+d*DAY).toISOString().slice(0,10):null;
+    for(const market of ['alliance','horde']){
+      const entry=source.markets?.[market];
+      if(!entry||!isCopper(entry.records)||!Array.isArray(entry.quotes))throw Error('Invalid market coverage');
+      if(new Set(entry.quotes.map(row=>row[0])).size!==entry.quotes.length||entry.records<entry.quotes.length)throw Error('Duplicate base IDs in market coverage');
+      counts[market]=entry.records;
+      for(const [id,day,copper,previousDay,previousCopper] of entry.quotes){
+        if(!positiveInt(id))throw Error('Invalid base ID');
+        observations.push({id,market,day:dayString(day),minimum:copper});
+        if(Number.isInteger(day)&&Number.isInteger(previousDay)&&previousDay<day&&positiveInt(previousCopper)){
+          observations.push({id,market,day:dayString(previousDay),minimum:previousCopper});
+        }
+      }
+    }
+    return {...preview,savedAt:source.savedAt,items:[...items.values()],observations,counts};
+  }
   function rank(data,character,now){
     const book=priceBook(data,character.market,now);
-    const routes=data.routes||[];
+    const routesById=new Map();
+    for(const route of data.routes||[]){
+      if(routeEligibility(route,character)!=='ineligible'&&!routesById.has(route.id))routesById.set(route.id,route);
+    }
+    const unique=new Set((data.observations||[]).filter(o=>o.market===character.market&&positiveInt(o.id)).map(o=>o.id));
+    let current=0,eligible=0,staleCount=0;
+    for(const series of book.values())if(now-series[0].at<=FRESH)current++;
     const items=[];
-    let staleCount=0;
     for(const item of data.items||[]){
-      const route=routes.find(r=>r.id===item.id&&routeEligibility(r,character)!=='ineligible');
+      const route=routesById.get(item.id);
       const eligibility=route?routeEligibility(route,character):null;
       const surplus=character.professions.includes(item.surplus)?item.surplus:null;
       const hasLevel=Number.isInteger(character.level);
       const cooking=hasLevel&&item.rawCooking>0&&character.level>=item.rawCooking;
       const fishing=hasLevel&&item.rawFishing>0&&character.level>=item.rawFishing;
-      if(!route&&!surplus&&!cooking&&!fishing)continue;
+      const lootLevel=hasLevel&&character.level<=5&&character.startingZone
+        ? item.starterZones?.[character.market]?.[character.startingZone] : item.catalogLoot?.[character.market];
+      const catalogLoot=hasLevel&&positiveInt(lootLevel)&&character.level>=lootLevel;
+      if(!route&&!surplus&&!cooking&&!fishing&&!catalogLoot)continue;
       const series=book.get(item.id)||[];
       if(!series.length)continue;
       const latest=series[0];
       if(now-latest.at>FRESH){staleCount++;continue;}
       const premium=ahPremium(latest.minimum,item.vendor,data.auctionCut);
-      if(!premium||premium.copper<=0)continue;
+      if(!premium)continue;
+      eligible++;
+      if(premium.copper<=0)continue;
       const notes=popularity(item,series,data.scans,character.market,now);
       const group=cooking?(character.professions.includes('Cooking')?'Cooking':'Loot'):
         fishing?(character.professions.includes('Fishing')?'Fishing':'RawFish'):
         surplus||route?.profession||'Loot';
-      const potential=eligibility==='potential'&&!surplus&&!cooking&&!fishing;
-      items.push({item,group,premium:premium.copper,latest,previous:series[1]||null,popularity:notes,potential});
+      const potentialReason=eligibility==='potential'&&!surplus&&!cooking&&!fishing?'skill':
+        !route&&!surplus&&!cooking&&!fishing&&catalogLoot?'loot':null;
+      items.push({item,group,premium:premium.copper,latest,previous:series[1]||null,popularity:notes,potential:potentialReason!==null,potentialReason});
     }
     const compare=(a,b)=>b.premium-a.premium||a.item.id-b.item.id;
     items.sort(compare);
@@ -160,7 +200,7 @@
         insight=base.filter(x=>x.popularity.label!=='Unknown').sort((a,b)=>popValue[b.popularity.label]-popValue[a.popularity.label]||compare(a,b))[0];
       }
     }
-    return {groups:[...groups],best,insight,staleCount};
+    return {groups:[...groups],best,insight,staleCount,coverage:{records:isCopper(data.counts?.[character.market])?data.counts[character.market]:null,analyzed:unique.size,current,eligible}};
   }
-  globalThis.ProfitRadarEngine=Object.freeze({rank,knownSkill,observationTime,priceBook,popularity,ahPremium,gatheringRevenue,craftingNetProfit,disenchantingExpectedProfit});
+  globalThis.ProfitRadarEngine=Object.freeze({rank,hydrate,knownSkill,observationTime,priceBook,popularity,ahPremium,gatheringRevenue,craftingNetProfit,disenchantingExpectedProfit});
 })();

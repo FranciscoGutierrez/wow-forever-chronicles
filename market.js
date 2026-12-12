@@ -7,7 +7,7 @@
   const {React,createRoot,ConfigProvider,Tag,Select,theme}=ui;
   const h=React.createElement, {useState,useEffect}=React;
   const roster={
-    luna:['Luna Dreamshard','alliance',4,['Tailoring','Enchanting']],
+    luna:['Luna Dreamshard','alliance',4,['Tailoring','Enchanting'],'Zephras Isle'],
     rowan:['Rowan Ravenshade','alliance',25,['Skinning','Herbalism']],
     aveline:['Aveline Ravenshade','alliance',25,[]],
     rosaline:['Rosaline Witherstorm','horde',25,['Skinning','Mining']],
@@ -29,10 +29,9 @@
     const i=Math.abs(n),g=Math.floor(i/10000),s=Math.floor(i/100)%100,c=i%100;
     return (n<0?'−':'')+[g?g+'g':'',s?s+(lang==='es'?'p':'s'):'',c||!g&&!s?c+'c':''].filter(Boolean).join(' ');
   };
-  function ProfitHelp({lang}){
+  function RadarHelp({id, label, desc, compact=false}){
     const [hover,Hover]=useState(false),[pin,Pin]=useState(false);
-    const es=lang==='es', open=hover||pin;
-    const desc=es?'Ganancia = extra frente al NPC si se vende. Incluye el 5% de comisión; no incluye depósitos perdidos. Popularidad estima presencia en capturas de la subasta, no demanda ni ventas. Potencial indica habilidad de recolección no verificada.':'Profit = extra over NPC if sold. Includes the 5% AH cut; excludes lost deposits. Popularity estimates presence in AH scans, not demand or sales. Potential means gathering skill is unverified.';
+    const open=hover||pin;
     return h('span',{
       style:{position:'relative',display:'inline-flex',marginBlockStart:'.12rem'},
       onPointerEnter:e=>{if(e.pointerType==='mouse')Hover(true)},
@@ -40,12 +39,12 @@
       onKeyDown:e=>{if(e.key==='Escape'&&open){e.stopPropagation();Pin(false);Hover(false)}}
     },
     h('button',{type:'button',className:'mr-item',
-      'aria-label':es?'Cómo se calcula la ganancia':'How profit is calculated',
-      'aria-expanded':open,'aria-describedby':open?'mr-profit-tooltip':undefined,
+      'aria-label':label,
+      'aria-expanded':open,'aria-describedby':open?id:undefined,
       onClick:()=>{if(pin){Pin(false);Hover(false)}else Pin(true)},onBlur:()=>{Pin(false);Hover(false)},
-      style:{padding:'0',inlineSize:'2rem',blockSize:'2rem',borderRadius:'50%',color:'var(--gold)',fontWeight:650}
+      style:{padding:'0',inlineSize:compact?'1.22rem':'2rem',blockSize:compact?'1.22rem':'2rem',borderRadius:'50%',color:'var(--gold)',fontWeight:650}
     },'i'),
-    open?h('span',{id:'mr-profit-tooltip',role:'tooltip',style:{
+    open?h('span',{id,role:'tooltip',style:{
       position:'absolute',zIndex:10,insetInlineEnd:0,top:'100%',
       width:'min(15rem, 70vw)',padding:'.55rem .7rem',border:'1px solid var(--rule)',
       borderRadius:'6px',background:'var(--ink)',color:'var(--paper)',
@@ -66,7 +65,9 @@
       const redirect=()=>{if(location.hash.split('?')[0]===marketHash)chooseHero(byHash());};
       window.addEventListener('hashchange',redirect);
       redirect();
-      fetch('./data/market-preview.json?v=5').then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()}).then(Data).catch(()=>ErrorState(true));
+      const read=path=>fetch(path).then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()});
+      Promise.all([read('./data/market-preview.json?v=5'),read('./data/auctionator-coverage.json?v=1'),read('./data/market-catalog.json?v=1')])
+        .then(([preview,snapshot,catalog])=>Data(engine.hydrate(preview,snapshot,catalog))).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
@@ -79,11 +80,24 @@
       }
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
-    const [name,faction,level,professions]=roster[hero];
-    const character={name,market:faction,level,professions,skills:data.characterSkills?.[hero]};
+    const [name,faction,level,professions,startingZone]=roster[hero];
+    const character={name,market:faction,level,professions,startingZone,skills:data.characterSkills?.[hero]};
     const rootStyle=getComputedStyle(document.documentElement);
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
-    const {groups,best,insight,staleCount}=engine.rank(data,character,Date.now());
+    const {groups,best,insight,staleCount,coverage}=engine.rank(data,character,Date.now());
+    const fmt=new Intl.NumberFormat(lang==='es'?'es-MX':'en-US');
+    const coverageValues=[
+      [coverage.records,t('Auctionator records','registros de Auctionator')],
+      [coverage.analyzed,t('unique analyzed','únicos analizados')],
+      [coverage.current,t('fresh prices','precios vigentes')],
+      [coverage.eligible,t('character-eligible','elegibles para el personaje')],
+    ];
+    const coverageTip=t(
+      'Records are cached Auctionator price keys, including variants; not auctions, historical rows or sales. Unique means one base item ID tested. Fresh means the base price is at most 48 hours old. Eligible means fresh with an NPC value and a compatible acquisition source or profession; includes potential routes and is counted before filtering for positive profit and Top 5.',
+      'Registros: claves de precio de Auctionator, incluidas variantes; no son subastas, filas históricas ni ventas. Únicos: un ID base por objeto evaluado. Vigentes: precio base de hasta 48 horas. Elegibles: precio vigente, valor NPC y una fuente compatible o profesión; incluye rutas potenciales y se cuenta antes de filtrar por margen positivo y Top 5.');
+    const profitTip=t(
+      'Profit = extra over NPC if sold. Includes the 5% AH cut; excludes lost deposits. Popularity estimates presence in AH scans, not demand or sales. Potential means a gathering requirement or loot source is unverified.',
+      'Ganancia = extra frente al NPC si se vende. Incluye el 5% de comisión; no incluye depósitos perdidos. Popularidad estima presencia en capturas, no demanda ni ventas. Potencial indica que un requisito de recolección o una fuente de botín falta por confirmar.');
     const labels={Fishing:'Pesca',Cooking:'Cocina',Enchanting:'Encantamiento',Tailoring:'Sastrería',Mining:'Minería',Skinning:'Desuello',Herbalism:'Herboristería',Engineering:'Ingeniería',Loot:'Botín'};
     const groupName=key=>key==='RawFish'?t('Raw fish','Pescado crudo'):t(key,labels[key]||key);
     const popLabel=label=>t(label,({High:'Alta',Medium:'Media',Low:'Baja',Unknown:'Sin datos'})[label]);
@@ -118,7 +132,12 @@
     return h(ConfigProvider,{theme:{algorithm:[skin==='parchment'?theme.defaultAlgorithm:theme.darkAlgorithm,theme.compactAlgorithm],token:{colorPrimary:getColor('--accent','#e1bd82'),colorBgContainer:getColor('--panel','#1e3027')}}},
       h('div',{className:'mr-shell'},
         h('div',{className:'mr-hero'},h('div',null,h('div',{className:'label'},'Azeroth Market Intelligence'),h('h1',null,'Profit Radar'),h('p',null,t('See what the market offers, then check what your character can do.','Mira qué paga el mercado y después qué puede hacer tu personaje.'))),
-          h('div',{className:'mr-stamp'},stamp?h(Tag,{color:hours>48?'orange':'green'},hoursLabel):null,stamp?h('div',null,new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt))):null,h('div',{className:'mr-note'},t('Auctionator · Mexico City time · not live prices','Auctionator · hora de CDMX · no son precios en tiempo real')))),
+          h('div',{className:'mr-stamp'},stamp?h(Tag,{color:hours>48?'orange':'green'},hoursLabel):null,stamp?h('div',null,new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt))):null,h('div',{className:'mr-note'},t('Auctionator · Mexico City time · not live prices','Auctionator · hora de CDMX · no son precios en tiempo real')),
+            h('div',{className:'mr-coverage mr-note','aria-label':t('Market coverage','Cobertura del mercado')},
+              h('div',{className:'mr-coverage-line'},h('strong',null,marketName(faction)),
+                h(RadarHelp,{id:'mr-coverage-tooltip',label:t('How market coverage is counted','Cómo se mide la cobertura'),desc:coverageTip,compact:true})),
+              h('div',{className:'mr-coverage-values'},coverageValues.map(([n,label])=>
+                h('span',{key:label},h('strong',null,n===null?'—':fmt.format(n)),' ',label)))))),
         h('div',{className:'mr-grid mr-dashboard-layout'},
           h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
@@ -134,7 +153,7 @@
                 ' · +'+coin(insight.premium,lang)+t('/unit vs. NPC if sold','/unidad frente al NPC si se vende')]:
                 staleCount?t('Refresh stale item prices.','Actualiza los precios vencidos.'):t('No recent positive margins.','No hay márgenes positivos recientes.')))),
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
-            h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
+            h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(RadarHelp,{id:'mr-profit-tooltip',label:t('How profit is calculated','Cómo se calcula la ganancia'),desc:profitTip})),
             h('p',{className:'mr-note'},t('Up to five materials per category, ranked by extra per unit over NPC. Recent positive margins only.','Hasta cinco materiales por categoría, ordenados por ganancia extra frente al NPC por unidad. Solo márgenes positivos recientes.')),
             groups.length?h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
               groups.map(([key,items])=>h('tbody',{key},
@@ -144,11 +163,11 @@
                   const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry),popular(entry)];
                   return h('tr',{key:item.id},h('th',{scope:'row'},(k+1)+'. '+t(item.en,item.es),
                     item.id===best?.item.id?h('span',{role:'img','aria-label':t('Best profit','Mayor ganancia'),title:t('Best profit','Mayor ganancia'),className:'mr-star'},'★'):null,
-                    potential?h('small',{className:'mr-note mr-potential',title:t('Gathering skill is unverified','Habilidad de recolección sin verificar')},t('Potential','Potencial')):null),
+                    potential?h('small',{className:'mr-note mr-potential',title:entry.potentialReason==='loot'?t('Level from community loot data; check in game','Nivel según un catálogo comunitario; verifica en el juego'):t('Gathering requirement is unverified','Requisito de recolección sin verificar')},t('Potential','Potencial')):null),
                     values.map((v,n)=>h('td',{key:n,'data-col':fields[n+1],className:n===2?'mr-pos':undefined},v)));
                 })
               )))):h('p',{className:'mr-note'},staleCount?t('Refresh the scan to get recent item prices.','Actualiza la captura para obtener precios recientes por objeto.'):t('No recent positive sale candidates for this character.','No hay ventas recientes con margen positivo para este personaje.')))),
-        h('p',{className:'mr-sources'},t('Sources: Auctionator snapshot; ','Fuentes: captura de Auctionator; '),h('a',{href:'https://wowfah.com/item/linen-cloth'},t('NPC prices and AH fee','precios NPC y comisión AH')),', ',h('a',{href:'https://wowfah.com/item/linen-bag'},t('bag and thread','bolsa e hilo')),', ',h('a',{href:'https://wowforever.ninja/professions/tailoring/3755-linen-bag/'},t('observed recipe requirement','requisito observado de la receta')),', ',h('a',{href:'https://umbralmarket.com/forever'},'Umbral Market (recipes / recetas)'),', ',h('a',{href:'https://azerothprime.com/en/forever/professions/tailoring'},t('training thresholds','rangos de entrenamiento')),'.')));
+        h('p',{className:'mr-sources'},t('Sources: Auctionator snapshot; ','Fuentes: captura de Auctionator; '),h('a',{href:'https://gblaku.github.io/wow-forever-kb/'},t('WoW Forever Armory item catalog','catálogo de WoW Forever Armory')),', ',h('a',{href:'https://wowfah.com/item/linen-cloth'},t('NPC prices and AH fee','precios NPC y comisión AH')),', ',h('a',{href:'https://wowfah.com/item/linen-bag'},t('bag and thread','bolsa e hilo')),', ',h('a',{href:'https://wowforever.ninja/professions/tailoring/3755-linen-bag/'},t('observed recipe requirement','requisito observado de la receta')),', ',h('a',{href:'https://umbralmarket.com/forever'},'Umbral Market (recipes / recetas)'),', ',h('a',{href:'https://azerothprime.com/en/forever/professions/tailoring'},t('training thresholds','rangos de entrenamiento')),'.')));
   }
   createRoot(mount).render(h(App));
   for(const k of Object.keys(roster)){
