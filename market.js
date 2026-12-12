@@ -29,7 +29,7 @@
     const i=Math.abs(n),g=Math.floor(i/10000),s=Math.floor(i/100)%100,c=i%100;
     return (n<0?'−':'')+[g?g+'g':'',s?s+(lang==='es'?'p':'s'):'',c||!g&&!s?c+'c':''].filter(Boolean).join(' ');
   };
-  function RadarHelp({id, label, desc, compact=false}){
+  function RadarHelp({id, label, desc, compact=false, trigger=null}){
     const [hover,Hover]=useState(false),[pin,Pin]=useState(false);
     const open=hover||pin;
     return h('span',{
@@ -38,12 +38,12 @@
       onPointerLeave:()=>Hover(false),
       onKeyDown:e=>{if(e.key==='Escape'&&open){e.stopPropagation();Pin(false);Hover(false)}}
     },
-    h('button',{type:'button',className:'mr-item',
+    h('button',{type:'button',className:trigger===null?'mr-item':'mr-drop-trigger',
       'aria-label':label,
       'aria-expanded':open,'aria-describedby':open?id:undefined,
       onClick:()=>{if(pin){Pin(false);Hover(false)}else Pin(true)},onBlur:()=>{Pin(false);Hover(false)},
-      style:{padding:'0',inlineSize:compact?'1.22rem':'2rem',blockSize:compact?'1.22rem':'2rem',borderRadius:'50%',color:'var(--gold)',fontWeight:650}
-    },'i'),
+      style:trigger===null?{padding:'0',inlineSize:compact?'1.22rem':'2rem',blockSize:compact?'1.22rem':'2rem',borderRadius:'50%',color:'var(--gold)',fontWeight:650}:undefined
+    },trigger??'i'),
     open?h('span',{id,role:'tooltip',style:{
       position:'absolute',zIndex:10,insetInlineEnd:0,top:'100%',
       width:'min(15rem, 70vw)',padding:'.55rem .7rem',border:'1px solid var(--rule)',
@@ -137,7 +137,7 @@
     const stampText=stamp?new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt)):null;
     const showPopularity=groups.some(([,rows])=>rows.some(entry=>entry.popularity.label!=='Unknown'));
     const allLow=groups.length>0&&groups.every(([,rows])=>rows.every(entry=>entry.priceConfidence.status==='low'));
-    const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia'),t('Drop %','Drop %'),t('Gold/h','Oro/h')];
+    const fields=[t('Item','Objeto'),'Vendor','AH','Profit','%','G/Hr'];
     if(showPopularity)fields.push(t('Popularity','Popularidad'));
     const geoLabel=entry=>({local:t('Local','Local'),nearby:t('Nearby','Cercano'),remote:t('Remote','Remoto'),unknown:t('Source unverified','Origen sin verificar')})[entry.geography.type];
     const choices={bolt:t('Linen bolt vs. two cloth','Pieza de lino vs. dos paños'),
@@ -163,19 +163,17 @@
       const stats=farmByItem.get(item.id), info=stats?.evidence;
       const reference=data.marketContext?.dropReferences?.[item.id];
       const hourly=stats?.farm?.[farmMetric];
-      const drop=info?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(info.chance):null;
-      const detail=info?(info.actor||info.zone)+' · '+info.zone+' · '+
-        (info.sample==null?t('sample not reported','muestra no informada'):'n='+fmt.format(info.sample)):t('No verified drop rate for this route','Sin tasa de drop verificada para esta ruta');
+      const rate=info||reference;
+      const drop=Number.isFinite(rate?.chance)?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(rate.chance):null;
+      const origin=info?'WoW Forever':reference?.edition==='classic'?'Classic':reference?.edition||t('Other','Otro');
+      const detail=rate?[origin,rate.actor,rate.zone,rate.sample!=null?'n='+fmt.format(rate.sample):null,
+        reference&&!info?t('Reference only, not used for farming','Solo referencia, no se usa para farmeo'):null].filter(Boolean).join(' · '):null;
       const valueHint=Number.isFinite(hourly)?t('Estimated material value, not confirmed sales.','Valor estimado de materiales, no ventas confirmadas.')+
         (farmMetric==='afterCostsCopperPerHour'?t(' After recorded costs.',' Después de costos registrados.'):t(' Before unrecorded costs.',' Antes de costos no registrados.'))
         :t('No supported hourly estimate for this route.','Sin estimación por hora respaldada para esta ruta.');
       const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry),
-        info?h('span',null,h('a',{href:info.source,title:detail,className:'mr-quantity'},drop),
-          stats.geography.type==='remote'||stats.geography.type==='nearby'?h('small',{className:'mr-note mr-potential'},info.zone):null):
-          h('span',{title:detail,className:'mr-note'},'—',
-            reference?.edition==='classic'?h('small',{className:'mr-note mr-potential'},h('a',{href:reference.source,
-              title:t('Classic reference only; not observed in Forever','Solo referencia de Classic; no verificada en Forever')+' · '+reference.actor+' · '+reference.zone},
-              new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(reference.chance)+' Classic')):null),
+        drop?h(RadarHelp,{id:'mr-drop-'+item.id,label:drop+' · '+origin,desc:detail,trigger:drop}):
+          h('span',{title:t('No sourced drop rate','Sin tasa de drop documentada'),className:'mr-note'},'—'),
         h('span',{title:valueHint,className:Number.isFinite(hourly)?'mr-quantity':'mr-note'},Number.isFinite(hourly)?coin(Math.round(hourly),lang):'—')];
       if(showPopularity)values.push(popular(entry));
       return h('tr',{key:item.id},h('th',{scope:'row'},h('span',{className:'mr-item-cell'},
