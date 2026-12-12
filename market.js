@@ -66,7 +66,7 @@
       window.addEventListener('hashchange',redirect);
       redirect();
       const read=path=>fetch(path).then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()});
-      Promise.all([read('./data/market-preview.json?v=6'),read('./data/auctionator-coverage.json?v=1'),read('./data/market-catalog.json?v=1'),
+      Promise.all([read('./data/market-preview.json?v=6'),read('./data/auctionator-coverage.json?v=2'),read('./data/market-catalog.json?v=1'),
         read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=3'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
         .then(([preview,snapshot,catalog,sources,context,icons])=>Data(engine.hydrate(preview,snapshot,catalog,sources,context,icons))).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
@@ -132,9 +132,10 @@
       const label=stack?t('Estimated for a stack of ','Estimado para un stack de ')+n+': '+(stack.copper>0?'+':'')+coin(stack.copper,lang):undefined;
       return h('span',{className:'mr-price',title:label},'≈ '+(entry.premium>0?'+':'')+coin(entry.premium,lang));
     };
-    const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
+    const savedAt=data.marketSavedAt?.[faction]||data.savedAt;
+    const hours=(Date.now()-Date.parse(savedAt))/3600000;
     const stamp=Number.isFinite(hours);
-    const stampText=stamp?new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt)):null;
+    const stampText=stamp?new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(savedAt)):null;
     const showPopularity=groups.some(([,rows])=>rows.some(entry=>entry.popularity.label!=='Unknown'));
     const allLow=groups.length>0&&groups.every(([,rows])=>rows.every(entry=>entry.priceConfidence.status==='low'));
     const fields=[t('Item','Objeto'),'Vendor','AH','Profit','%'];
@@ -182,7 +183,7 @@
         h('div',{className:'mr-hero'},h('div',null,h('div',{className:'label'},'Azeroth Market Intelligence'),h('h1',null,'Profit Radar'),h('p',null,t('See what the market offers, then check what your character can do.','Mira qué paga el mercado y después qué puede hacer tu personaje.'))),
           h('div',{className:'mr-stamp mr-note'},
             stamp?h('div',{className:'mr-stamp-time',title:t('Saved Auctionator snapshot, not live prices','Captura guardada de Auctionator, no son precios en tiempo real')},
-              'Auctionator · ',h('time',{dateTime:data.savedAt},stampText),' CDMX',
+              'Auctionator · ',h('time',{dateTime:savedAt},stampText),' CDMX',
               hours>48?h('span',{className:'mr-neg'},t(' · Old',' · Antigua')):null):null,
             h('div',{className:'mr-coverage','aria-label':t('Market coverage','Cobertura del mercado')},
               h('div',{className:'mr-coverage-line'},
