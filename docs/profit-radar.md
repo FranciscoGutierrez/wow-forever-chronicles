@@ -83,3 +83,5 @@ La columna **%** muestra solo el porcentaje; el tooltip identifica la versión y
 La categoría general **Loot** se conserva en los datos de origen para futuro análisis (incluido desencantar), pero no alimenta la tabla, las estrellas ni el insight. Los ingredientes tipificados como Alimentos/Pescado crudos o material de una profesión permanecen en su propia categoría. Los contadores siguen midiendo el universo analizado, no solo las filas mostradas.
 
 La columna G/Hr se retiró de la interfaz. El Radar conserva margen por unidad, porcentaje de drop, procedencia y sugerencias de venta/farmeo sin mostrar una proyección horaria.
+
+Cuando se guarda un escaneo nuevo, la fecha de actualización se conserva por facción. Si Auctionator agrupa dos capturas en el mismo día, los precios distintos o nuevos se entienden como valores observados en capturas guardadas, no como fecha de una subasta específica ni evidencia de ventas. Los importes que no cambian conservan la precisión diaria.
