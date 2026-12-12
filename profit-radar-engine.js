@@ -280,6 +280,16 @@
       afterCostsCopperPerHour:completeCosts?materialCopperPerHour-cost*3600/seconds:null,
       confirmedSalesCopperPerHour:null,sessions:used,seconds};
   }
+  function premiumPerHour(entry,stats){
+    const premium=entry?.premium;
+    if(!Number.isFinite(premium)||premium<=0||!stats?.scenarioAllowed)return null;
+    if (Number.isFinite(stats.farm?.unitsPerHour))return {mode:'observed',copperPerHour:premium*stats.farm.unitsPerHour};
+    const evidence=stats.evidence;
+    if(!evidence?.sample||!unit(evidence.chance)||evidence.chance<=0)return null;
+    const attemptsPerHour=60, meanQuantity=evidence.meanQuantity??1;
+    return {mode:'scenario',copperPerHour:attemptsPerHour*evidence.chance*meanQuantity*premium,
+      attemptsPerHour,meanQuantity,quantityAssumed:evidence.meanQuantity==null};
+  }
   function rank(data,character,now){
     const book=priceBook(data,character.market,now);
     const routesById=new Map(),materialProfessions=new Map();
@@ -354,11 +364,12 @@
         if(!evidence)continue;
         const observed=geography([s],character,context);
         if(!observed.source)continue;
-        dropStats.push({...entry,geography:observed,evidence,farm:null});
         const geo=farmAccess(s,character,context);
+        const scenarioAllowed=!!geo&&!['above-range','below-range'].includes(entry.priceConfidence.status);
+        dropStats.push({...entry,geography:observed,evidence,farm:null,scenarioAllowed});
         if(!geo)continue;
         const farm=farmEstimate({entry,source:s,evidence,character,context,cut:data.auctionCut,now});
-        const candidate={...entry,geography:geo,evidence,farm};
+        const candidate={...entry,geography:geo,evidence,farm,scenarioAllowed};
         // Outlier quotes still appear in the sell table, but aren't a sound farm basis.
         if(!['above-range','below-range'].includes(entry.priceConfidence.status)){
           if(farm)measured.push(candidate);
@@ -381,5 +392,5 @@
     for(const x of [bestFarm||farmLead,...measured,...dropStats])if(x&&!farmByItem.has(x.item.id))farmByItem.set(x.item.id,x);
     return {groups:[...groups],best,insight,active:bestFarm||farmLead,bestFarm,farmLead,farmMetric:metric,farmByItem,crafts:recipeComparisons(data,character,book,now),staleCount,coverage:{records:isCopper(data.counts?.[character.market])?data.counts[character.market]:null,analyzed:unique.size,current,eligible}};
   }
-  globalThis.ProfitRadarEngine=Object.freeze({rank,hydrate,dropEvidence,farmEstimate,geography,priceConfidence,recipeComparisons,knownSkill,observationTime,priceBook,popularity,ahPremium,gatheringRevenue,craftingNetProfit,disenchantingExpectedProfit});
+  globalThis.ProfitRadarEngine=Object.freeze({rank,hydrate,dropEvidence,farmEstimate,premiumPerHour,geography,priceConfidence,recipeComparisons,knownSkill,observationTime,priceBook,popularity,ahPremium,gatheringRevenue,craftingNetProfit,disenchantingExpectedProfit});
 })();
