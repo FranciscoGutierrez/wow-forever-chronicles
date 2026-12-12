@@ -112,7 +112,8 @@
       const group=byProfession.get(key);
       if(group.length<5)group.push({i,rank:group.length+1});
     });
-    const groups=fresh?[...byProfession].filter(([,items])=>items.length):[];
+    const groups=fresh?[...byProfession].filter(([,items])=>items.length)
+      .sort(([,a],[,b])=>score(b[0].i)-score(a[0].i)||a[0].i.id-b[0].i.id):[];
     const best=fresh?positive[0]:null;
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
