@@ -77,3 +77,5 @@
 .mr-star-legend{display:flex;gap:.25rem .7rem;flex-wrap:wrap}
 .mr-star-legend .mr-star{margin-inline-start:0}
 .mr-farm-meta a{color:inherit}
+
+.mr-quantity{white-space:nowrap;font-variant-numeric:tabular-nums}
