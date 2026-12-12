@@ -221,6 +221,65 @@
           character.knownRecipes?.includes(r.spellId)===true&&(!r.tool||character.tools?.includes(r.tool)===true)};
     });
   }
+  const attemptBases={drop:'looted-corpse',skinning:'skin',mining:'node',herbalism:'node',fishing:'cast',craft:'craft'};
+  const gatheringProfessions={skinning:'Skinning',mining:'Mining',herbalism:'Herbalism',fishing:'Fishing'};
+  function farmMethod(source){
+    return source.kind==='gather'
+      ? Object.keys(gatheringProfessions).find(k=>gatheringProfessions[k]===source.profession) : source.kind;
+  }
+  function dropEvidence(source){
+    const kind=farmMethod(source);
+    if(source.edition!=='forever'||source.verified!==true||!attemptBases[kind]||
+      typeof source.source!=='string'||!/^https:\/\//.test(source.source)||
+      source.attemptBasis!==attemptBases[kind]||!unit(source.chance)||source.chance<=0)return null;
+    const sample=positiveInt(source.n)?source.n:null;
+    const meanQuantity=Number.isFinite(source.meanQuantity)&&source.meanQuantity>=1?source.meanQuantity:null;
+    return {kind,basis:source.attemptBasis,chance:source.chance,sample,meanQuantity,
+      confidence:sample===null?'sample-unreported':'observed-sample',source:source.source,
+      actor:source.actor||null,zone:source.zone,minLevel:source.minLevel??source.level,maxLevel:source.maxLevel??source.level};
+  }
+  function farmAccess(source,character,context){
+    const geo=geography([source],character,context);
+    if(!['local','nearby'].includes(geo.type)||source.repeatable!==true)return null;
+    const method=farmMethod(source);
+    if(method==='drop')return geo;
+    const profession=gatheringProfessions[method]||source.profession;
+    const skill=knownSkill(character,profession);
+    if(!character.professions.includes(profession)||skill==null||!isCopper(source.skill)||skill<source.skill)return null;
+    if(source.tool&&!character.tools?.includes(source.tool))return null;
+    if(method==='craft'&&(!positiveInt(source.spellId)||!character.knownRecipes?.includes(source.spellId)||
+      (source.station&&!character.stations?.includes(source.station))))return null;
+    return geo;
+  }
+  function farmEstimate({entry,source,evidence,character,context,cut,now}){
+    if(!entry.latest||!Number.isFinite(entry.latest.at)||entry.latest.at>now||now-entry.latest.at>FRESH||
+      evidence.sample==null||evidence.meanQuantity==null||typeof character.id!=='string'||!source.farmId)return null;
+    const registered=(context.farmSessions||[]).filter(s=>s.characterId===character.id&&s.farmId===source.farmId&&
+      s.market===character.market&&s.level===character.level&&keyFor(s.zone)===keyFor(source.zone)&&
+      s.attemptBasis===evidence.basis&&s.mode==='observed'&&Number.isFinite(parseTime(s.observedAt))&&parseTime(s.observedAt)<=now);
+    let count=0,seconds=0,cost=0,completeCosts=true,used=0;
+    for(const s of registered){
+      const parts=[s.activitySeconds,s.travelSeconds,s.recoverySeconds,s.otherSeconds??0];
+      // Explicit wall-clock duration includes travel/recovery; do not add the parts twice.
+      const elapsed=Number.isFinite(s.elapsedSeconds)&&s.elapsedSeconds>0?s.elapsedSeconds:
+        parts.every(n=>Number.isFinite(n)&&n>=0)?parts.reduce((a,b)=>a+b,0):0;
+      if(!Number.isInteger(s.attempts)||s.attempts<0||elapsed<=0)continue;
+      if(s.creaturesKilled!=null&&(!Number.isInteger(s.creaturesKilled)||s.creaturesKilled<s.attempts))continue;
+      if(evidence.kind==='craft'&&(!isCopper(s.operatingCopper)||s.includesInputOpportunityCost!==true))continue;
+      count+=s.attempts;seconds+=elapsed;used++;
+      if(isCopper(s.operatingCopper))cost+=s.operatingCopper;else completeCosts=false;
+    }
+    const netUnit=afterCut(entry.latest.minimum,cut);
+    if(!used||count<=0||netUnit==null)return null;
+    const attemptsPerHour=count*3600/seconds;
+    const unitsPerHour=attemptsPerHour*evidence.chance*evidence.meanQuantity;
+    const npc=entry.item.vendor;
+    const destination=isCopper(npc)&&npc>=netUnit?'npc':'ah';
+    const materialCopperPerHour=unitsPerHour*(destination==='npc'?npc:netUnit);
+    return {attemptsPerHour,unitsPerHour,materialCopperPerHour,destination,
+      afterCostsCopperPerHour:completeCosts?materialCopperPerHour-cost*3600/seconds:null,
+      confirmedSalesCopperPerHour:null,sessions:used,seconds};
+  }
   function rank(data,character,now){
     const book=priceBook(data,character.market,now);
     const routesById=new Map();
@@ -230,7 +289,7 @@
     const unique=new Set((data.observations||[]).filter(o=>o.market===character.market&&positiveInt(o.id)).map(o=>o.id));
     let current=0,eligible=0,staleCount=0;
     for(const series of book.values())if(now-series[0].at<=FRESH)current++;
-    const items=[];
+    const items=[],farmItems=[];
     for(const item of data.items||[]){
       const route=routesById.get(item.id);
       const eligibility=route?routeEligibility(route,character):null;
@@ -250,15 +309,16 @@
       const premium=ahPremium(latest.minimum,item.vendor,data.auctionCut);
       if(!premium)continue;
       eligible++;
-      if(premium.copper<=0)continue;
       const notes=popularity(item,series,data.scans,character.market,now);
       // Market groups describe the item, not abilities the character learned.
       // Fish can be a cooking reagent too, but still belongs in exactly one group.
       const group=rawFish?'RawFish':rawFood?'RawFood':surplus||route?.profession||'Loot';
       const potentialReason=eligibility==='potential'&&!surplus&&!cooking&&!fishing?'skill':
         !route&&!surplus&&!cooking&&!fishing&&catalogLoot?'loot':null;
-      items.push({item,group,premium:premium.copper,latest,previous:series[1]||null,popularity:notes,
-        geography:geo,priceConfidence:priceConfidence(series),potential:potentialReason!==null,potentialReason});
+      const entry={item,group,premium:premium.copper,latest,previous:series[1]||null,popularity:notes,
+        geography:geo,priceConfidence:priceConfidence(series),potential:potentialReason!==null,potentialReason};
+      farmItems.push(entry);
+      if(premium.copper>0)items.push(entry);
     }
     const compare=(a,b)=>b.premium-a.premium||a.item.id-b.item.id;
     items.sort(compare);
@@ -282,17 +342,30 @@
         insight=base.filter(x=>x.popularity.label!=='Unknown').sort((a,b)=>popValue[b.popularity.label]-popValue[a.popularity.label]||compare(a,b))[0];
       }
     }
-    const actionable=items.filter(entry=>{
-      const {source,type}=entry.geography;
-      return (type==='local'||type==='nearby')&&source?.verified===true&&source.repeatable===true&&!source.rare&&
-        (source.kind==='drop'||source.kind==='gather'&&routeEligibility(source,character)==='verified-skill')&&
-        unit(source.chance)&&source.chance>0&&!['above-range','below-range'].includes(entry.priceConfidence.status);
-    });
-    actionable.sort((a,b)=>Number(b.geography.type==='local')-Number(a.geography.type==='local')||
-      Number(b.priceConfidence.status==='in-range')-Number(a.priceConfidence.status==='in-range')||
-      b.geography.source.chance*b.premium-a.geography.source.chance*a.premium||
-      (a.popularity.label!=='Unknown'&&b.popularity.label!=='Unknown'?popValue[b.popularity.label]-popValue[a.popularity.label]:0)||compare(a,b));
-    return {groups:[...groups],best,insight,active:actionable[0]||null,crafts:recipeComparisons(data,character,book,now),staleCount,coverage:{records:isCopper(data.counts?.[character.market])?data.counts[character.market]:null,analyzed:unique.size,current,eligible}};
+    const context=data.marketContext||{};
+    const measured=[],candidates=[];
+    for(const entry of farmItems){
+      for(const s of entry.item.sources||[]){
+        const evidence=dropEvidence(s), geo=evidence?farmAccess(s,character,context):null;
+        if(!geo)continue;
+        const farm=farmEstimate({entry,source:s,evidence,character,context,cut:data.auctionCut,now});
+        const candidate={...entry,geography:geo,evidence,farm};
+        // Outlier quotes still appear in the sell table, but aren't a sound farm basis.
+        if(!['above-range','below-range'].includes(entry.priceConfidence.status)){
+          if(farm)measured.push(candidate);
+          if(!s.rare&&(!farm||(farm.afterCostsCopperPerHour??farm.materialCopperPerHour)>0))candidates.push(candidate);
+        }
+      }
+    }
+    const fullCosts=measured.length>0&&measured.every(x=>x.farm.afterCostsCopperPerHour!==null);
+    const metric=fullCosts?'afterCostsCopperPerHour':'materialCopperPerHour';
+    measured.sort((a,b)=>b.farm[metric]-a.farm[metric]||b.farm.seconds-a.farm.seconds||compare(a,b));
+    // Without a measured hour this is a local lead, not a performance ranking.
+    candidates.sort((a,b)=>Number(b.geography.type==='local')-Number(a.geography.type==='local')||
+      (b.evidence.sample??0)-(a.evidence.sample??0)||a.item.id-b.item.id);
+    const bestFarm=measured[0]&&measured[0].farm[metric]>0?measured[0]:null;
+    const farmLead=candidates[0]||null;
+    return {groups:[...groups],best,insight,active:bestFarm||farmLead,bestFarm,farmLead,farmMetric:metric,crafts:recipeComparisons(data,character,book,now),staleCount,coverage:{records:isCopper(data.counts?.[character.market])?data.counts[character.market]:null,analyzed:unique.size,current,eligible}};
   }
-  globalThis.ProfitRadarEngine=Object.freeze({rank,hydrate,geography,priceConfidence,recipeComparisons,knownSkill,observationTime,priceBook,popularity,ahPremium,gatheringRevenue,craftingNetProfit,disenchantingExpectedProfit});
+  globalThis.ProfitRadarEngine=Object.freeze({rank,hydrate,dropEvidence,farmEstimate,geography,priceConfidence,recipeComparisons,knownSkill,observationTime,priceBook,popularity,ahPremium,gatheringRevenue,craftingNetProfit,disenchantingExpectedProfit});
 })();
