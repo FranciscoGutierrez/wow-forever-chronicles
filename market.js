@@ -178,7 +178,7 @@
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
     const rank=Number(level)>=35&&Number(skill)>=200?t('Artisan training thresholds met','Cumple los umbrales de Artesano'):Number(level)>=20&&Number(skill)>=125?t('Expert training thresholds met','Cumple los umbrales de Experto'):Number(level)>=10&&Number(skill)>=50?t('Journeyman training thresholds met','Cumple los umbrales de Oficial'):t('Apprentice-level scenario','Escenario de Aprendiz');
-    const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('AH net¹','AH neto¹'),t('Extra vs. NPC','Extra vs. NPC')];
+    const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia')];
     const marketOptions=['alliance','horde'].map(m=>({value:m,label:marketName(m)}));
     return h(ConfigProvider,{theme:{algorithm:[skin==='parchment'?theme.defaultAlgorithm:theme.darkAlgorithm,theme.compactAlgorithm],token:{colorPrimary:getColor('--accent','#e1bd82'),colorBgContainer:getColor('--panel','#1e3027')}}},
       h('div',{className:'mr-shell'},
@@ -191,11 +191,11 @@
             sellRows.length?h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
               h('tbody',null,sellRows.map(i=>{
                 const raw=quote(i.id,market), after=raw===null?null:net(raw), delta=after===null?null:after-i.vendor;
-                const values=[coin(i.vendor,lang),raw===null?'—':coin(raw,lang),after===null?'—':'≈ '+coin(after,lang),delta===null?'—':'≈ '+(delta>0?'+':'')+coin(delta,lang)];
+                const values=[coin(i.vendor,lang),raw===null?'—':coin(raw,lang),delta===null?'—':'≈ '+(delta>0?'+':'')+coin(delta,lang)];
                 return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>Item(i.id),'aria-pressed':i.id===displayed?.id,className:'mr-item'},lang==='es'?i.es:i.en)),
-                  values.map((v,j)=>h('td',{key:j,'data-col':fields[j+1],className:j===3&&delta!==null?(delta>0?'mr-pos':delta<0?'mr-neg':''):' '},v)));
+                  values.map((v,j)=>h('td',{key:j,'data-col':fields[j+1],className:j===2&&delta!==null?(delta>0?'mr-pos':delta<0?'mr-neg':''):' '},v)));
               })))):h('p',{className:'mr-note'},t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.')),
-            h('p',{className:'mr-note'},t('¹ If it sells at that price, using a 5% fee and rounding to copper. Lost deposits are not included.','¹ Si se vende a ese precio, con un 5% de comisión estimada y redondeo a cobre. No incluye depósitos perdidos.')),
+            h('p',{className:'mr-note'},t('Profit = extra over the NPC if it sells. Includes the 5% AH cut; excludes lost deposits.','Ganancia = extra frente al NPC si se vende. Incluye la comisión del 5% de la subasta; no incluye depósitos perdidos.')),
             h('div',{className:'mr-market-stats'},['alliance','horde'].map(m=>h('span',{key:m},marketName(m)+' · '+new Intl.NumberFormat(lang==='es'?'es-MX':'en-US').format(data.counts[m])+' '+t('item/variant records','registros de objetos y variantes'))))),
           h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
