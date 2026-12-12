@@ -68,7 +68,11 @@
       const read=path=>fetch(path).then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()});
       Promise.all([read('./data/market-preview.json?v=6'),read('./data/auctionator-coverage.json?v=2'),read('./data/market-catalog.json?v=1'),
         read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=4'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
-        .then(([preview,snapshot,catalog,sources,context,icons])=>Data(engine.hydrate(preview,snapshot,catalog,sources,context,icons))).catch(()=>ErrorState(true));
+        .then(async ([preview,snapshot,catalog,sources,context,icons])=>{
+          const hydrated=engine.hydrate(preview,snapshot,catalog,sources,context,icons);
+          hydrated.characterStates=await (window.CharacterIntelligence?.states||Promise.resolve({})).catch(()=>({}));
+          Data(hydrated);
+        }).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
@@ -81,8 +85,13 @@
       }
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
-    const [name,faction,level,professions,zone]=roster[hero];
-    const character={id:hero,name,market:faction,level,professions,zone,skills:data.characterSkills?.[hero]};
+    const [name,fallbackFaction,fallbackLevel,fallbackProfessions,fallbackZone]=roster[hero];
+    const state=data.characterStates?.[hero];
+    const faction=state?.identity?.market??fallbackFaction,level=state?.progression?.level??fallbackLevel,zone=state?.location?.zone??fallbackZone;
+    const importedSkills={...state?.skills?.Professions,...Object.fromEntries(Object.entries(state?.skills?.['Secondary Skills']||{}).filter(([k])=>['Fishing','Cooking','First Aid'].includes(k)))};
+    const professions=state?.skills?.Professions?Object.keys(importedSkills):fallbackProfessions;
+    const skills=state?.skills?.Professions?Object.fromEntries(Object.entries(importedSkills).map(([k,v])=>[k,{points:v.skill,verifiedAt:state.capturedAt,source:'Forever Character Data Exporter '+state.source.version}])):data.characterSkills?.[hero];
+    const character={id:hero,name,market:faction,level,professions,zone,skills,goldCopper:state?.progression?.goldCopper};
     const rootStyle=getComputedStyle(document.documentElement);
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
     const {groups,best,bestFarm,farmLead,farmByItem,crafts,staleCount,coverage}=engine.rank(data,character,Date.now());
