@@ -137,7 +137,7 @@
     const stampText=stamp?new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt)):null;
     const showPopularity=groups.some(([,rows])=>rows.some(entry=>entry.popularity.label!=='Unknown'));
     const allLow=groups.length>0&&groups.every(([,rows])=>rows.every(entry=>entry.priceConfidence.status==='low'));
-    const fields=[t('Item','Objeto'),'Vendor','AH','Profit','%','G/Hr'];
+    const fields=[t('Item','Objeto'),'Vendor','AH','Profit','%'];
     if(showPopularity)fields.push(t('Popularity','Popularidad'));
     const choices={bolt:t('Linen bolt vs. two cloth','Pieza de lino vs. dos paños'),
       bag:t('Bag from six cloth and thread','Bolsa desde seis paños e hilo'),
@@ -153,7 +153,7 @@
       professions.includes('Enchanting')?h('p',null,t('Sell surplus enchanting materials directly. No reliable disenchant value for a specific green item yet.','Vende los sobrantes de Encantamiento tal cual. Aún no hay un valor fiable para desencantar una pieza verde concreta.')):null);
     const needsFarmRow=farm&&!groups.some(([,entries])=>entries.some(entry=>entry.item.id===farm.item.id));
     const saleLabel=t('Best to Sell','Mejor para vender');
-    const farmLabel=bestFarm?t('Best to Farm','Mejor para farmear'):t('Local farm option · no hourly estimate','Opción local de farmeo · sin estimación por hora');
+    const farmLabel=bestFarm?t('Best to Farm','Mejor para farmear'):t('Local farm option','Opción local de farmeo');
     const star=(className,label)=>h('span',{role:'img','aria-label':label,title:label,className:'mr-star '+className},'★');
     const row=(entry,k)=>{
       const {item}=entry;
@@ -161,22 +161,14 @@
       const isSale=item.id===best?.item.id;
       const stats=farmByItem.get(item.id), info=stats?.evidence;
       const reference=data.marketContext?.dropReferences?.[item.id];
-      const hourly=engine.premiumPerHour(entry,stats);
       const rate=info||reference;
       const drop=Number.isFinite(rate?.chance)?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(rate.chance):null;
       const origin=info?'WoW Forever':reference?.edition==='classic'?'Classic':reference?.edition||t('Other','Otro');
       const detail=rate?[origin,rate.actor,rate.zone,rate.sample!=null?'n='+fmt.format(rate.sample):null,
         reference&&!info?t('Reference only, not used for farming','Solo referencia, no se usa para farmeo'):null].filter(Boolean).join(' · '):null;
-      const valueHint=hourly?.mode==='scenario'?
-        t('Scenario, not measured: 60 attempts/hour × drop rate × quantity × extra over Vendor. Assumes the items sell.','Escenario, no medición: 60 intentos/h × probabilidad × cantidad × extra sobre Vendor. Supone que se vende.')+
-        (hourly.quantityAssumed?t(' One item per drop assumed.',' Se supone un objeto por drop.'):''):
-        hourly?t('Estimated extra over Vendor using the measured farming pace. Not confirmed sales.','Extra estimado sobre Vendor usando el ritmo medido. No son ventas confirmadas.'):
-        t('No supported hourly estimate for this route.','Sin estimación por hora respaldada para esta ruta.');
-      const hourValue=hourly?(hourly.mode==='scenario'?'≈':'')+coin(Math.round(hourly.copperPerHour),lang):'—';
       const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry),
         drop?h(RadarHelp,{id:'mr-drop-'+item.id,label:drop+' · '+origin,desc:detail,trigger:drop}):
-          h('span',{title:t('No sourced drop rate','Sin tasa de drop documentada'),className:'mr-note'},'—'),
-        h('span',{title:valueHint,className:hourly?'mr-quantity':'mr-note'},hourValue)];
+          h('span',{title:t('No sourced drop rate','Sin tasa de drop documentada'),className:'mr-note'},'—')];
       if(showPopularity)values.push(popular(entry));
       return h('tr',{key:item.id},h('th',{scope:'row'},h('span',{className:'mr-item-cell'},
         WoWIcon?h(WoWIcon,{iconName:item.iconName,size:24,quality:item.quality}):null,h('span',null,
