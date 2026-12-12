@@ -1,0 +1,56 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-12 10:58, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Luna - level 10 High Order Skyborne Mage (Alliance)
+XP: 5227 / 7600 (69%)
+Gold: 0g 59s 24c
+Zone: Zephras Isle - Windfield Orchard
+
+== TALENTS ==
+Points per tree: Arcane 1 / Fire 0 / Frost 0
+Arcane (1 points): Wand Specialization 1/2
+Fire (0 points): (none)
+Frost (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 18, Agility 26, Stamina 23, Intellect 40, Spirit 30
+Survival: Health 202, Mana 516, Armor 255
+Melee: Attack power 8, Crit 4.73%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 7-10 @ 2.75s (3.3 dps)
+Ranged: Attack power 0, Crit 5.33%, Damage 13-24 @ 1.47s (13.1 dps)
+Spell: Spell damage 1, Healing 1, Spell crit 5.53%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 37.5 / 0.01
+Defense: Defense 47, Dodge 5.21%, Parry 0%
+Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: (empty)
+Shoulder: (empty)
+Back: Hunter's Simple Cloak [ilvl 8, Uncommon, item 257943]
+    Back | 8 Armor | +1 Stamina
+Chest: Thin Cloth Armor [ilvl 5, Common, item 2121]
+    Chest / Cloth | 10 Armor
+Wrist: Elegant Cuffs [ilvl 10, Common, item 263425]
+    Wrist / Cloth | 8 Armor
+Hands: Thendal Ranger's Gloves [ilvl 5, Common, item 257264]
+    Hands / Cloth | 6 Armor
+Waist: Patchwork Belt [ilvl 8, Poor, item 3370]
+    Waist / Cloth | 8 Armor | Requires Level 3
+Legs: Patchwork Leggings [ilvl 7, Common, item 263422]
+    Legs / Cloth | 12 Armor
+Feet: Thin Cloth Shoes [ilvl 5, Common, item 2117]
+    Feet / Cloth | 7 Armor
+Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]
+    Finger | "Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'."
+Finger 2: (empty)
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Novice's Quarterstaff [ilvl 5, Common, item 257282]
+    Two-Hand / Staff | 6 - 9 Damage / Speed 2.80 | (2.7 damage per second)
+Off hand: (empty)
+Ranged / relic: Lesser Magic Wand [ilvl 15, Uncommon, item 11287]
+    Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5
+
+== SKILLS ==
+Professions: Enchanting 1/75, Tailoring 15/75
+Secondary Skills: Comprehension 6/50, Fishing 1/75
+Weapon Skills: Daggers 1/50, Defense 47/50, Staves 35/50, Unarmed 1/50, Wands 50/50
