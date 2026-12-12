@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "race": "High Order Skyborne",
+      "class": "Mage",
+      "level": 11,
+      "faction": "alliance",
+      "collectedDate": "2026-12-12",
+      "source": "Out of Games Armory",
+      "method": "Convenience sample, median of displayed character statistics; mixed regions/realm types; buffs, gear and specialization not controlled. Mana regen not compared because unit equivalence is unverified.",
+      "peers": [
+        {
+          "name": "Mana Breeze",
+          "region": "us",
+          "realm": "Normal",
+          "lastChecked": "2026-12-07",
+          "url": "https://outof.games/realms/forever/character/us/mana-breeze/",
+          "stats": {
+            "Strength": 18,
+            "Agility": 26,
+            "Stamina": 22,
+            "Intellect": 40,
+            "Spirit": 31,
+            "Health": 202,
+            "Mana": 535,
+            "Armor": 116,
+            "Mana regen": 38
+          }
+        },
+        {
+          "name": "Winter Limerence",
+          "region": "us",
+          "realm": "Normal",
+          "lastChecked": "2026-12-09",
+          "url": "https://outof.games/realms/forever/character/us/winter-limerence/",
+          "stats": {
+            "Strength": 18,
+            "Agility": 26,
+            "Stamina": 28,
+            "Intellect": 42,
+            "Spirit": 31,
+            "Health": 292,
+            "Mana": 565,
+            "Armor": 142,
+            "Mana regen": 38
+          }
+        },
+        {
+          "name": "Mana Dunleaked",
+          "region": "eu",
+          "realm": "Normal",
+          "lastChecked": "2026-11-23",
+          "url": "https://outof.games/realms/forever/character/eu/mana-dunleaked/",
+          "stats": {
+            "Strength": 18,
+            "Agility": 26,
+            "Stamina": 22,
+            "Intellect": 39,
+            "Spirit": 31,
+            "Health": 192,
+            "Mana": 520,
+            "Armor": 133,
+            "Mana regen": 38
+          }
+        },
+        {
+          "name": "Sobamancer Mafaldine",
+          "region": "us",
+          "realm": "Roleplay PvP",
+          "lastChecked": "2026-12-01",
+          "url": "https://outof.games/realms/forever/character/us/sobamancer-mafaldine/",
+          "stats": {
+            "Strength": 18,
+            "Agility": 26,
+            "Stamina": 22,
+            "Intellect": 40,
+            "Spirit": 31,
+            "Health": 192,
+            "Mana": 535,
+            "Armor": 111,
+            "Mana regen": 38
+          }
+        }
+      ],
+      "median": {
+        "Strength": 18,
+        "Agility": 26,
+        "Stamina": 22,
+        "Intellect": 40,
+        "Spirit": 31,
+        "Health": 197,
+        "Mana": 535,
+        "Armor": 124.5,
+        "Mana regen": 38
+      }
+    }
+  ]
+}
