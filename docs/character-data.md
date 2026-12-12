@@ -1,0 +1,2 @@
+# Character Intelligence
+Run from repo root: `node scripts/import-character.mjs export.txt -06:00`. Review diff before committing. Imports are public; exclude account identifiers and chat logs. Registry identity is editorial; current is latest dated export. History retains partial screenshot records and full snapshots. Stats include current buffs. Recipe mastery is not inferred. Only exporter v1.3.0 tested, with Luna fixture. No scheduled imports.
