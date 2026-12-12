@@ -1,0 +1,49 @@
+{
+  "savedAt": "2026-12-11T22:03:13-06:00",
+  "counts": {
+    "alliance": 32546,
+    "horde": 29602
+  },
+  "auctionCut": 0.05,
+  "coarseThread": 10,
+  "items": [
+    {
+      "id": 2589,
+      "en": "Linen Cloth",
+      "es": "Paño de lino",
+      "vendor": 13
+    },
+    {
+      "id": 4238,
+      "en": "Linen Bag",
+      "es": "Bolsa de lino",
+      "vendor": 200
+    }
+  ],
+  "observations": [
+    {
+      "id": 2589,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 24
+    },
+    {
+      "id": 4238,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 198
+    },
+    {
+      "id": 2589,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 25
+    },
+    {
+      "id": 4238,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 200
+    }
+  ]
+}
