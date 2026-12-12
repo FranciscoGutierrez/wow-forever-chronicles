@@ -410,3 +410,16 @@ test('quick hourly scenario uses observed rarity and incremental margin, never s
   const uncommon=E.premiumPerHour({premium:800},{...stats,evidence:{chance:.01,meanQuantity:1,sample:100}});
   assert(x.copperPerHour>uncommon.copperPerHour);
 });
+
+test('a changed quote in the next saved capture can move within the same Auctionator day',()=>{
+  const previousSavedAt='2026-12-12T04:03:13.332Z',savedAt='2026-12-12T06:51:05.281Z';
+  const markets={
+    alliance:{records:9,savedAt,quotes:[[6889,2536,199],[2,2536,55]],sameDay:{previousSavedAt,changed:[[6889,340]]}},
+    horde:{records:4,savedAt:previousSavedAt,quotes:[[6889,2536,448]]}
+  };
+  const data=E.hydrate({}, {schema:1,savedAt,markets},{schema:1,rows:[]});
+  const book=E.priceBook(data,'alliance',Date.parse('2026-12-12T06:52:00Z'));
+  assert.deepEqual(book.get(6889).map(o=>o.minimum),[199,340]);
+  assert.equal(book.get(2)[0].observedAt,undefined);
+  assert.equal(data.marketSavedAt.horde,previousSavedAt);
+});
