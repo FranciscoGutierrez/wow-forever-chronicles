@@ -128,7 +128,7 @@
       if(curated)items.set(id,{...curated,catalogLoot:evidence,starterZones});
       else items.set(id,{id,en:name,es:name,vendor,catalogLoot:evidence,starterZones});
     }
-    const counts={};
+    const counts={}, marketSavedAt={};
     const observations=[];
     const epoch=Date.UTC(2020,0,1);
     const dayString=d=>Number.isInteger(d)&&d>=0&&d<40000?new Date(epoch+d*DAY).toISOString().slice(0,10):null;
@@ -137,9 +137,17 @@
       if(!entry||!isCopper(entry.records)||!Array.isArray(entry.quotes))throw Error('Invalid market coverage');
       if(new Set(entry.quotes.map(row=>row[0])).size!==entry.quotes.length||entry.records<entry.quotes.length)throw Error('Duplicate base IDs in market coverage');
       counts[market]=entry.records;
+      marketSavedAt[market]=Number.isFinite(parseTime(entry.savedAt))?entry.savedAt:source.savedAt;
+      const priorCapture=entry.sameDay?.previousSavedAt, current=marketSavedAt[market];
+      const replacements=Number.isFinite(parseTime(priorCapture))&&parseTime(priorCapture)<parseTime(current)&&Array.isArray(entry.sameDay?.changed)
+        ?new Map(entry.sameDay.changed):new Map();
       for(const [id,day,copper,previousDay,previousCopper,prior=[]] of entry.quotes){
         if(!positiveInt(id))throw Error('Invalid base ID');
-        observations.push({id,market,day:dayString(day),minimum:copper});
+        if(replacements.has(id)){
+          const before=replacements.get(id);
+          if(positiveInt(before)&&before!==copper)observations.push({id,market,observedAt:priorCapture,minimum:before});
+          observations.push({id,market,observedAt:current,minimum:copper});
+        }else observations.push({id,market,day:dayString(day),minimum:copper});
         if(Number.isInteger(day)&&Number.isInteger(previousDay)&&previousDay<day&&positiveInt(previousCopper)){
           observations.push({id,market,day:dayString(previousDay),minimum:previousCopper});
         }
@@ -164,7 +172,7 @@
       observations.push({id:o.id,market:o.market,minimum:o.minimum,observedAt:o.observedAt,
         scanId:o.scanId,listedUnits:isCopper(o.listedUnits)?o.listedUnits:undefined});
     }
-    return {...preview,savedAt:source.savedAt,items:[...items.values()],observations,scans,counts,marketContext:context,professionIcons:icons.professions||{}};
+    return {...preview,savedAt:source.savedAt,items:[...items.values()],observations,scans,counts,marketSavedAt,marketContext:context,professionIcons:icons.professions||{}};
   }
   function priceConfidence(series){
     if(!series.length)return {status:'low',days:0};
