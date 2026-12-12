@@ -67,6 +67,96 @@
       "maxLevel": 1,
       "edition": "forever",
       "attemptBasis": "looted-corpse"
+    },
+    {
+      "id": 769,
+      "actor": "Stonetusk Boar",
+      "zone": "Elwynn Forest",
+      "level": 6,
+      "minLevel": 5,
+      "maxLevel": 6,
+      "side": 1,
+      "chance": 0.63,
+      "n": 61,
+      "source": "https://wowfah.com/item/chunk-of-boar-meat",
+      "entityId": 113,
+      "kind": "drop",
+      "repeatable": true,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse",
+      "farmId": "observed-113-769"
+    },
+    {
+      "id": 769,
+      "actor": "Elder Mottled Boar",
+      "zone": "Durotar",
+      "level": 8,
+      "minLevel": 7,
+      "maxLevel": 8,
+      "side": 2,
+      "chance": 0.602,
+      "n": 1377,
+      "source": "https://ahledger.com/wow-forever/npcs/3100-elder-mottled-boar",
+      "entityId": 3100,
+      "kind": "drop",
+      "repeatable": true,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse",
+      "farmId": "observed-3100-769"
+    },
+    {
+      "id": 769,
+      "actor": "Goretusk",
+      "zone": "Westfall",
+      "level": 15,
+      "minLevel": 14,
+      "maxLevel": 15,
+      "side": 1,
+      "chance": 0.585,
+      "n": 1584,
+      "source": "https://ahledger.com/wow-forever/npcs/157-goretusk",
+      "entityId": 157,
+      "kind": "drop",
+      "repeatable": true,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse",
+      "farmId": "observed-157-769"
+    },
+    {
+      "id": 6889,
+      "actor": "Young Fleshripper",
+      "zone": "Westfall",
+      "level": 11,
+      "minLevel": 10,
+      "maxLevel": 11,
+      "side": 1,
+      "chance": 0.478,
+      "n": 699,
+      "source": "https://ahledger.com/wow-forever/npcs/199-young-fleshripper",
+      "entityId": 199,
+      "kind": "drop",
+      "repeatable": true,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse",
+      "farmId": "observed-199-6889"
+    },
+    {
+      "id": 2589,
+      "actor": "Defias Bandit",
+      "zone": "Elwynn Forest",
+      "level": 10,
+      "minLevel": 9,
+      "maxLevel": 10,
+      "side": 1,
+      "chance": 0.297,
+      "n": 1757,
+      "source": "https://ahledger.com/wow-forever/npcs/116-defias-bandit",
+      "entityId": 116,
+      "kind": "drop",
+      "repeatable": true,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse",
+      "farmId": "observed-116-2589"
     }
   ],
   "materials": {
@@ -214,5 +304,14 @@
       ],
       "source": "https://wowforever.ninja/professions/enchanting/14807-greater-magic-wand/"
     }
-  ]
+  ],
+  "dropReferences": {
+    "2110": {
+      "edition": "classic",
+      "chance": 0.011,
+      "actor": "Frostmane Novice",
+      "zone": "Dun Morogh",
+      "source": "https://foreverdb.net/es/item/2110"
+    }
+  }
 }
