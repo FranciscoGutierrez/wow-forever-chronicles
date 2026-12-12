@@ -312,6 +312,24 @@
       "actor": "Frostmane Novice",
       "zone": "Dun Morogh",
       "source": "https://foreverdb.net/es/item/2110"
+    },
+    "6289": {
+      "edition": "forever",
+      "chance": 0.323,
+      "zone": "Valanaar, Zephras Isle",
+      "method": "fishing",
+      "sample": 31,
+      "provider": "Forever Drop Rate",
+      "source": "https://www.foreverdroprate.com/fishing/4"
+    },
+    "6291": {
+      "edition": "forever",
+      "chance": 0.677,
+      "zone": "Valanaar, Zephras Isle",
+      "method": "fishing",
+      "sample": 31,
+      "provider": "Forever Drop Rate",
+      "source": "https://www.foreverdroprate.com/fishing/4"
     }
   }
 }
