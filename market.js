@@ -139,7 +139,7 @@
                 h('tr',{key:'group-'+key,style:{background:'var(--ink)'}},h('th',{scope:'rowgroup',colSpan:fields.length,style:{color:'var(--gold)',fontSize:'.75rem',textAlign:'start',paddingInline:'.4rem'}},lang==='es'?labels[key]:key)),
                 items.map(({i,rank})=>{
                   const values=[coin(i.vendor,lang),marketPrice(i.id),'≈ +'+coin(score(i),lang)];
-                  return h('tr',{key:i.id},h('th',{scope:'row'},rank+'. '+t(i.en,i.es)),
+                  return h('tr',{key:i.id},h('th',{scope:'row'},rank+'. '+t(i.en,i.es),i.id===best?.id?h('span',{role:'img','aria-label':t('Best profit','Mayor ganancia'),title:t('Best profit','Mayor ganancia'),style:{color:'var(--gold)',marginInlineStart:'.3em'}},'★'):null),
                     values.map((v,k)=>h('td',{key:k,'data-col':fields[k+1],className:k===2?'mr-pos':undefined},v)));
                 })
               )))):h('p',{className:'mr-note'},fresh?t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'):t('Update the snapshot to rank current opportunities.','Actualiza la captura para ordenar oportunidades actuales.')))),
