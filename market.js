@@ -172,7 +172,7 @@
           h('div',{className:'mr-stamp'},h(Tag,{color:hours>48?'orange':'green'},hoursLabel),h('div',null,new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt))),h('div',{className:'mr-note'},t('Auctionator · Mexico City time · not live prices','Auctionator · hora de CDMX · no son precios en tiempo real')))),
         h('div',{className:'mr-grid'},
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
-            h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('Where should I sell?','¿Dónde conviene vender?')),h(Select,{'aria-label':t('Market','Mercado'),value:market,onChange:Market,options:marketOptions,className:'mr-select'})),
+            h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(Select,{'aria-label':t('Market','Mercado'),value:market,onChange:Market,options:marketOptions,className:'mr-select'})),
             h('p',{className:'mr-note'},t('Observed minimum per unit. If you already own the item, compare the extra over NPC.','Mínimo observado por unidad. Si ya tienes el objeto, compara cuánto extra te deja la subasta.')),
             h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
               h('tbody',null,data.items.map(i=>{
