@@ -63,10 +63,10 @@
     if(level===null||level<5)return 0;
     return level<10?1:level<20?25:level<30?75:level<40?125:level<50?175:225;
   }
-  function CurrentPlan({data, char, hero, lang, expired, onItem}){
+  function CurrentPlan({data, char, hero, lang, expired, onItem, topIds, actual, Actual}){
     const t=(a,b)=>lang==='es'?b:a;
     const [bagId,BagId]=useState(0),[amount,Amount]=useState('');
-    const [ah,AH]=useState(false),[ready,Ready]=useState({}),[actual,Actual]=useState({});
+    const [ah,AH]=useState(false),[ready,Ready]=useState({});
     const m=char[1], level=char[2], assumed=assumedSkill(level);
     const knownSkill=p=>actual[p]!==undefined&&actual[p]!==''?Number(actual[p]):assumed;
     const name=i=>lang==='es'?i.es:i.en;
@@ -75,8 +75,8 @@
     const auction=id=>{const q=quote(id);return q===null?null:Math.round(q*(1-data.auctionCut));};
     const positiveItems=data.items.filter(i=>auction(i.id)!==null&&auction(i.id)>i.vendor)
       .sort((a,b)=>(auction(b.id)-b.vendor)-(auction(a.id)-a.vendor));
-    const classStock=positiveItems.filter(i=>i.surplus&&char[3].includes(i.surplus));
-    const rawStock=positiveItems.filter(i=>i.rawCooking&&level!==null&&level>=i.rawCooking);
+    const classStock=positiveItems.filter(i=>topIds.has(i.id)&&i.surplus&&char[3].includes(i.surplus));
+    const rawGroups=[['rawCooking',t('Raw cooking ingredients','Ingredientes crudos de Cocina')],['rawFishing',t('Raw fish','Pescado crudo')]].map(([k,title])=>({k,title,items:positiveItems.filter(i=>topIds.has(i.id)&&i[k]&&level!==null&&level>=i[k])})).filter(g=>g.items.length);
     const cashOf=id=>{const i=info(id);return Math.max(i.vendor,ah&&!expired?auction(id)??0:0);};
     const action=id=>{const i=info(id);const v=auction(id);return ah&&!expired&&v!==null&&v>i.vendor?t('AH','Subasta'):t('NPC','Vendedor');};
     const fit=r=>level!==null&&level>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||knownSkill(r.profession)>=r.skill);
@@ -85,7 +85,7 @@
       const qualifies=!r.profession||((r.skill===undefined||knownSkill(r.profession)>=r.skill)&&ready[r.id]===true);
       const extra=a===null?null:a-it.vendor;
       return {...r,it,a,extra,qualifies};
-    }).filter(r=>r.extra!==null&&r.extra>0&&quote(r.id)>0).sort((a,b)=>b.extra-a.extra||a.id-b.id);
+    }).filter(r=>topIds.has(r.id)&&r.extra!==null&&r.extra>0&&quote(r.id)>0).sort((a,b)=>b.extra-a.extra||a.id-b.id);
     const queried=positiveItems.find(i=>i.id===Number(bagId)),q=Math.min(200,Math.max(0,Number(amount)||0));
     const supp=(data.transforms||[]).filter(o=>char[3].includes(o.profession)).map(o=>{
       const before=o.inputs.reduce((a,[id,n])=>a+cashOf(id)*n,0);
@@ -111,14 +111,14 @@
           h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(i.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(i.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(auction(i.id),lang)),
           h('p',null,t('Sell on the AH if accessible and after checking the current price. This does not estimate profit from buying or disenchanting gear.','Véndelo en subasta si tienes acceso y el precio sigue parecido. Esto no estima ganancia por comprar o desencantar equipo.')),
           h('a',{href:i.source},t('Item source','Ficha del objeto'))))):null,
-      !expired&&rawStock.length?h('details',{className:'mr-section'},
-        h('summary',null,t('Raw cooking ingredients','Ingredientes crudos de Cocina')),
-        h('p',{className:'mr-note'},t('Sell surplus drops as-is. No Cooking or recipe required.','Vende lo que te sobre tal cual. No necesitas Cocina ni receta.')),
-        rawStock.map(i=>h('details',{key:i.id,className:'mr-op'},
+      !expired?rawGroups.map(g=>h('details',{key:g.k,className:'mr-section'},
+        h('summary',null,g.title),
+        h('p',{className:'mr-note'},g.k==='rawFishing'?t('Sell the fish raw if you already have it. Fishing skill is not assumed.','Vende el pescado crudo si ya lo tienes. No doy por aprendida Pesca.'):t('Sell surplus drops as-is. No Cooking or recipe required.','Vende lo que te sobre tal cual. No necesitas Cocina ni receta.')),
+        g.items.map(i=>h('details',{key:i.id,className:'mr-op'},
           h('summary',null,name(i)+' · ≈ +'+coin(auction(i.id)-i.vendor,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
           h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(i.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(i.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(auction(i.id),lang)),
           hero==='luna'&&i.id===6889?h('p',null,t('On Zephras Isle, check for Galestrider drops during quests. If doing Restocking the Larders, set aside 3 eggs.','En Zephras Isle, guarda los huevos de Galestrider que te caigan al hacer misiones. Reserva 3 si vas a hacer Restocking the Larders.')):null,
-          h('a',{href:i.source},t('Item source','Ficha del objeto'))))):null,
+          h('a',{href:i.source},t('Item source','Ficha del objeto')))))):null,
       h('details',{className:'mr-section'},
         h('summary',null,t('My access, skills and bag','Mi acceso, habilidades y bolsas')),
         h('p',{className:'mr-note'},t('Blank skill fields use a level-based estimate. Correct them if you know the real number.','Si dejas una habilidad en blanco, se usa una estimación por nivel. Corrígela si sabes el valor real.')),
@@ -175,6 +175,7 @@
     const [hero,Hero]=useState(byHash);
     const [itemId,Item]=useState(null);
     const [historyOpen,HistoryOpen]=useState(false);
+    const [actual,Actual]=useState({});
     const t=(en,es)=>lang==='es'?es:en;
     const marketName=m=>m==='alliance'?t('PvE Alliance','PvE Alianza'):t('PvE Horde','PvE Horda');
     useEffect(()=>{
@@ -182,11 +183,11 @@
       ob.observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});
       const redirect=()=>{if(location.hash.split('?')[0]==='#market-intelligence')chooseHero(byHash());};
       window.addEventListener('hashchange',redirect);
-      fetch('./data/market-preview.json?v=4').then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()}).then(Data).catch(()=>ErrorState(true));
+      fetch('./data/market-preview.json?v=5').then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()}).then(Data).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
-      Hero(id);Item(null);HistoryOpen(false);
+      Hero(id);Item(null);HistoryOpen(false);Actual({});
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
     const char=roster[hero], faction=char[1], market=faction;
@@ -194,15 +195,25 @@
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
     const quote=(id,m)=>data.observations.filter(o=>o.id===id&&o.market===m).sort((a,b)=>b.day.localeCompare(a.day))[0]?.minimum??null;
     const net=n=>Math.round(n*(1-data.auctionCut));
-    const relevant=(data.routes||[]).filter(r=>char[2]!==null&&char[2]>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||assumedSkill(char[2])>=r.skill))
+    const relevant=(data.routes||[]).filter(r=>char[2]!==null&&char[2]>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||(actual[r.profession]!==undefined&&actual[r.profession]!==''?Number(actual[r.profession]):assumedSkill(char[2]))>=r.skill))
       .filter(r=>quote(r.id,market)>0).sort((a,b)=>{
         const points=r=>net(quote(r.id,market))-data.items.find(i=>i.id===r.id).vendor;
         return points(b)-points(a);
       });
     const score=i=>{const m=quote(i.id,market);return m===null?null:net(m)-i.vendor;};
-    const scoped=new Set([...relevant.map(r=>r.id),...data.items.filter(i=>(i.surplus&&char[3].includes(i.surplus))||(i.rawCooking&&char[2]!==null&&char[2]>=i.rawCooking)).map(i=>i.id)]);
-    const sellRows=data.items.filter(i=>scoped.has(i.id)&&score(i)>0).sort((a,b)=>score(b)-score(a));
-    const displayed=sellRows.find(x=>x.id===itemId)||sellRows[0];
+    const scoped=new Set([...relevant.map(r=>r.id),...data.items.filter(i=>(i.surplus&&char[3].includes(i.surplus))||((i.rawCooking||i.rawFishing)&&char[2]!==null&&char[2]>=(i.rawCooking||i.rawFishing))).map(i=>i.id)]);
+    const fresh=(Date.now()-Date.parse(data.savedAt))/3600000<=48;
+    const ranked=data.items.filter(i=>scoped.has(i.id)&&score(i)>0).sort((a,b)=>score(b)-score(a)||a.id-b.id).slice(0,5);
+    const sellRows=fresh?ranked:[];
+    const topIds=new Set(sellRows.map(i=>i.id));
+    const byProfession=new Map();
+    const labels={Fishing:'Pesca',Cooking:'Cocina',Enchanting:'Encantamiento',Tailoring:'Sastrería',Mining:'Minería',Skinning:'Desuello',Herbalism:'Herboristería',Engineering:'Ingeniería',Loot:'Botín'};
+    sellRows.forEach((i,rank)=>{
+      const key=i.rawFishing?'Fishing':i.rawCooking?'Cooking':i.surplus||relevant.find(r=>r.id===i.id)?.profession||'Loot';
+      if(!byProfession.has(key))byProfession.set(key,[]);
+      byProfession.get(key).push({i,rank:rank+1});
+    });
+    const displayed=ranked.find(x=>x.id===itemId)||ranked[0];
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
     const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia')];
@@ -213,20 +224,22 @@
         h('div',{className:'mr-grid'},
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
-            h('p',{className:'mr-note'},t('Observed minimum per unit. If you already own the item, compare the extra over NPC.','Mínimo observado por unidad. Si ya tienes el objeto, compara cuánto extra te deja la subasta.')),
+            h('p',{className:'mr-note'},t('Up to five positive candidates, ranked by extra per unit over NPC and grouped by profession. Sell only what you can obtain or already own.','Hasta cinco candidatos positivos, por ganancia extra frente al NPC por unidad y agrupados por profesión. Vende solo lo que puedas conseguir o ya tengas.')),
             sellRows.length?h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
-              h('tbody',null,sellRows.map(i=>{
-                const raw=quote(i.id,market), after=raw===null?null:net(raw), delta=after===null?null:after-i.vendor;
-                const values=[coin(i.vendor,lang),raw===null?'—':coin(raw,lang),delta===null?'—':'≈ '+(delta>0?'+':'')+coin(delta,lang)];
-                return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>{Item(i.id);HistoryOpen(true)},'aria-pressed':i.id===displayed?.id,className:'mr-item'},lang==='es'?i.es:i.en)),
-                  values.map((v,j)=>h('td',{key:j,'data-col':fields[j+1],className:j===2&&delta!==null?(delta>0?'mr-pos':delta<0?'mr-neg':''):' '},v)));
-              })))):h('p',{className:'mr-note'},t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'))),
+              h('tbody',null,[...byProfession].flatMap(([key,items])=>[
+                h('tr',{key:'group-'+key,style:{background:'var(--ink)'}},h('th',{scope:'rowgroup',colSpan:fields.length,style:{color:'var(--gold)',fontSize:'.75rem',textAlign:'start',paddingInline:'.4rem'}},lang==='es'?labels[key]:key)),
+                ...items.map(({i,rank})=>{
+                  const values=[coin(i.vendor,lang),coin(quote(i.id,market),lang),'≈ +'+coin(score(i),lang)];
+                  return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>{Item(i.id);HistoryOpen(true)},'aria-pressed':i.id===displayed?.id,className:'mr-item'},rank+'. '+(lang==='es'?i.es:i.en))),
+                    values.map((v,k)=>h('td',{key:k,'data-col':fields[k+1],className:k===2?'mr-pos':undefined},v)));
+                })
+              ])))):h('p',{className:'mr-note'},fresh?t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'):t('Update the snapshot to rank current opportunities.','Actualiza la captura para ordenar oportunidades actuales.'))),
           h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
             h('h3',null,char[0]),h('p',{className:'mr-note'},marketName(faction)+' · '+(char[2]===null?t('Level not verified','Nivel sin verificar'):t('Last known level: ','Último nivel conocido: ')+char[2])),
             h('div',{className:'mr-tags'},char[3].length?char[3].map(p=>h(Tag,{key:p},p)):h(Tag,null,t('Professions not verified','Profesiones sin verificar'))),
             char[3].length?h('p',{className:'mr-note'},assumedSkill(char[2])?t('Planning estimate: ','Referencia por nivel: ')+assumedSkill(char[2])+' '+t('skill points per profession. Not confirmed.','puntos por profesión. No es habilidad confirmada.'):t('No profession skill assumed at this level.','No doy por aprendida ninguna habilidad de profesión a este nivel.')):null,
-            h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,onItem:id=>{Item(id);HistoryOpen(true)}})),
+            h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,topIds,actual,Actual,onItem:id=>{Item(id);HistoryOpen(true)}})),
           displayed?h('details',{className:'mr-card',open:historyOpen,onToggle:e=>HistoryOpen(e.currentTarget.open)},
             h('summary',null,t('Price history','Histórico de precios')),
             h(History,{item:displayed,observations:data.observations,market,lang})):null),
