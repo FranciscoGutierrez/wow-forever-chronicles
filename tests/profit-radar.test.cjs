@@ -396,3 +396,17 @@ test('commercial materials remain even without a learned profession; high-price 
  assert.equal(result.farmByItem.has(2),false);
  assert(data.items.includes(hidden));
 });
+
+test('quick hourly scenario uses observed rarity and incremental margin, never substitutes for timing',()=>{
+  const entry={premium:319};
+  const stats={scenarioAllowed:true,evidence:{chance:.1954,meanQuantity:null,sample:87}};
+  const x=E.premiumPerHour(entry,stats);
+  assert.equal(x.mode,'scenario');
+  assert.equal(Math.round(x.copperPerHour),3740);
+  assert.equal(x.quantityAssumed,true);
+  assert.equal(E.premiumPerHour(entry,{...stats,scenarioAllowed:false}),null);
+  assert.equal(E.premiumPerHour(entry,{...stats,evidence:{...stats.evidence,sample:null}}),null);
+  assert.deepEqual(E.premiumPerHour(entry,{...stats,farm:{unitsPerHour:12}}),{mode:'observed',copperPerHour:3828});
+  const uncommon=E.premiumPerHour({premium:800},{...stats,evidence:{chance:.01,meanQuantity:1,sample:100}});
+  assert(x.copperPerHour>uncommon.copperPerHour);
+});
