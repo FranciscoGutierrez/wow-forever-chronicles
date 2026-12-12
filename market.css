@@ -71,3 +71,9 @@
 #mr-craft-tooltip{inset-inline-start:0;inset-inline-end:auto!important;width:min(19rem,calc(100vw - 4rem))!important}
 
 .mr-insight-item{display:inline-flex;gap:.3em;align-items:center;vertical-align:middle}
+
+.mr-star-sale{color:#9dc7ff}.mr-star-farm{color:var(--gold)}
+:root[data-theme=parchment] .mr-star-sale{color:#175698}
+.mr-star-legend{display:flex;gap:.25rem .7rem;flex-wrap:wrap}
+.mr-star-legend .mr-star{margin-inline-start:0}
+.mr-farm-meta a{color:inherit}
