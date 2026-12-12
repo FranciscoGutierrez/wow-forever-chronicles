@@ -185,6 +185,54 @@
       "vendor": 45,
       "rawCooking": 21,
       "source": "https://wowfah.com/item/big-bear-meat"
+    },
+    {
+      "id": 6291,
+      "en": "Raw Brilliant Smallfish",
+      "es": "Pececito luminoso crudo",
+      "vendor": 1,
+      "rawFishing": 4,
+      "source": "https://wowfah.com/item/raw-brilliant-smallfish"
+    },
+    {
+      "id": 6289,
+      "en": "Raw Longjaw Mud Snapper",
+      "es": "Pargo boquilargo crudo",
+      "vendor": 1,
+      "rawFishing": 4,
+      "source": "https://wowfah.com/item/raw-longjaw-mud-snapper"
+    },
+    {
+      "id": 6361,
+      "en": "Raw Rainbow Fin Albacore",
+      "es": "Atún de aleta arcoíris crudo",
+      "vendor": 2,
+      "rawFishing": 10,
+      "source": "https://wowfah.com/item/raw-rainbow-fin-albacore"
+    },
+    {
+      "id": 6308,
+      "en": "Raw Bristle Whisker Catfish",
+      "es": "Siluro mostacho crudo",
+      "vendor": 2,
+      "rawFishing": 15,
+      "source": "https://wowfah.com/item/raw-bristle-whisker-catfish"
+    },
+    {
+      "id": 6358,
+      "en": "Oily Blackmouth",
+      "es": "Bocanegra graso",
+      "vendor": 4,
+      "rawFishing": 15,
+      "source": "https://wowfah.com/item/oily-blackmouth"
+    },
+    {
+      "id": 6359,
+      "en": "Firefin Snapper",
+      "es": "Pargo de fuego",
+      "vendor": 5,
+      "rawFishing": 20,
+      "source": "https://wowfah.com/item/firefin-snapper"
     }
   ],
   "observations": [
@@ -475,6 +523,78 @@
       "market": "horde",
       "day": "2026-12-11",
       "minimum": 197
+    },
+    {
+      "id": 6291,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 45
+    },
+    {
+      "id": 6291,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 80
+    },
+    {
+      "id": 6289,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 2
+    },
+    {
+      "id": 6289,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 4
+    },
+    {
+      "id": 6361,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 3
+    },
+    {
+      "id": 6361,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 13
+    },
+    {
+      "id": 6308,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 17
+    },
+    {
+      "id": 6308,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 17
+    },
+    {
+      "id": 6358,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 90
+    },
+    {
+      "id": 6358,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 111
+    },
+    {
+      "id": 6359,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 19
+    },
+    {
+      "id": 6359,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 39
     }
   ],
   "routes": [
