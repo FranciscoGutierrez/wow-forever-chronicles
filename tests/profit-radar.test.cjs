@@ -234,9 +234,9 @@ test('coverage counts base IDs, recent quotes and context separately before limi
   const data=E.hydrate(preview,feed,catalog);
   const result=E.rank(data,{...luna,startingZone:'Zephras Isle'},now);
   assert.deepEqual(result.coverage,{records:1000,analyzed:6,current:4,eligible:3});
-  assert.deepEqual(items(result).map(x=>x.item.id),[1,6]);
-  assert.equal(result.best.latest.minimum,100);
-  assert.equal(result.best.potentialReason,'loot');
+  assert.deepEqual(items(result).map(x=>x.item.id),[]);
+  assert.equal(result.best,null);
+  assert(data.items.some(x=>x.id===1));
   assert.deepEqual(E.rank(data,{...luna,startingZone:'Zephras Isle'},now+72*3600000).coverage,
     {records:1000,analyzed:6,current:0,eligible:0});
 });
@@ -245,7 +245,8 @@ test('analyzes thousands without an analysis cap or more than five displayed per
   const quotes=Array.from({length:n},(_,i)=>[10000+i,2536,100+i]);
   const catalog={schema:1,rows:quotes.map(([id])=>[id,'Market item',1,18,null])};
   const feed={schema:1,savedAt:new Date(now).toISOString(),markets:{alliance:{records:n*3,quotes},horde:{records:0,quotes:[]}}};
-  const result=E.rank(E.hydrate({auctionCut:.05},feed,catalog),rowan,now);
+  const tagged=quotes.map(([id])=>({id,vendor:1,commercialProfession:'Tailoring'}));
+  const result=E.rank(E.hydrate({auctionCut:.05,items:tagged},feed,catalog),rowan,now);
   assert.deepEqual(result.coverage,{records:n*3,analyzed:n,current:n,eligible:n});
   assert.equal(items(result).length,5);
   assert.equal(result.best.item.id,10000+n-1);
@@ -253,7 +254,7 @@ test('analyzes thousands without an analysis cap or more than five displayed per
   assert.throws(()=>E.hydrate({auctionCut:.05},dup,catalog),/Duplicate base IDs/);
 });
 
-test('level 8 Zephras Isle: a remote expensive drop stays sale-only, and common verified local loot drives the session',()=>{
+test('level 8 Zephras Isle: general loot never outranks a verified local food ingredient',()=>{
   const remote={id:2110,en:'Light Magesmith Robe',es:'Túnica',vendor:6,catalogLoot:{alliance:3},
     sources:[{zone:'Dun Morogh',side:1,level:3,kind:'drop',repeatable:true,chance:.15,verified:true,edition:'forever',attemptBasis:'looted-corpse',source:'https://example.test/remote'}]};
   const egg={id:6889,en:'Small Egg',es:'Huevo pequeño',vendor:4,rawCooking:4,
@@ -265,11 +266,11 @@ test('level 8 Zephras Isle: a remote expensive drop stays sale-only, and common 
   const char={...luna,level:8,zone:'Zephras Isle'};
   const r=E.rank(d,char,now);
   assert.equal(r.active.item.id,6889);
-  assert.equal(r.farmByItem.get(2110).geography.type,'remote');
-  assert.equal(r.farmByItem.get(2110).farm,null);
+  assert.equal(r.farmByItem.get(2110),undefined);
   assert.equal(r.active.geography.type,'local');
-  assert.equal(r.best.item.id,10); // the sale table still ranks by margin
-  assert.equal(items(r).find(x=>x.item.id===2110).geography.type,'remote');
+  assert.equal(r.best.item.id,6889);
+  assert(d.items.some(x=>x.id===10));
+  assert(!items(r).some(x=>x.item.id===2110));
   assert.equal(E.rank({...d,items:[remote]},char,now).active,null);
   assert.equal(E.rank(d,{...char,zone:null},now).active,null);
   assert.equal(E.geography(remote.sources,{...char,nearbyZones:['Dun Morogh']},{}).type,'nearby');
@@ -317,7 +318,8 @@ test('Raw Food and Raw Fish do not depend on learned professions, preserve level
   const g=new Map(terms.groups);
   assert.deepEqual(g.get('RawFood').map(x=>x.item.id),[10000,10001,10002,10003,10004]);
   assert.deepEqual(g.get('RawFish').map(x=>x.item.id),[20000,20001]);
-  assert.deepEqual(g.get('Loot').map(x=>x.item.id),[40000]);
+  assert.equal(g.has('Loot'),false);
+  assert(d.items.some(x=>x.id===40000));
   assert.equal(terms.active.item.id,10000);
   assert.equal(terms.active.geography.type,'local');
   assert(!items(terms).some(x=>x.item.id===30000));
@@ -366,7 +368,7 @@ test('gathering requires a verified profession and a method-specific count',()=>
   const source={farmId:'copper',zone:'Loch Modan',side:1,level:8,kind:'mining',skill:1,tool:'Mining Pick',verified:true,repeatable:true,
     edition:'forever',attemptBasis:'node',n:80,chance:1,meanQuantity:2,source:'https://example.test/forever'};
   const char={...luna,id:'luna',level:8,zone:'Loch Modan',professions:['Mining']};
-  const items=[{id:2770,vendor:5,sources:[source]}];
+  const items=[{id:2770,vendor:5,commercialProfession:'Mining',sources:[source]}];
   const observations=[{id:2770,market:'alliance',day:'2026-12-11',minimum:100}];
   const marketContext={farmSessions:[{characterId:'luna',farmId:'copper',market:'alliance',level:8,zone:'Loch Modan',attemptBasis:'node',mode:'observed',
     observedAt:'2026-12-11T23:00:00Z',elapsedSeconds:1800,attempts:15}]};
@@ -377,4 +379,20 @@ test('gathering requires a verified profession and a method-specific count',()=>
   assert.equal(E.rank(data,qualified,now).bestFarm.farm.unitsPerHour,60);
   marketContext.farmSessions[0].attemptBasis='cast';
   assert.equal(E.rank(data,qualified,now).bestFarm,null);
+});
+
+test('commercial materials remain even without a learned profession; high-price general loot is never starred',()=>{
+ const char={...luna,id:'luna',level:8,zone:'Zephras Isle'};
+ const hidden={id:2,en:'Robe',vendor:1,catalogLoot:{alliance:1},sources:[{zone:'Zephras Isle',side:1,level:1,kind:'drop',
+   repeatable:true,verified:true,n:100,chance:1,edition:'forever',attemptBasis:'looted-corpse',source:'https://example.test/robe'}]};
+ const data={auctionCut:.05,items:[hidden,{id:3,vendor:1,commercialProfession:'Skinning',catalogLoot:{alliance:1}},
+   {id:4,vendor:1,rawCooking:1},{id:5,vendor:1,rawFishing:1}],
+ observations:[[2,99999],[3,100],[4,80],[5,30]].map(([id,minimum])=>({id,minimum,market:'alliance',day:'2026-12-11'}))};
+ const result=E.rank(data,char,now);
+ assert.deepEqual(result.groups.map(([k])=>k),['Skinning','RawFood','RawFish']);
+ assert.equal(result.best.item.id,3);
+ assert.equal(result.insight.item.id,3);
+ assert.equal(result.active,null);
+ assert.equal(result.farmByItem.has(2),false);
+ assert(data.items.includes(hidden));
 });
