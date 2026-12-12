@@ -87,7 +87,6 @@
     const auction=id=>{const q=quote(id);return q===null?null:Math.round(q*(1-data.auctionCut));};
     const positiveItems=data.items.filter(i=>auction(i.id)!==null&&auction(i.id)>i.vendor)
       .sort((a,b)=>(auction(b.id)-b.vendor)-(auction(a.id)-a.vendor));
-    const classStock=positiveItems.filter(i=>topIds.has(i.id)&&i.surplus&&char[3].includes(i.surplus));
     const rawGroups=[['rawCooking',t('Raw cooking ingredients','Ingredientes crudos de Cocina')],['rawFishing',t('Raw fish','Pescado crudo')]].map(([k,title])=>({k,title,items:positiveItems.filter(i=>topIds.has(i.id)&&i[k]&&level!==null&&level>=i[k])})).filter(g=>g.items.length);
     const cashOf=id=>{const i=info(id);return Math.max(i.vendor,ah&&!expired?auction(id)??0:0);};
     const action=id=>{const i=info(id);const v=auction(id);return ah&&!expired&&v!==null&&v>i.vendor?t('AH','Subasta'):t('NPC','Vendedor');};
@@ -116,13 +115,6 @@
           simple?t('Keep leveling; do not buy crafting materials for profit yet. Only sell spare loot you already own.','Sigue subiendo de nivel; no compres materiales para fabricar por ganancia. Si tienes botín que no necesitas, revisa dónde venderlo.'):
           level===null?t('No verified level. Add bag quantities below to compare selling options without assuming a farming route.','No tengo un nivel verificado. Compara lo que ya tienes en las bolsas sin asumir una ruta de farmeo.'):
           t('The list uses your known level, professions and faction. Verify travel, tools and skills before going out of your way.','La lista usa tu nivel, profesiones y facción conocidos. Confirma acceso, herramientas y habilidad antes de desviarte.'))),
-      !expired&&classStock.length?h('div',{className:'mr-section'},
-        h('h3',null,t('Sell these if you already have a surplus','Qué vender si ya te sobra')),
-        classStock.map(i=>h('details',{key:i.id,className:'mr-op'},
-          h('summary',null,name(i)+' · ≈ +'+coin(auction(i.id)-i.vendor,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
-          h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(i.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(i.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(auction(i.id),lang)),
-          h('p',null,t('Sell on the AH if accessible and after checking the current price. This does not estimate profit from buying or disenchanting gear.','Véndelo en subasta si tienes acceso y el precio sigue parecido. Esto no estima ganancia por comprar o desencantar equipo.')),
-          h('a',{href:i.source},t('Item source','Ficha del objeto'))))):null,
       !expired?rawGroups.map(g=>h('details',{key:g.k,className:'mr-section'},
         h('summary',null,g.title),
         h('p',{className:'mr-note'},g.k==='rawFishing'?t('Sell the fish raw if you already have it. Fishing skill is not assumed.','Vende el pescado crudo si ya lo tienes. No doy por aprendida Pesca.'):t('Sell surplus drops as-is. No Cooking or recipe required.','Vende lo que te sobre tal cual. No necesitas Cocina ni receta.')),
