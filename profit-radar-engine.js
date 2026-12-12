@@ -236,8 +236,9 @@
       const eligibility=route?routeEligibility(route,character):null;
       const surplus=character.professions.includes(item.surplus)?item.surplus:null;
       const hasLevel=Number.isInteger(character.level);
-      const cooking=hasLevel&&item.rawCooking>0&&character.level>=item.rawCooking;
-      const fishing=hasLevel&&item.rawFishing>0&&character.level>=item.rawFishing;
+      const rawFood=positiveInt(item.rawCooking),rawFish=positiveInt(item.rawFishing);
+      const cooking=hasLevel&&rawFood&&character.level>=item.rawCooking;
+      const fishing=hasLevel&&rawFish&&character.level>=item.rawFishing;
       const geo=geography(item.sources,character,data.marketContext);
       const lootLevel=item.catalogLoot?.[character.market];
       const catalogLoot=hasLevel&&positiveInt(lootLevel)&&character.level>=lootLevel;
@@ -251,9 +252,9 @@
       eligible++;
       if(premium.copper<=0)continue;
       const notes=popularity(item,series,data.scans,character.market,now);
-      const group=cooking?(character.professions.includes('Cooking')?'Cooking':'Loot'):
-        fishing?(character.professions.includes('Fishing')?'Fishing':'RawFish'):
-        surplus||route?.profession||'Loot';
+      // Market groups describe the item, not abilities the character learned.
+      // Fish can be a cooking reagent too, but still belongs in exactly one group.
+      const group=rawFish?'RawFish':rawFood?'RawFood':surplus||route?.profession||'Loot';
       const potentialReason=eligibility==='potential'&&!surplus&&!cooking&&!fishing?'skill':
         !route&&!surplus&&!cooking&&!fishing&&catalogLoot?'loot':null;
       items.push({item,group,premium:premium.copper,latest,previous:series[1]||null,popularity:notes,

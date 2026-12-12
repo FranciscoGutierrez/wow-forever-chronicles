@@ -100,7 +100,7 @@
       'Profit = extra over NPC if sold. Includes the 5% AH cut; excludes lost deposits. Popularity estimates presence in AH scans, not demand or sales. Potential means a gathering requirement or loot source is unverified.',
       'Ganancia = extra frente al NPC si se vende. Incluye el 5% de comisión; no incluye depósitos perdidos. Popularidad estima presencia en capturas, no demanda ni ventas. Potencial indica que un requisito de recolección o una fuente de botín falta por confirmar.');
     const labels={Fishing:'Pesca',Cooking:'Cocina',Enchanting:'Encantamiento',Tailoring:'Sastrería',Mining:'Minería',Skinning:'Desuello',Herbalism:'Herboristería',Engineering:'Ingeniería',Loot:'Botín'};
-    const groupName=key=>key==='RawFish'?t('Raw fish','Pescado crudo'):t(key,labels[key]||key);
+    const groupName=key=>key==='RawFish'?t('Raw Fish','Pescado crudo'):key==='RawFood'?t('Raw Food','Alimentos crudos'):t(key,labels[key]||key);
     const popLabel=label=>t(label,({High:'Alta',Medium:'Media',Low:'Baja',Unknown:'Sin datos'})[label]);
     const marketPrice=entry=>{
       const {latest,previous}=entry;

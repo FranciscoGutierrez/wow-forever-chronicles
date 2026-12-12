@@ -148,11 +148,11 @@ const now=Date.parse('2026-12-12T05:20:00Z');
 const luna={market:'alliance',level:4,professions:['Tailoring','Enchanting']};
 const rowan={market:'alliance',level:25,professions:['Skinning','Herbalism']};
 const items=r=>r.groups.flatMap(([,entries])=>entries);
-test('Luna: cooking drops are loot; cloth and raw fish remain; one best item',()=>{
+test('Luna: raw cooking and fish have their own commercial groups; cloth and raw fish remain; one best item',()=>{
   const out=E.rank(snapshot,luna,now);
   assert.equal(out.best.item.id,6889);assert.equal(out.best.premium,319);
   assert.equal(out.insight.item.id,6889);
-  assert.deepEqual(out.groups.map(([p])=>p),['Loot','Enchanting','RawFish','Tailoring']);
+  assert.deepEqual(out.groups.map(([p])=>p),['RawFood','Enchanting','RawFish','Tailoring']);
   assert.equal(items(out).find(x=>x.item.id===2589).premium,10);
   assert(!items(out).some(x=>x.item.id===4238));
   assert(items(out).every(x=>x.popularity.label==='Unknown'&&!x.previous));
@@ -194,7 +194,7 @@ test('only 5 per group and order by top margin; a nearby better-evidenced sell b
     routes:[{id:first.id,minLevel:5,kind:'gather',profession:'Herbalism',skill:1}],
     observations:[first,...rest].map((item,i)=>({id:item.id,market:'alliance',day:'2026-12-11',minimum:100-i}))};
   const out=E.rank(d,rowan,now);
-  assert.deepEqual(out.groups.map(([p,v])=>[p,v.length]),[['Herbalism',1],['Loot',5]]);
+  assert.deepEqual(out.groups.map(([p,v])=>[p,v.length]),[['Herbalism',1],['RawFood',5]]);
   assert.equal(out.best.item.id,10000);assert.equal(out.insight.item.id,10001);
 });
 test('price trend keeps same-faction measurements and deduplicates their dates',()=>{
@@ -294,4 +294,29 @@ test('coverage-backed observations reach the popularity engine when scans exist'
     scans:history,scanObservations:history.map(s=>({id:6889,market:s.market,scanId:s.id,observedAt:s.observedAt,minimum:340,listedUnits:20}))};
   const d=E.hydrate({auctionCut:.05,items:[{id:6889,vendor:4,rawCooking:4}]},source,{schema:1,rows:[]});
   assert.equal(E.rank(d,luna,now).best.popularity.label,'High');
+});
+
+test('Raw Food and Raw Fish do not depend on learned professions, preserve level and geography, and never duplicate Loot',()=>{
+  const item=(id,attrs)=>({id,en:'Item '+id,es:'Objeto '+id,vendor:1,...attrs});
+  const pool=[
+    ...Array.from({length:6},(_,i)=>item(10000+i,{rawCooking:4})),
+    item(20000,{rawCooking:4,rawFishing:4}),
+    item(20001,{rawFishing:4}),
+    item(30000,{rawCooking:20}),
+    item(40000,{catalogLoot:{alliance:8}}),
+  ];
+  pool[0].sources=[{zone:'Zephras Isle',side:1,level:5,kind:'drop',verified:true,repeatable:true,chance:.2}];
+  const d={auctionCut:.05,items:pool,observations:pool.map((i,n)=>({id:i.id,market:'alliance',day:'2026-12-11',minimum:320-n}))};
+  const base={...luna,level:8,zone:'Zephras Isle'};
+  const terms=E.rank(d,base,now);
+  const withCooking=E.rank(d,{...base,professions:['Cooking','Fishing']},now);
+  assert.deepEqual(terms.groups.map(([k,x])=>[k,x.map(o=>o.item.id)]),
+    withCooking.groups.map(([k,x])=>[k,x.map(o=>o.item.id)]));
+  const g=new Map(terms.groups);
+  assert.deepEqual(g.get('RawFood').map(x=>x.item.id),[10000,10001,10002,10003,10004]);
+  assert.deepEqual(g.get('RawFish').map(x=>x.item.id),[20000,20001]);
+  assert.deepEqual(g.get('Loot').map(x=>x.item.id),[40000]);
+  assert.equal(terms.active.item.id,10000);
+  assert.equal(terms.active.geography.type,'local');
+  assert(!items(terms).some(x=>x.item.id===30000));
 });
