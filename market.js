@@ -67,7 +67,7 @@
       redirect();
       const read=path=>fetch(path).then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()});
       Promise.all([read('./data/market-preview.json?v=6'),read('./data/auctionator-coverage.json?v=2'),read('./data/market-catalog.json?v=1'),
-        read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=3'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
+        read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=4'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
         .then(([preview,snapshot,catalog,sources,context,icons])=>Data(engine.hydrate(preview,snapshot,catalog,sources,context,icons))).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
@@ -164,8 +164,9 @@
       const reference=data.marketContext?.dropReferences?.[item.id];
       const rate=info||reference;
       const drop=Number.isFinite(rate?.chance)?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(rate.chance):null;
-      const origin=info?'WoW Forever':reference?.edition==='classic'?'Classic':reference?.edition||t('Other','Otro');
-      const detail=rate?[origin,rate.actor,rate.zone,rate.sample!=null?'n='+fmt.format(rate.sample):null,
+      const origin=info||reference?.edition==='forever'?'WoW Forever':reference?.edition==='classic'?'Classic':reference?.edition||t('Other','Otro');
+      const provider=rate?.provider||String(rate?.source||'').replace(/^https?:\/\/(?:www\.)?/i,'').split('/')[0];
+      const detail=rate?[origin,provider,rate.actor,rate.method==='fishing'?t('Open-water fishing','Pesca en aguas abiertas'):null,rate.zone,rate.sample!=null?'n='+fmt.format(rate.sample):null,
         reference&&!info?t('Reference only, not used for farming','Solo referencia, no se usa para farmeo'):null].filter(Boolean).join(' · '):null;
       const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry),
         drop?h(RadarHelp,{id:'mr-drop-'+item.id,label:drop+' · '+origin,desc:detail,trigger:drop}):
