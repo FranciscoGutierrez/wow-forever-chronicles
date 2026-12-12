@@ -87,14 +87,14 @@
     const {groups,best,insight,staleCount,coverage}=engine.rank(data,character,Date.now());
     const fmt=new Intl.NumberFormat(lang==='es'?'es-MX':'en-US');
     const coverageValues=[
-      [coverage.records,t('Auctionator records','registros de Auctionator')],
-      [coverage.analyzed,t('unique analyzed','únicos analizados')],
-      [coverage.current,t('fresh prices','precios vigentes')],
-      [coverage.eligible,t('character-eligible','elegibles para el personaje')],
+      [coverage.records,t('Auctionator records','Registros de Auctionator'),t('Cached price keys, including variants; not individual auctions or sales.','Claves de precio, incluidas variantes; no son subastas individuales ni ventas.')],
+      [coverage.analyzed,t('Unique items analyzed','Objetos únicos analizados'),t('One entry per base item ID.','Una entrada por ID de objeto base.')],
+      [coverage.current,t('Fresh prices','Precios vigentes'),t('Base price observed within 48 hours.','Precio base observado en las últimas 48 horas.')],
+      [coverage.eligible,t('Character-eligible items','Objetos elegibles'),t('Fresh price, NPC value and compatible source or profession, before filtering by profit.','Precio vigente, valor NPC y fuente o profesión compatible, antes de filtrar por ganancia.')],
     ];
-    const coverageTip=t(
-      'Records are cached Auctionator price keys, including variants; not auctions, historical rows or sales. Unique means one base item ID tested. Fresh means the base price is at most 48 hours old. Eligible means fresh with an NPC value and a compatible acquisition source or profession; includes potential routes and is counted before filtering for positive profit and Top 5.',
-      'Registros: claves de precio de Auctionator, incluidas variantes; no son subastas, filas históricas ni ventas. Únicos: un ID base por objeto evaluado. Vigentes: precio base de hasta 48 horas. Elegibles: precio vigente, valor NPC y una fuente compatible o profesión; incluye rutas potenciales y se cuenta antes de filtrar por margen positivo y Top 5.');
+    const count=n=>n===null?'—':fmt.format(n);
+    const coverageTip=h('dl',{className:'mr-coverage-detail'},coverageValues.map(([n,label,meaning])=>
+      h('div',{key:label},h('dt',null,label+' · '+count(n)),h('dd',null,meaning))));
     const profitTip=t(
       'Profit = extra over NPC if sold. Includes the 5% AH cut; excludes lost deposits. Popularity estimates presence in AH scans, not demand or sales. Potential means a gathering requirement or loot source is unverified.',
       'Ganancia = extra frente al NPC si se vende. Incluye el 5% de comisión; no incluye depósitos perdidos. Popularidad estima presencia en capturas, no demanda ni ventas. Potencial indica que un requisito de recolección o una fuente de botín falta por confirmar.');
@@ -127,17 +127,21 @@
     };
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const stamp=Number.isFinite(hours);
-    const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
+    const stampText=stamp?new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt)):null;
     const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia'),t('Popularity','Popularidad')];
     return h(ConfigProvider,{theme:{algorithm:[skin==='parchment'?theme.defaultAlgorithm:theme.darkAlgorithm,theme.compactAlgorithm],token:{colorPrimary:getColor('--accent','#e1bd82'),colorBgContainer:getColor('--panel','#1e3027')}}},
       h('div',{className:'mr-shell'},
         h('div',{className:'mr-hero'},h('div',null,h('div',{className:'label'},'Azeroth Market Intelligence'),h('h1',null,'Profit Radar'),h('p',null,t('See what the market offers, then check what your character can do.','Mira qué paga el mercado y después qué puede hacer tu personaje.'))),
-          h('div',{className:'mr-stamp'},stamp?h(Tag,{color:hours>48?'orange':'green'},hoursLabel):null,stamp?h('div',null,new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt))):null,h('div',{className:'mr-note'},t('Auctionator · Mexico City time · not live prices','Auctionator · hora de CDMX · no son precios en tiempo real')),
-            h('div',{className:'mr-coverage mr-note','aria-label':t('Market coverage','Cobertura del mercado')},
-              h('div',{className:'mr-coverage-line'},h('strong',null,marketName(faction)),
-                h(RadarHelp,{id:'mr-coverage-tooltip',label:t('How market coverage is counted','Cómo se mide la cobertura'),desc:coverageTip,compact:true})),
-              h('div',{className:'mr-coverage-values'},coverageValues.map(([n,label])=>
-                h('span',{key:label},h('strong',null,n===null?'—':fmt.format(n)),' ',label)))))),
+          h('div',{className:'mr-stamp mr-note'},
+            stamp?h('div',{className:'mr-stamp-time',title:t('Saved Auctionator snapshot, not live prices','Captura guardada de Auctionator, no son precios en tiempo real')},
+              'Auctionator · ',h('time',{dateTime:data.savedAt},stampText),' CDMX',
+              hours>48?h('span',{className:'mr-neg'},t(' · Old',' · Antigua')):null):null,
+            h('div',{className:'mr-coverage','aria-label':t('Market coverage','Cobertura del mercado')},
+              h('div',{className:'mr-coverage-line'},
+                h('span',null,marketName(faction)),
+                h('span',null,count(coverage.analyzed)+t(' analyzed',' analizados')),
+                h('span',null,count(coverage.eligible)+t(' eligible',' elegibles')),
+                h(RadarHelp,{id:'mr-coverage-tooltip',label:t('How market coverage is counted','Cómo se mide la cobertura'),desc:coverageTip,compact:true}))))),
         h('div',{className:'mr-grid mr-dashboard-layout'},
           h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
