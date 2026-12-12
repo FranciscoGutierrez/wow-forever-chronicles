@@ -85,7 +85,7 @@
     const character={id:hero,name,market:faction,level,professions,zone,skills:data.characterSkills?.[hero]};
     const rootStyle=getComputedStyle(document.documentElement);
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
-    const {groups,best,bestFarm,farmLead,farmMetric,crafts,staleCount,coverage}=engine.rank(data,character,Date.now());
+    const {groups,best,bestFarm,farmLead,farmMetric,farmByItem,crafts,staleCount,coverage}=engine.rank(data,character,Date.now());
     const farm=bestFarm||farmLead;
     const fmt=new Intl.NumberFormat(lang==='es'?'es-MX':'en-US');
     const coverageValues=[
@@ -137,7 +137,7 @@
     const stampText=stamp?new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt)):null;
     const showPopularity=groups.some(([,rows])=>rows.some(entry=>entry.popularity.label!=='Unknown'));
     const allLow=groups.length>0&&groups.every(([,rows])=>rows.every(entry=>entry.priceConfidence.status==='low'));
-    const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia')];
+    const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia'),t('Drop %','Drop %'),t('Gold/h','Oro/h')];
     if(showPopularity)fields.push(t('Popularity','Popularidad'));
     const geoLabel=entry=>({local:t('Local','Local'),nearby:t('Nearby','Cercano'),remote:t('Remote','Remoto'),unknown:t('Source unverified','Origen sin verificar')})[entry.geography.type];
     const choices={bolt:t('Linen bolt vs. two cloth','Pieza de lino vs. dos paños'),
@@ -160,22 +160,22 @@
       const {item,potential}=entry;
       const isFarm=item.id===farm?.item.id;
       const isSale=item.id===best?.item.id;
-      const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry)];
-      if(showPopularity)values.push(popular(entry));
-      const info=isFarm?farm.evidence:null;
-      const goldHour=bestFarm?coin(Math.round(bestFarm.farm[farmMetric]),lang):'—';
-      const drop=info?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(info.chance):'';
-      const detail=info?(t('Observed drop','Drop observado')+' '+drop+' · '+(info.sample==null?t('sample not reported','muestra no informada'):'n='+fmt.format(info.sample))+
-        (info.minLevel?' · '+t('Lv. ','Niv. ')+info.minLevel+(info.maxLevel===info.minLevel?'':'–'+info.maxLevel):'')+
-        (info.meanQuantity!=null?' · '+t('Avg. quantity ','Cantidad media ')+fmt.format(info.meanQuantity):'')+' · '+info.zone):'';
-      const valueHint=bestFarm?t('Estimated material value, not confirmed sales.','Valor estimado de materiales, no ventas confirmadas.')+
+      const stats=farmByItem.get(item.id), info=stats?.evidence;
+      const hourly=stats?.farm?.[farmMetric];
+      const drop=info?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(info.chance):null;
+      const detail=info?(info.actor||info.zone)+' · '+info.zone+' · '+
+        (info.sample==null?t('sample not reported','muestra no informada'):'n='+fmt.format(info.sample)):t('No verified drop rate for this route','Sin tasa de drop verificada para esta ruta');
+      const valueHint=Number.isFinite(hourly)?t('Estimated material value, not confirmed sales.','Valor estimado de materiales, no ventas confirmadas.')+
         (farmMetric==='afterCostsCopperPerHour'?t(' After recorded costs.',' Después de costos registrados.'):t(' Before unrecorded costs.',' Antes de costos no registrados.'))
-        :t('Average drop quantity or timed sessions missing.','Falta cantidad media por drop o medir la sesión.');
+        :t('No supported hourly estimate for this route.','Sin estimación por hora respaldada para esta ruta.');
+      const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry),
+        info?h('a',{href:info.source,title:detail,className:'mr-quantity'},drop):h('span',{title:detail,className:'mr-note'},'—'),
+        h('span',{title:valueHint,className:Number.isFinite(hourly)?'mr-quantity':'mr-note'},Number.isFinite(hourly)?coin(Math.round(hourly),lang):'—')];
+      if(showPopularity)values.push(popular(entry));
       return h('tr',{key:item.id},h('th',{scope:'row'},h('span',{className:'mr-item-cell'},
         WoWIcon?h(WoWIcon,{iconName:item.iconName,size:24,quality:item.quality}):null,h('span',null,
           (k==null?'':(k+1)+'. ')+t(item.en,item.es),isSale?star('mr-star-sale',saleLabel):null,isFarm?star('mr-star-farm',farmLabel):null,
-          info?h('small',{className:'mr-note mr-potential mr-farm-meta'},h('a',{href:info.source,title:detail},(info.actor||info.zone)+' · '+drop),
-            ' · ',h('span',{title:valueHint},t('Gold/h: ','Oro/h: ')+goldHour)):
+          isFarm&&info?h('small',{className:'mr-note mr-potential'},info.actor||info.zone):
           entry.geography.type!=='unknown'||potential?h('small',{className:'mr-note mr-potential',title:entry.geography.source?.zone},geoLabel(entry)+(potential?' · '+t('Potential','Potencial'):'')):null))),
         values.map((v,n)=>h('td',{key:n,'data-col':fields[n+1],className:n===2?(entry.premium>0?'mr-pos':'mr-neg'):undefined},v)));
     };
