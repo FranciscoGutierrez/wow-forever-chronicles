@@ -265,6 +265,8 @@ test('level 8 Zephras Isle: a remote expensive drop stays sale-only, and common 
   const char={...luna,level:8,zone:'Zephras Isle'};
   const r=E.rank(d,char,now);
   assert.equal(r.active.item.id,6889);
+  assert.equal(r.farmByItem.get(2110).geography.type,'remote');
+  assert.equal(r.farmByItem.get(2110).farm,null);
   assert.equal(r.active.geography.type,'local');
   assert.equal(r.best.item.id,10); // the sale table still ranks by margin
   assert.equal(items(r).find(x=>x.item.id===2110).geography.type,'remote');
