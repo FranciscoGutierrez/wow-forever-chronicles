@@ -26,7 +26,13 @@
       "chance": 0.1954,
       "n": 87,
       "actor": "Galestrider",
-      "source": "https://wowfah.com/gold-farming/zephras-isle"
+      "source": "https://wowfah.com/us/normal/alliance/item/small-egg",
+      "farmId": "zephras-galestrider-egg",
+      "entityId": 251661,
+      "minLevel": 5,
+      "maxLevel": 6,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse"
     },
     {
       "id": 2589,
@@ -37,7 +43,12 @@
       "repeatable": true,
       "chance": 0.3529,
       "actor": "Al’Aketh Convert",
-      "source": "https://wowfah.com/item/linen-cloth"
+      "source": "https://wowfah.com/item/linen-cloth",
+      "farmId": "zephras-alaketh-convert-linen",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse"
     },
     {
       "id": 2672,
@@ -48,7 +59,14 @@
       "repeatable": true,
       "chance": 0.2632,
       "actor": "Juvenile Vuldren",
-      "source": "https://wowfah.com/gold-farming/zephras-isle"
+      "source": "https://wowfah.com/item/stringy-wolf-meat",
+      "farmId": "zephras-juvenile-vuldren-meat",
+      "entityId": 250873,
+      "n": 38,
+      "minLevel": 1,
+      "maxLevel": 1,
+      "edition": "forever",
+      "attemptBasis": "looted-corpse"
     }
   ],
   "materials": {
