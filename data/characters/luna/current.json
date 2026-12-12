@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "characterId": "luna",
-  "capturedAt": "2026-12-12T12:56:00-06:00",
+  "capturedAt": "2026-12-12T13:34:00-06:00",
   "source": {
     "type": "exporter",
     "version": "1.3.0",
@@ -17,30 +17,30 @@
   },
   "progression": {
     "level": 11,
-    "xp": 528,
+    "xp": 3679,
     "xpRequired": 8800,
-    "goldCopper": 6184
+    "goldCopper": 9927
   },
   "location": {
     "zone": "Zephras Isle",
-    "subzone": "Shen'dar Highlands"
+    "subzone": "Valanaar"
   },
   "attributes": {
     "Strength": 18,
     "Agility": 26,
     "Stamina": 23,
-    "Intellect": 43,
-    "Spirit": 35
+    "Intellect": 39,
+    "Spirit": 32
   },
   "resources": {
     "Health": 217,
-    "Mana": 580,
-    "Armor": 230
+    "Mana": 520,
+    "Armor": 123
   },
   "combat": {
     "rangedDps": 14.4,
-    "spellCrit": 5.49,
-    "mp5Out": 43.76,
+    "spellCrit": 5,
+    "mp5Out": 40.01,
     "mp5Casting": 0.01
   },
   "talents": [
@@ -80,12 +80,12 @@
       ]
     },
     "Chest": {
-      "name": "Thin Cloth Armor",
-      "itemLevel": 5,
-      "quality": "Common",
-      "itemId": 2121,
+      "name": "Patchwork Armor",
+      "itemLevel": 7,
+      "quality": "Poor",
+      "itemId": 1433,
       "tooltip": [
-        "Chest / Cloth | 10 Armor"
+        "Chest / Cloth | 13 Armor | Requires Level 2"
       ]
     },
     "Wrist": {
@@ -168,11 +168,11 @@
   "skills": {
     "Professions": {
       "Enchanting": {
-        "skill": 2,
+        "skill": 3,
         "max": 75
       },
       "Tailoring": {
-        "skill": 19,
+        "skill": 24,
         "max": 75
       }
     },
@@ -192,7 +192,7 @@
         "max": 55
       },
       "Defense": {
-        "skill": 49,
+        "skill": 51,
         "max": 55
       },
       "Staves": {
@@ -204,7 +204,7 @@
         "max": 55
       },
       "Wands": {
-        "skill": 54,
+        "skill": 55,
         "max": 55
       }
     }
@@ -212,9 +212,9 @@
   "sections": {
     "CHARACTER": [
       "Luna - level 11 High Order Skyborne Mage (Alliance)",
-      "XP: 528 / 8800 (6%)",
-      "Gold: 0g 61s 84c",
-      "Zone: Zephras Isle - Shen'dar Highlands"
+      "XP: 3679 / 8800 (42%)",
+      "Gold: 0g 99s 27c",
+      "Zone: Zephras Isle - Valanaar"
     ],
     "TALENTS": [
       "Points per tree: Arcane 2 / Fire 0 / Frost 0",
@@ -223,12 +223,12 @@
       "Frost (0 points): (none)"
     ],
     "STATS (character sheet, with current buffs)": [
-      "Attributes: Strength 18, Agility 26, Stamina 23, Intellect 43, Spirit 35",
-      "Survival: Health 217, Mana 580, Armor 230",
+      "Attributes: Strength 18, Agility 26, Stamina 23, Intellect 39, Spirit 32",
+      "Survival: Health 217, Mana 520, Armor 123",
       "Melee: Attack power 8, Crit 4.57%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 7-10 @ 2.75s (3.3 dps)",
-      "Ranged: Attack power 0, Crit 5.29%, Damage 15-27 @ 1.47s (14.4 dps)",
-      "Spell: Spell damage 1, Healing 1, Spell crit 5.49%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 43.76 / 0.01",
-      "Defense: Defense 49, Dodge 5.09%, Parry 0%",
+      "Ranged: Attack power 0, Crit 5.33%, Damage 15-27 @ 1.47s (14.4 dps)",
+      "Spell: Spell damage 1, Healing 1, Spell crit 5%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 40.01 / 0.01",
+      "Defense: Defense 51, Dodge 5.17%, Parry 0%",
       "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
     ],
     "EQUIPPED GEAR": [
@@ -237,8 +237,8 @@
       "Shoulder: (empty)",
       "Back: Hunter's Simple Cloak [ilvl 8, Uncommon, item 257943]",
       "    Back | 8 Armor | +1 Stamina",
-      "Chest: Thin Cloth Armor [ilvl 5, Common, item 2121]",
-      "    Chest / Cloth | 10 Armor",
+      "Chest: Patchwork Armor [ilvl 7, Poor, item 1433]",
+      "    Chest / Cloth | 13 Armor | Requires Level 2",
       "Wrist: Elegant Cuffs [ilvl 10, Common, item 263425]",
       "    Wrist / Cloth | 8 Armor",
       "Hands: Thendal Ranger's Gloves [ilvl 5, Common, item 257264]",
@@ -261,9 +261,9 @@
       "    Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5"
     ],
     "SKILLS": [
-      "Professions: Enchanting 2/75, Tailoring 19/75",
+      "Professions: Enchanting 3/75, Tailoring 24/75",
       "Secondary Skills: Comprehension 7/55, Fishing 1/75",
-      "Weapon Skills: Daggers 1/55, Defense 49/55, Staves 36/55, Unarmed 1/55, Wands 54/55"
+      "Weapon Skills: Daggers 1/55, Defense 51/55, Staves 36/55, Unarmed 1/55, Wands 55/55"
     ]
   }
 }
