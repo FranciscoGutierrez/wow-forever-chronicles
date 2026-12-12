@@ -66,7 +66,7 @@
       window.addEventListener('hashchange',redirect);
       redirect();
       const read=path=>fetch(path).then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()});
-      Promise.all([read('./data/market-preview.json?v=5'),read('./data/auctionator-coverage.json?v=1'),read('./data/market-catalog.json?v=1'),
+      Promise.all([read('./data/market-preview.json?v=6'),read('./data/auctionator-coverage.json?v=1'),read('./data/market-catalog.json?v=1'),
         read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=3'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
         .then(([preview,snapshot,catalog,sources,context,icons])=>Data(engine.hydrate(preview,snapshot,catalog,sources,context,icons))).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
