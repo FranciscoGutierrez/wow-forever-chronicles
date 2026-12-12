@@ -7,7 +7,7 @@
   const {React,createRoot,ConfigProvider,Tag,Select,theme}=ui;
   const h=React.createElement, {useState,useEffect}=React;
   const roster={
-    luna:['Luna Dreamshard','alliance',4,['Tailoring','Enchanting'],'Zephras Isle'],
+    luna:['Luna Dreamshard','alliance',8,['Tailoring','Enchanting'],'Zephras Isle'],
     rowan:['Rowan Ravenshade','alliance',25,['Skinning','Herbalism']],
     aveline:['Aveline Ravenshade','alliance',25,[]],
     rosaline:['Rosaline Witherstorm','horde',25,['Skinning','Mining']],
