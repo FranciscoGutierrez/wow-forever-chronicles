@@ -67,7 +67,7 @@
       redirect();
       const read=path=>fetch(path).then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()});
       Promise.all([read('./data/market-preview.json?v=5'),read('./data/auctionator-coverage.json?v=1'),read('./data/market-catalog.json?v=1'),
-        read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=1'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
+        read('./data/market-sources.json?v=1'),read('./data/market-context.json?v=2'),read('./data/wow-icon-map.json?v=1').catch(()=>({}))])
         .then(([preview,snapshot,catalog,sources,context,icons])=>Data(engine.hydrate(preview,snapshot,catalog,sources,context,icons))).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
@@ -82,10 +82,11 @@
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
     const [name,faction,level,professions,zone]=roster[hero];
-    const character={name,market:faction,level,professions,zone,skills:data.characterSkills?.[hero]};
+    const character={id:hero,name,market:faction,level,professions,zone,skills:data.characterSkills?.[hero]};
     const rootStyle=getComputedStyle(document.documentElement);
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
-    const {groups,best,insight,active,crafts,staleCount,coverage}=engine.rank(data,character,Date.now());
+    const {groups,best,bestFarm,farmLead,farmMetric,crafts,staleCount,coverage}=engine.rank(data,character,Date.now());
+    const farm=bestFarm||farmLead;
     const fmt=new Intl.NumberFormat(lang==='es'?'es-MX':'en-US');
     const coverageValues=[
       [coverage.records,t('Auctionator records','Registros de Auctionator'),t('Cached price keys, including variants; not individual auctions or sales.','Claves de precio, incluidas variantes; no son subastas individuales ni ventas.')],
@@ -175,13 +176,28 @@
             zone?h('p',{className:'mr-note'},t('Last known zone: ','Última zona: ')+zone):null,
             professions.some(p=>engine.knownSkill(character,p)===null)?h('p',{className:'mr-note'},t('Some skill levels are unverified.','Hay habilidades sin verificar.')):null,
             h('div',{className:'mr-call'},h('strong',null,t('Best options for this character now','Mejor oportunidad ahora')),
-              h('p',null,active?[
-                t('While questing: ','Mientras haces misiones: '),h('strong',{key:'material',className:'mr-insight-item'},WoWIcon?h(WoWIcon,{iconName:active.item.iconName,size:24,quality:active.item.quality}):null,t(active.item.en,active.item.es)),
-                ' · '+active.geography.source.actor+' ('+active.geography.source.zone+'). ',
-                t('List surplus: +','Subasta el sobrante: +')+coin(active.premium,lang)+t('/unit vs. NPC if sold.','/unidad frente al NPC si se vende.')]:
-                insight?[t('List if owned: ','Si lo tienes, pon en subasta: '),h('strong',{key:'material',className:'mr-insight-item'},WoWIcon?h(WoWIcon,{iconName:insight.item.iconName,size:24,quality:insight.item.quality}):null,t(insight.item.en,insight.item.es)),
-                  ' · +'+coin(insight.premium,lang)+t('/unit vs. NPC if sold.','/unidad frente al NPC si se vende.')]:
+              h('p',null,best?[
+                h('b',{key:'sell'},t('Best to Sell: ','Mejor para vender: ')),
+                h('span',{key:'material',className:'mr-insight-item'},WoWIcon?h(WoWIcon,{iconName:best.item.iconName,size:24,quality:best.item.quality}):null,t(best.item.en,best.item.es)),
+                ' · +'+coin(best.premium,lang)+t('/unit vs. NPC if owned and sold.','/unidad frente al NPC si lo tienes y se vende.')]:
                 staleCount?t('Refresh stale item prices.','Actualiza los precios vencidos.'):t('No recent positive margins.','No hay márgenes positivos recientes.')),
+              h('p',null,h('b',null,t('Best to Farm: ','Mejor para farmear: ')),farm?[
+                !bestFarm?t('Local option, not ranked: ','Opción local, sin ranking: '):null,
+                h('span',{key:'farm-material',className:'mr-insight-item'},WoWIcon?h(WoWIcon,{iconName:farm.item.iconName,size:24,quality:farm.item.quality}):null,t(farm.item.en,farm.item.es)),
+                ' · ',h('a',{key:'evidence',href:farm.evidence.source},farm.evidence.actor||farm.evidence.zone),
+                ' ('+farm.evidence.zone+')']:
+                t('No verified route with recent prices.','No hay una ruta verificada con precios vigentes.')),
+              farm?h('p',{className:'mr-note'},t('Observed drop: ','Drop observado: ')+
+                new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(farm.evidence.chance)+
+                (farm.evidence.sample===null?t(' · sample unreported',' · muestra no informada'):' · n='+fmt.format(farm.evidence.sample))+
+                (farm.evidence.minLevel?t(' · Lv. ',' · Niv. ')+farm.evidence.minLevel+(farm.evidence.maxLevel===farm.evidence.minLevel?'':'–'+farm.evidence.maxLevel):'')+
+                (farm.evidence.meanQuantity===null?'':t(' · Avg. quantity ',' · Cant. media ')+fmt.format(farm.evidence.meanQuantity))):null,
+              h('p',{className:'mr-note'},bestFarm?
+                t('Est. material value/hour: ','Valor estimado de materiales/h: ')+coin(Math.round(bestFarm.farm[farmMetric]),lang)+
+                  (farmMetric==='afterCostsCopperPerHour'?t(' after recorded costs',' después de costos registrados'):t(' before unrecorded costs',' antes de costos no registrados'))+
+                  (bestFarm.priceConfidence.status==='low'?t(' · Limited price history',' · Poco historial de precio'):'')+
+                  t(' · Not confirmed sales.',' · No son ventas confirmadas.'):
+                t('Est. gold/h unavailable: drop quantity or timed sessions missing.','Oro/h no disponible: falta cantidad por drop o medir la sesión.')),
               crafts.length?h('p',{className:'mr-craft-line'},t('Crafting comparison','Comparación de fabricación'),' ',
                 h(RadarHelp,{id:'mr-craft-tooltip',label:t('Crafting and disenchanting details','Detalle de fabricación y desencantamiento'),desc:craftTip,compact:true})):null)),
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
