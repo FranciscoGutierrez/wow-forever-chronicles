@@ -106,15 +106,9 @@
       && auction(o.id)>o.inputs.reduce((a,[id,n])=>a+Math.max(info(id).vendor,auction(id))*n,0));
     const yes=r=>h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:ready[r.id]===true,onChange:e=>Ready({...ready,[r.id]:e.target.checked})}),t('I have access and the tool; I can gather this','Tengo acceso y herramienta; puedo recolectarlo'));
     const priced=r=>h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(r.it.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(r.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(r.a,lang),' · ',h('a',{href:r.it.source},t('Item source','Ficha del objeto')));
-    const simple=hero==='luna'&&level===4;
     const readyRows=(!expired&&ah?rows.filter(r=>r.qualifies):[]).slice(0,5);
     const otherRows=rows.filter(r=>!readyRows.some(a=>a.id===r.id)).slice(0,5);
     return h('div',{className:'mr-current'},
-      h('div',{className:'mr-call'},h('strong',null,t('Best options for this character now','Mejores opciones para este personaje ahora')),
-        h('p',null,expired?t('The scan is older than 48 hours. Refresh before following auction prices.','El escaneo tiene más de 48 horas. Actualízalo antes de usar los precios de subasta.'):
-          simple?t('Keep leveling; do not buy crafting materials for profit yet. Only sell spare loot you already own.','Sigue subiendo de nivel; no compres materiales para fabricar por ganancia. Si tienes botín que no necesitas, revisa dónde venderlo.'):
-          level===null?t('No verified level. Add bag quantities below to compare selling options without assuming a farming route.','No tengo un nivel verificado. Compara lo que ya tienes en las bolsas sin asumir una ruta de farmeo.'):
-          t('The list uses your known level, professions and faction. Verify travel, tools and skills before going out of your way.','La lista usa tu nivel, profesiones y facción conocidos. Confirma acceso, herramientas y habilidad antes de desviarte.'))),
       !expired?rawGroups.map(g=>h('details',{key:g.k,className:'mr-section'},
         h('summary',null,g.title),
         h('p',{className:'mr-note'},g.k==='rawFishing'?t('Sell the fish raw if you already have it. Fishing skill is not assumed.','Vende el pescado crudo si ya lo tienes. No doy por aprendida Pesca.'):t('Sell surplus drops as-is. No Cooking or recipe required.','Vende lo que te sobre tal cual. No necesitas Cocina ni receta.')),
@@ -221,7 +215,8 @@
     const groups=fresh?[...byProfession].filter(([,items])=>items.length):[];
     const ranked=[...byProfession.values()].flatMap(items=>items.map(({i})=>i));
     const topIds=new Set(fresh?ranked.map(i=>i.id):[]);
-    const displayed=ranked.find(x=>x.id===itemId)||ranked[0];
+    const best=fresh?positive[0]:null;
+    const displayed=ranked.find(x=>x.id===itemId)||positive[0];
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
     const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia')];
@@ -235,6 +230,9 @@
             h('h3',null,char[0]),h('p',{className:'mr-note'},marketName(faction)+' · '+(char[2]===null?t('Level not verified','Nivel sin verificar'):t('Last known level: ','Último nivel conocido: ')+char[2])),
             h('div',{className:'mr-tags'},char[3].length?char[3].map(p=>h(Tag,{key:p},p)):h(Tag,null,t('Professions not verified','Profesiones sin verificar'))),
             char[3].length?h('p',{className:'mr-note'},assumedSkill(char[2])?t('Planning estimate: ','Referencia por nivel: ')+assumedSkill(char[2])+' '+t('skill points per profession. Not confirmed.','puntos por profesión. No es habilidad confirmada.'):t('No profession skill assumed at this level.','No doy por aprendida ninguna habilidad de profesión a este nivel.')):null,
+            h('div',{className:'mr-call'},h('strong',null,t('Best options for this character now','Mejor oportunidad ahora')),
+              h('p',null,best?[h('strong',{key:'material'},t(best.en,best.es)),' · +'+coin(score(best),lang)+t(' per unit vs. NPC if sold',' por unidad frente al NPC si se vende')]:
+                fresh?t('No positive margins found.','No hay márgenes positivos verificados.'):t('Refresh the scan to see the best option.','Actualiza la captura para ver la mejor opción.'))),
             h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,topIds,actual,Actual,onItem:id=>{Item(id);HistoryOpen(true)}})),
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
