@@ -1,0 +1,221 @@
+/* Run: node --test tests/profit-radar.test.cjs */
+const test=require('node:test'), assert=require('node:assert/strict');
+require('../profit-radar-engine.js');
+const E=globalThis.ProfitRadarEngine;
+const snapshot={
+  "auctionCut": 0.05,
+  "savedAt": "2026-12-11T22:03:13-06:00",
+  "items": [
+    {
+      "id": 2589,
+      "en": "Linen Cloth",
+      "es": "Paño de lino",
+      "vendor": 13,
+      "source": "https://wowfah.com/item/linen-cloth",
+      "surplus": "Tailoring"
+    },
+    {
+      "id": 4238,
+      "en": "Linen Bag",
+      "es": "Bolsa de lino",
+      "vendor": 200,
+      "source": "https://wowfah.com/item/linen-bag"
+    },
+    {
+      "id": 10938,
+      "en": "Lesser Magic Essence",
+      "es": "Esencia mágica inferior",
+      "vendor": 1,
+      "source": "https://wowfah.com/item/lesser-magic-essence",
+      "surplus": "Enchanting"
+    },
+    {
+      "id": 10940,
+      "en": "Strange Dust",
+      "es": "Polvo extraño",
+      "vendor": 1,
+      "source": "https://wowfah.com/item/strange-dust",
+      "surplus": "Enchanting"
+    },
+    {
+      "id": 6889,
+      "en": "Small Egg",
+      "es": "Huevo pequeño",
+      "vendor": 4,
+      "rawCooking": 4,
+      "source": "https://wowfah.com/item/small-egg"
+    },
+    {
+      "id": 2672,
+      "en": "Stringy Wolf Meat",
+      "es": "Carne de lobo fibrosa",
+      "vendor": 4,
+      "rawCooking": 4,
+      "source": "https://wowfah.com/item/stringy-wolf-meat"
+    },
+    {
+      "id": 769,
+      "en": "Chunk of Boar Meat",
+      "es": "Trozo de carne de jabalí",
+      "vendor": 3,
+      "rawCooking": 4,
+      "source": "https://wowfah.com/item/chunk-of-boar-meat"
+    },
+    {
+      "id": 6291,
+      "en": "Raw Brilliant Smallfish",
+      "es": "Pececito luminoso crudo",
+      "vendor": 1,
+      "rawFishing": 4,
+      "source": "https://wowfah.com/item/raw-brilliant-smallfish"
+    },
+    {
+      "id": 6289,
+      "en": "Raw Longjaw Mud Snapper",
+      "es": "Pargo boquilargo crudo",
+      "vendor": 1,
+      "rawFishing": 4,
+      "source": "https://wowfah.com/item/raw-longjaw-mud-snapper"
+    }
+  ],
+  "observations": [
+    {
+      "id": 2589,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 24
+    },
+    {
+      "id": 4238,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 198
+    },
+    {
+      "id": 10938,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 186
+    },
+    {
+      "id": 10940,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 105
+    },
+    {
+      "id": 6889,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 340
+    },
+    {
+      "id": 2672,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 60
+    },
+    {
+      "id": 769,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 35
+    },
+    {
+      "id": 6291,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 45
+    },
+    {
+      "id": 6289,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 2
+    }
+  ],
+  "routes": [
+    {
+      "id": 2589,
+      "minLevel": 8,
+      "kind": "loot",
+      "en": "Keep linen that drops from humanoids during your quests.",
+      "es": "Guarda el lino que suelten humanoides al hacer tus misiones."
+    }
+  ]
+};
+const now=Date.parse('2026-12-12T05:20:00Z');
+const luna={market:'alliance',level:4,professions:['Tailoring','Enchanting']};
+const rowan={market:'alliance',level:25,professions:['Skinning','Herbalism']};
+const items=r=>r.groups.flatMap(([,entries])=>entries);
+test('Luna: cooking drops are loot; cloth and raw fish remain; one best item',()=>{
+  const out=E.rank(snapshot,luna,now);
+  assert.equal(out.best.item.id,6889);assert.equal(out.best.premium,319);
+  assert.equal(out.insight.item.id,6889);
+  assert.deepEqual(out.groups.map(([p])=>p),['Loot','Enchanting','RawFish','Tailoring']);
+  assert.equal(items(out).find(x=>x.item.id===2589).premium,10);
+  assert(!items(out).some(x=>x.item.id===4238));
+  assert(items(out).every(x=>x.popularity.label==='Unknown'&&!x.previous));
+});
+test('reject stale items, impossible dates and future quotes despite a recent export',()=>{
+  const d={...snapshot,savedAt:new Date(now).toISOString(),observations:snapshot.observations.map(o=>
+    o.id===6889?{...o,day:'2026-12-01'}:o)};
+  d.observations.push({id:6889,market:'alliance',observedAt:'2026-12-13T00:00:00Z',minimum:9999});
+  assert(!items(E.rank(d,luna,now)).some(x=>x.item.id===6889));
+  assert(Number.isNaN(E.observationTime({day:'2026-02-30'})));
+  assert(Number.isNaN(E.observationTime({observedAt:'2026-12-11T20:00'})));
+  const result=E.rank({...snapshot,savedAt:new Date(now).toISOString()},luna,now+72*3600000);
+  assert.equal(result.groups.length,0);assert(result.staleCount>0);
+});
+test('unknown skill is potential; verified insufficient excludes; verified enough removes potential',()=>{
+  const herb={id:99999,vendor:1,en:'Herb',es:'Hierba'};
+  const d={cut:.05,auctionCut:.05,items:[herb],routes:[{id:herb.id,minLevel:5,kind:'gather',profession:'Herbalism',skill:15}],
+    observations:[{id:herb.id,market:'alliance',day:'2026-12-11',minimum:110}]};
+  const verifiedAt='2026-12-11T06:00:00Z', source='Character profession panel';
+  assert(E.rank(d,rowan,now).best.potential);
+  assert.equal(E.rank(d,{...rowan,skills:{Herbalism:{points:10,verifiedAt,source}}},now).best,null);
+  assert.equal(E.rank(d,{...rowan,skills:{Herbalism:{points:15,verifiedAt,source}}},now).best.potential,false);
+});
+test('popularity uses only covered days and never reads other factions',()=>{
+  const item={id:1}, scans=[9,10,11].map(i=>({id:'scan'+i,market:'alliance',coverage:'tracked-items',trackedItemIds:[1],
+    observedAt:'2026-12-'+String(i).padStart(2,'0')+'T18:00:00Z'}));
+  const observations=scans.map(s=>({scanId:s.id,at:Date.parse(s.observedAt),listedUnits:20}));
+  assert.equal(E.popularity(item,observations,scans,'alliance',now).label,'High');
+  assert.equal(E.popularity(item,observations.slice(1),scans,'alliance',now).label,'Medium');
+  assert.equal(E.popularity(item,observations.slice(2),scans,'alliance',now).label,'Low');
+  assert.equal(E.popularity(item,observations,scans.slice(1),'alliance',now).label,'Unknown');
+  assert.equal(E.popularity(item,observations,scans,'horde',now).label,'Unknown');
+  assert.equal(E.popularity({id:2},observations,scans,'alliance',now).label,'Unknown');
+});
+test('only 5 per group and order by top margin; a nearby better-evidenced sell beats an uncertain tie for the insight only',()=>{
+  const first={id:10000,en:'Potential herb',es:'Hierba',vendor:0};
+  const rest=Array.from({length:7},(_,i)=>({id:10001+i,en:'Loot',es:'Botín',vendor:0,rawCooking:4}));
+  const d={auctionCut:.05,items:[first,...rest],
+    routes:[{id:first.id,minLevel:5,kind:'gather',profession:'Herbalism',skill:1}],
+    observations:[first,...rest].map((item,i)=>({id:item.id,market:'alliance',day:'2026-12-11',minimum:100-i}))};
+  const out=E.rank(d,rowan,now);
+  assert.deepEqual(out.groups.map(([p,v])=>[p,v.length]),[['Herbalism',1],['Loot',5]]);
+  assert.equal(out.best.item.id,10000);assert.equal(out.insight.item.id,10001);
+});
+test('price trend keeps same-faction measurements and deduplicates their dates',()=>{
+  const observations=[
+    {id:2589,market:'alliance',day:'2026-12-10',minimum:25},
+    {id:2589,market:'alliance',day:'2026-12-11',minimum:24},
+    {id:2589,market:'horde',day:'2026-12-11',minimum:999},
+    {id:2589,market:'alliance',day:'2026-12-11',minimum:24}];
+  assert.deepEqual(E.priceBook({observations},'alliance',now).get(2589).map(o=>o.minimum),[24,25]);
+});
+test('economics keep different metrics and require verified requirements and costs',()=>{
+  assert.deepEqual(E.ahPremium(340,4,.05),{kind:'ah-premium-over-npc',copper:319});
+  assert.deepEqual(E.gatheringRevenue({price:340,quantity:2,cut:.05}),{kind:'gathering-revenue',copper:646});
+  const requirements={recipeOrSpellVerified:true,skillVerified:true,toolsAndStationVerified:true};
+  const owned={source:'owned',quantity:2,vendorUnit:20,ahUnit:50,expectedLostDeposit:2};
+  const costs={cut:.05,expectedLostDeposit:5,otherCopperCosts:2,requirements};
+  const c={...costs,inputs:[owned],outputPrice:200,outputQuantity:1};
+  assert.deepEqual(E.craftingNetProfit(c),{kind:'crafting-net-profit',copper:90});
+  assert.equal(E.craftingNetProfit({...c,requirements:{}}),null);
+  assert.equal(E.craftingNetProfit({...c,expectedLostDeposit:undefined}),null);
+  const de={...costs,input:owned,outcomes:[{probability:.5,items:[{price:200,quantity:1}]},{probability:.5,items:[{price:100,quantity:1}]}]};
+  assert.deepEqual(E.disenchantingExpectedProfit(de),{kind:'disenchanting-expected-profit',copper:42.5});
+  assert.equal(E.disenchantingExpectedProfit({...de,outcomes:de.outcomes.slice(0,1)}),null);
+});
