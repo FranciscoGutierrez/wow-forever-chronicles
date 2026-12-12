@@ -121,6 +121,70 @@
       "vendor": 1,
       "source": "https://wowfah.com/item/strange-dust",
       "surplus": "Enchanting"
+    },
+    {
+      "id": 6889,
+      "en": "Small Egg",
+      "es": "Huevo pequeño",
+      "vendor": 4,
+      "rawCooking": 4,
+      "source": "https://wowfah.com/item/small-egg"
+    },
+    {
+      "id": 2672,
+      "en": "Stringy Wolf Meat",
+      "es": "Carne de lobo fibrosa",
+      "vendor": 4,
+      "rawCooking": 4,
+      "source": "https://wowfah.com/item/stringy-wolf-meat"
+    },
+    {
+      "id": 769,
+      "en": "Chunk of Boar Meat",
+      "es": "Trozo de carne de jabalí",
+      "vendor": 3,
+      "rawCooking": 4,
+      "source": "https://wowfah.com/item/chunk-of-boar-meat"
+    },
+    {
+      "id": 2673,
+      "en": "Coyote Meat",
+      "es": "Carne de coyote",
+      "vendor": 10,
+      "rawCooking": 10,
+      "source": "https://wowfah.com/item/coyote-meat"
+    },
+    {
+      "id": 2674,
+      "en": "Crawler Meat",
+      "es": "Carne de cangrejo",
+      "vendor": 12,
+      "rawCooking": 10,
+      "source": "https://wowfah.com/item/crawler-meat"
+    },
+    {
+      "id": 5503,
+      "en": "Clam Meat",
+      "es": "Carne de almeja",
+      "vendor": 16,
+      "rawCooking": 14,
+      "source": "https://wowfah.com/item/clam-meat"
+    },
+    {
+      "id": 1015,
+      "en": "Lean Wolf Flank",
+      "es": "Costillar de lobo magro",
+      "vendor": 24,
+      "rawCooking": 19,
+      "source": "https://wowfah.com/item/lean-wolf-flank"
+    },
+    {
+      "id": 3730,
+      "en": "Big Bear Meat",
+      "es": "Carne de oso grande",
+      "vendor": 45,
+      "rawCooking": 21,
+      "source": "https://wowfah.com/item/big-bear-meat"
     }
   ],
   "observations": [
@@ -315,6 +379,102 @@
       "market": "horde",
       "day": "2026-12-11",
       "minimum": 140
+    },
+    {
+      "id": 6889,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 340
+    },
+    {
+      "id": 6889,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 448
+    },
+    {
+      "id": 2672,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 60
+    },
+    {
+      "id": 2672,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 90
+    },
+    {
+      "id": 769,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 35
+    },
+    {
+      "id": 769,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 114
+    },
+    {
+      "id": 2673,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 620
+    },
+    {
+      "id": 2673,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 1197
+    },
+    {
+      "id": 2674,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 99
+    },
+    {
+      "id": 2674,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 300
+    },
+    {
+      "id": 5503,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 28
+    },
+    {
+      "id": 5503,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 75
+    },
+    {
+      "id": 1015,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 166
+    },
+    {
+      "id": 1015,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 158
+    },
+    {
+      "id": 3730,
+      "market": "alliance",
+      "day": "2026-12-11",
+      "minimum": 267
+    },
+    {
+      "id": 3730,
+      "market": "horde",
+      "day": "2026-12-11",
+      "minimum": 197
     }
   ],
   "routes": [
