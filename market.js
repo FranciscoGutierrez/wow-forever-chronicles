@@ -71,6 +71,7 @@
     const positiveItems=data.items.filter(i=>auction(i.id)!==null&&auction(i.id)>i.vendor)
       .sort((a,b)=>(auction(b.id)-b.vendor)-(auction(a.id)-a.vendor));
     const classStock=positiveItems.filter(i=>i.surplus&&char[3].includes(i.surplus));
+    const rawStock=positiveItems.filter(i=>i.rawCooking&&level!==null&&level>=i.rawCooking);
     const cashOf=id=>{const i=info(id);return Math.max(i.vendor,ah&&!expired?auction(id)??0:0);};
     const action=id=>{const i=info(id);const v=auction(id);return ah&&!expired&&v!==null&&v>i.vendor?t('AH','Subasta'):t('NPC','Vendedor');};
     const fit=r=>level!==null&&level>=r.minLevel&&(!r.profession||char[3].includes(r.profession));
@@ -104,6 +105,14 @@
           h('summary',null,name(i)+' · ≈ +'+coin(auction(i.id)-i.vendor,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
           h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(i.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(i.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(auction(i.id),lang)),
           h('p',null,t('Sell on the AH if accessible and after checking the current price. This does not estimate profit from buying or disenchanting gear.','Véndelo en subasta si tienes acceso y el precio sigue parecido. Esto no estima ganancia por comprar o desencantar equipo.')),
+          h('a',{href:i.source},t('Item source','Ficha del objeto'))))):null,
+      !expired&&rawStock.length?h('details',{className:'mr-section'},
+        h('summary',null,t('Raw cooking ingredients','Ingredientes crudos de Cocina')),
+        h('p',{className:'mr-note'},t('Sell surplus drops as-is. No Cooking or recipe required.','Vende lo que te sobre tal cual. No necesitas Cocina ni receta.')),
+        rawStock.map(i=>h('details',{key:i.id,className:'mr-op'},
+          h('summary',null,name(i)+' · ≈ +'+coin(auction(i.id)-i.vendor,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
+          h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(i.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(i.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(auction(i.id),lang)),
+          hero==='luna'&&i.id===6889?h('p',null,t('On Zephras Isle, check for Galestrider drops during quests. If doing Restocking the Larders, set aside 3 eggs.','En Zephras Isle, guarda los huevos de Galestrider que te caigan al hacer misiones. Reserva 3 si vas a hacer Restocking the Larders.')):null,
           h('a',{href:i.source},t('Item source','Ficha del objeto'))))):null,
       h('details',{className:'mr-section'},
         h('summary',null,t('My access, skills and bag','Mi acceso, habilidades y bolsas')),
@@ -171,7 +180,7 @@
       ob.observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});
       const redirect=()=>{if(location.hash.split('?')[0]==='#market-intelligence')chooseHero(byHash());};
       window.addEventListener('hashchange',redirect);
-      fetch('./data/market-preview.json?v=3').then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()}).then(Data).catch(()=>ErrorState(true));
+      fetch('./data/market-preview.json?v=4').then(r=>{if(!r.ok)throw new Error('snapshot');return r.json()}).then(Data).catch(()=>ErrorState(true));
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
@@ -189,7 +198,7 @@
         return points(b)-points(a);
       });
     const score=i=>{const m=quote(i.id,market);return m===null?null:net(m)-i.vendor;};
-    const scoped=new Set([...relevant.map(r=>r.id),...data.items.filter(i=>i.surplus&&char[3].includes(i.surplus)).map(i=>i.id)]);
+    const scoped=new Set([...relevant.map(r=>r.id),...data.items.filter(i=>(i.surplus&&char[3].includes(i.surplus))||(i.rawCooking&&char[2]!==null&&char[2]>=i.rawCooking)).map(i=>i.id)]);
     const sellRows=data.items.filter(i=>scoped.has(i.id)&&score(i)>0).sort((a,b)=>score(b)-score(a));
     const displayed=sellRows.find(x=>x.id===itemId)||sellRows[0];
     const sim=mode==='explore';
