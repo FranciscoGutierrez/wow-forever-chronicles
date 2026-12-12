@@ -340,9 +340,13 @@ test('measured farming can favor cheap common loot over an expensive rare item; 
   assert.equal(r.bestFarm.farm.materialCopperPerHour,3800);
   assert.equal(r.bestFarm.farm.afterCostsCopperPerHour,3600);
   assert.equal(r.bestFarm.farm.confirmedSalesCopperPerHour,null);
+  assert.equal(r.farmByItem.get(1).evidence.chance,.5);
+  assert.equal(r.farmByItem.get(2).farm.materialCopperPerHour,380);
   const noSession=E.rank({...snapshot,marketContext:{}},char,now);
   assert.equal(noSession.bestFarm,null);
   assert.equal(noSession.farmLead.item.id,1);
+  assert.equal(noSession.farmByItem.get(1).farm,null);
+  assert.equal(noSession.farmByItem.get(2).evidence.chance,.001);
   assert.equal(E.rank(snapshot,{...char,level:9},now).bestFarm,null);
   const noQty=E.rank({...snapshot,items:[item(1,{...cheap,meanQuantity:null}),entries[1]],
     marketContext:{farmSessions:[session('cheap')]}},char,now);
