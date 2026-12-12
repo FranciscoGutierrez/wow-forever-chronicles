@@ -26,34 +26,6 @@
     if(level===null||level<5)return 0;
     return level<10?1:level<20?25:level<30?75:level<40?125:level<50?175:225;
   }
-  function CurrentPlan({data, char, lang, expired, topIds, quote}){
-    const t=(a,b)=>lang==='es'?b:a;
-    const level=char[2], assumed=assumedSkill(level);
-    const name=i=>t(i.en,i.es);
-    const info=id=>data.items.find(o=>o.id===id);
-    const auction=id=>{const q=quote(id);return q===null?null:Math.round(q*(1-data.auctionCut));};
-    const fit=r=>level!==null&&level>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||assumed>=r.skill);
-    const routes=expired?[]:(data.routes||[]).filter(r=>topIds.has(r.id)&&fit(r)).map(r=>{
-      const it=info(r.id);
-      return {...r,it,extra:auction(r.id)-it.vendor};
-    }).filter(r=>r.extra>0).sort((a,b)=>b.extra-a.extra||a.id-b.id).slice(0,5);
-    const transforms=expired?[]:(data.transforms||[]).filter(o=>char[3].includes(o.profession)&&assumed>=o.skill&&quote(o.id)>0&&o.inputs.every(([id])=>quote(id)>0)).map(o=>{
-      const gain=auction(o.id)-o.inputs.reduce((a,[id,n])=>a+Math.max(info(id).vendor,auction(id))*n,0);
-      return {...o,gain};
-    }).filter(o=>o.gain>0);
-    if(!routes.length&&!transforms.length)return null;
-    return h('div',{className:'mr-current'},
-      routes.length?h('div',{className:'mr-section'},h('h3',null,t('On your route, if eligible','En tu ruta, si cumples los requisitos')),
-        routes.map(r=>h('details',{className:'mr-op',key:r.id},h('summary',null,name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
-          h('p',null,t(r.en,r.es)),
-          r.profession?h('p',{className:'mr-note'},r.profession+(r.skill!==undefined?' '+r.skill+'+':'')):null,
-          h('a',{href:r.it.source},t('Item source','Ficha del objeto'))))):null,
-      transforms.length?h('div',{className:'mr-section'},h('h3',null,t('Compare a transformation','Compara una transformación')),
-        transforms.map(o=>h('details',{className:'mr-op',key:o.id},
-          h('summary',null,t(o.en,o.es)+' · ≈ +'+coin(o.gain,lang)+' '+t('vs. raw sale if sold','vs. vender en bruto si se vende')),
-          h('p',null,o.profession+' '+o.skill+'+ · ',h('a',{href:o.source},t('Recipe and requirements','Receta y requisitos')))))):null);
-  }
-
   function ProfitHelp({lang}){
     const [hover,Hover]=useState(false),[pin,Pin]=useState(false);
     const es=lang==='es', open=hover||pin;
@@ -141,8 +113,6 @@
       if(group.length<5)group.push({i,rank:group.length+1});
     });
     const groups=fresh?[...byProfession].filter(([,items])=>items.length):[];
-    const ranked=[...byProfession.values()].flatMap(items=>items.map(({i})=>i));
-    const topIds=new Set(fresh?ranked.map(i=>i.id):[]);
     const best=fresh?positive[0]:null;
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
@@ -160,7 +130,7 @@
             h('div',{className:'mr-call'},h('strong',null,t('Best options for this character now','Mejor oportunidad ahora')),
               h('p',null,best?[h('strong',{key:'material'},t(best.en,best.es)),' · +'+coin(score(best),lang)+t(' per unit vs. NPC if sold',' por unidad frente al NPC si se vende')]:
                 fresh?t('No positive margins found.','No hay márgenes positivos verificados.'):t('Refresh the scan to see the best option.','Actualiza la captura para ver la mejor opción.'))),
-            h(CurrentPlan,{key:hero,data,char,lang,expired:hours>48,topIds,quote})),
+          ),
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
             h('p',{className:'mr-note'},t('Up to five materials per profession, ranked by extra per unit over NPC. Only positive margins.','Hasta cinco materiales por profesión, ordenados por ganancia extra frente al NPC por unidad. Solo márgenes positivos.')),
