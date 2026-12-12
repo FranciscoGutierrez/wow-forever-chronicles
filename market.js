@@ -135,7 +135,6 @@
     const [data,Data]=useState(null);
     const [error,ErrorState]=useState(false);
     const [hero,Hero]=useState(byHash);
-    const [market,Market]=useState(roster[byHash()][1]);
     const [itemId,Item]=useState(null);
     const [mode,Mode]=useState('now');
     const [level,Level]=useState(roster[byHash()][2]??'');
@@ -153,10 +152,10 @@
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
-      Hero(id);Market(roster[id][1]);Item(null);Level(roster[id][2]??'');Skill('');Learned(false);Mode('now');
+      Hero(id);Item(null);Level(roster[id][2]??'');Skill('');Learned(false);Mode('now');
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
-    const char=roster[hero], faction=char[1];
+    const char=roster[hero], faction=char[1], market=faction;
     const rootStyle=getComputedStyle(document.documentElement);
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
     const quote=(id,m)=>data.observations.filter(o=>o.id===id&&o.market===m).sort((a,b)=>b.day.localeCompare(a.day))[0]?.minimum??null;
@@ -179,14 +178,13 @@
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
     const rank=Number(level)>=35&&Number(skill)>=200?t('Artisan training thresholds met','Cumple los umbrales de Artesano'):Number(level)>=20&&Number(skill)>=125?t('Expert training thresholds met','Cumple los umbrales de Experto'):Number(level)>=10&&Number(skill)>=50?t('Journeyman training thresholds met','Cumple los umbrales de Oficial'):t('Apprentice-level scenario','Escenario de Aprendiz');
     const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia')];
-    const marketOptions=['alliance','horde'].map(m=>({value:m,label:marketName(m)}));
     return h(ConfigProvider,{theme:{algorithm:[skin==='parchment'?theme.defaultAlgorithm:theme.darkAlgorithm,theme.compactAlgorithm],token:{colorPrimary:getColor('--accent','#e1bd82'),colorBgContainer:getColor('--panel','#1e3027')}}},
       h('div',{className:'mr-shell'},
         h('div',{className:'mr-hero'},h('div',null,h('div',{className:'label'},'Azeroth Market Intelligence'),h('h1',null,'Profit Radar'),h('p',null,t('See what the market offers, then check what your character can do.','Mira qué paga el mercado y después qué puede hacer tu personaje.'))),
           h('div',{className:'mr-stamp'},h(Tag,{color:hours>48?'orange':'green'},hoursLabel),h('div',null,new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt))),h('div',{className:'mr-note'},t('Auctionator · Mexico City time · not live prices','Auctionator · hora de CDMX · no son precios en tiempo real')))),
         h('div',{className:'mr-grid'},
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
-            h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(Select,{'aria-label':t('Market','Mercado'),value:market,onChange:Market,options:marketOptions,className:'mr-select'})),
+            h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),
             h('p',{className:'mr-note'},t('Observed minimum per unit. If you already own the item, compare the extra over NPC.','Mínimo observado por unidad. Si ya tienes el objeto, compara cuánto extra te deja la subasta.')),
             sellRows.length?h('div',{className:'mr-market-scroll'},h('table',{className:'mr-table'},h('thead',null,h('tr',null,fields.map(s=>h('th',{key:s,scope:'col'},s)))),
               h('tbody',null,sellRows.map(i=>{
@@ -195,8 +193,7 @@
                 return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>Item(i.id),'aria-pressed':i.id===displayed?.id,className:'mr-item'},lang==='es'?i.es:i.en)),
                   values.map((v,j)=>h('td',{key:j,'data-col':fields[j+1],className:j===2&&delta!==null?(delta>0?'mr-pos':delta<0?'mr-neg':''):' '},v)));
               })))):h('p',{className:'mr-note'},t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.')),
-            h('p',{className:'mr-note'},t('Profit = extra over the NPC if it sells. Includes the 5% AH cut; excludes lost deposits.','Ganancia = extra frente al NPC si se vende. Incluye la comisión del 5% de la subasta; no incluye depósitos perdidos.')),
-            h('div',{className:'mr-market-stats'},['alliance','horde'].map(m=>h('span',{key:m},marketName(m)+' · '+new Intl.NumberFormat(lang==='es'?'es-MX':'en-US').format(data.counts[m])+' '+t('item/variant records','registros de objetos y variantes'))))),
+            h('p',{className:'mr-note'},t('Profit = extra over the NPC if it sells. Includes the 5% AH cut; excludes lost deposits.','Ganancia = extra frente al NPC si se vende. Incluye la comisión del 5% de la subasta; no incluye depósitos perdidos.'))),
           h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
             h('h3',null,char[0]),h('p',{className:'mr-note'},marketName(faction)+' · '+(char[2]===null?t('Level not verified','Nivel sin verificar'):t('Last known level: ','Último nivel conocido: ')+char[2])),
@@ -209,14 +206,14 @@
                 isTailor?h('label',null,t('Tailoring skill','Habilidad de Sastrería'),h('input',{type:'number',min:0,max:300,value:skill,placeholder:'—',onChange:e=>Skill(inputNum(e,0,300))})):null),
               isTailor?h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:learned,onChange:e=>Learned(e.target.checked)}),t('Assume Linen Bag recipe is learned','Suponer receta de Linen Bag aprendida')):null,
               isTailor&&level&&skill!==''?h('p',{className:'mr-note'},rank+' · '+t('Level alone does not unlock the bag.','El nivel por sí solo no desbloquea la bolsa.')):null):null,
-            !sim?h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,onItem:id=>{Market(faction);Item(id)}}):h('div',{className:'mr-call',role:'status'},
+            !sim?h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,onItem:Item}):h('div',{className:'mr-call',role:'status'},
               h('strong',null,hypotReady?t('Linen Bag · simulated','Linen Bag · simulación'):t('Exploration example, not a recommendation','Ejemplo de exploración, no recomendación')),
               h('p',null,isTailor?t('Linen Bag requires Tailoring 5 and the learned recipe. The threshold does not confirm that you know it.','Linen Bag requiere Sastrería 5 y receta aprendida. Alcanzar el umbral no confirma que ya la sepas.'):t('No verified crafting scenario for this character yet.','Aún no hay un escenario de fabricación verificado para este personaje.')))),
           displayed?h(History,{item:displayed,observations:data.observations,market,lang}):null,
           h('section',{className:'mr-card','aria-labelledby':'mr-breakdown'},
             h('h2',{id:'mr-breakdown'},t('Crafting breakdown','Cómo sale la ganancia')),
             hypotReady&&isTailor&&makeCost!==null&&bag!==null&&Math.max(bagItem.vendor-makeCost,net(bag)-makeCost)>0?h(React.Fragment,null,
-              h('p',{className:'mr-note'},t('Linen Bag · makes one per craft. Uses the cloth price from the character’s faction, not the table filter.','Linen Bag · una bolsa por fabricación. Usa el precio de la facción del personaje, no el filtro de la tabla.')),
+              h('p',{className:'mr-note'},t('Linen Bag · makes one per craft. Uses the cloth price from the character’s faction.','Linen Bag · una bolsa por fabricación. Usa el precio de la facción del personaje.')),
               h('label',{className:'mr-qty'},t('Bags to simulate','Bolsas a simular'),h('input',{type:'number',min:1,max:20,value:quantity,onChange:e=>Quantity(inputNum(e,1,20))})),
               h('dl',{className:'mr-calc'},
                 [[t('Linen Cloth: 6 × ','Linen Cloth: 6 × ')+coin(cloth,lang),6*cloth],
