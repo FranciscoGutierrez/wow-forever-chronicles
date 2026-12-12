@@ -346,11 +346,15 @@
     const measured=[],candidates=[],dropStats=[];
     for(const entry of farmItems){
       for(const s of entry.item.sources||[]){
-        const evidence=dropEvidence(s), geo=evidence?farmAccess(s,character,context):null;
+        const evidence=dropEvidence(s);
+        if(!evidence)continue;
+        const observed=geography([s],character,context);
+        if(!observed.source)continue;
+        dropStats.push({...entry,geography:observed,evidence,farm:null});
+        const geo=farmAccess(s,character,context);
         if(!geo)continue;
         const farm=farmEstimate({entry,source:s,evidence,character,context,cut:data.auctionCut,now});
         const candidate={...entry,geography:geo,evidence,farm};
-        dropStats.push({...candidate,farm:null});
         // Outlier quotes still appear in the sell table, but aren't a sound farm basis.
         if(!['above-range','below-range'].includes(entry.priceConfidence.status)){
           if(farm)measured.push(candidate);
@@ -366,7 +370,8 @@
       (b.evidence.sample??0)-(a.evidence.sample??0)||a.item.id-b.item.id);
     const bestFarm=measured[0]&&measured[0].farm[metric]>0?measured[0]:null;
     const farmLead=candidates[0]||null;
-    dropStats.sort((a,b)=>Number(b.geography.type==='local')-Number(a.geography.type==='local')||
+    const distance={local:3,nearby:2,remote:1,unknown:0};
+    dropStats.sort((a,b)=>distance[b.geography.type]-distance[a.geography.type]||
       (b.evidence.sample??0)-(a.evidence.sample??0));
     const farmByItem=new Map();
     for(const x of [bestFarm||farmLead,...measured,...dropStats])if(x&&!farmByItem.has(x.item.id))farmByItem.set(x.item.id,x);
