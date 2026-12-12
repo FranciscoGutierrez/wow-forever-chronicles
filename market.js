@@ -22,79 +22,36 @@
     const i=Math.abs(n),g=Math.floor(i/10000),s=Math.floor(i/100)%100,c=i%100;
     return (n<0?'−':'')+[g?g+'g':'',s?s+(lang==='es'?'p':'s'):'',c||!g&&!s?c+'c':''].filter(Boolean).join(' ');
   };
-  const inputNum=(event,min,max)=>{
-    const value=event.target.value;
-    return value===''?'':Math.max(min,Math.min(max,Math.trunc(Number(value)||min)));
-  };
   function assumedSkill(level){
     if(level===null||level<5)return 0;
     return level<10?1:level<20?25:level<30?75:level<40?125:level<50?175:225;
   }
-  function CurrentPlan({data, char, hero, lang, expired, topIds, actual, Actual}){
+  function CurrentPlan({data, char, lang, expired, topIds, quote}){
     const t=(a,b)=>lang==='es'?b:a;
-    const [bagId,BagId]=useState(0),[amount,Amount]=useState('');
-    const [ah,AH]=useState(false),[ready,Ready]=useState({});
-    const m=char[1], level=char[2], assumed=assumedSkill(level);
-    const knownSkill=p=>actual[p]!==undefined&&actual[p]!==''?Number(actual[p]):assumed;
-    const name=i=>lang==='es'?i.es:i.en;
+    const level=char[2], assumed=assumedSkill(level);
+    const name=i=>t(i.en,i.es);
     const info=id=>data.items.find(o=>o.id===id);
-    const quote=id=>data.observations.filter(x=>x.market===m&&x.id===id).sort((a,b)=>b.day.localeCompare(a.day))[0]?.minimum??null;
     const auction=id=>{const q=quote(id);return q===null?null:Math.round(q*(1-data.auctionCut));};
-    const positiveItems=data.items.filter(i=>auction(i.id)!==null&&auction(i.id)>i.vendor)
-      .sort((a,b)=>(auction(b.id)-b.vendor)-(auction(a.id)-a.vendor));
-    const rawGroups=[['rawCooking',t('Raw cooking ingredients','Ingredientes crudos de Cocina')],['rawFishing',t('Raw fish','Pescado crudo')]].map(([k,title])=>({k,title,items:positiveItems.filter(i=>topIds.has(i.id)&&i[k]&&level!==null&&level>=i[k])})).filter(g=>g.items.length);
-    const cashOf=id=>{const i=info(id);return Math.max(i.vendor,ah&&!expired?auction(id)??0:0);};
-    const action=id=>{const i=info(id);const v=auction(id);return ah&&!expired&&v!==null&&v>i.vendor?t('AH','Subasta'):t('NPC','Vendedor');};
-    const fit=r=>level!==null&&level>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||knownSkill(r.profession)>=r.skill);
-    const rows=(data.routes||[]).filter(fit).map(r=>{
-      const it=info(r.id);const a=auction(r.id);
-      const qualifies=!r.profession||((r.skill===undefined||knownSkill(r.profession)>=r.skill)&&ready[r.id]===true);
-      const extra=a===null?null:a-it.vendor;
-      return {...r,it,a,extra,qualifies};
-    }).filter(r=>topIds.has(r.id)&&r.extra!==null&&r.extra>0&&quote(r.id)>0).sort((a,b)=>b.extra-a.extra||a.id-b.id);
-    const queried=positiveItems.find(i=>i.id===Number(bagId)),q=Math.min(200,Math.max(0,Number(amount)||0));
-    const supp=(data.transforms||[]).filter(o=>char[3].includes(o.profession)).map(o=>{
-      const before=o.inputs.reduce((a,[id,n])=>a+cashOf(id)*n,0);
-      const gain=cashOf(o.id)-before;
-      return {...o,before,gain,it:info(o.id),qualifies:ah&&ready['craft'+o.id]===true&&knownSkill(o.profession)>=o.skill};
-    }).filter(o=>!expired&&knownSkill(o.profession)>=o.skill&&quote(o.id)>0&&o.inputs.every(([id])=>quote(id)>0)
-      && auction(o.id)>o.inputs.reduce((a,[id,n])=>a+Math.max(info(id).vendor,auction(id))*n,0));
-    const yes=r=>h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:ready[r.id]===true,onChange:e=>Ready({...ready,[r.id]:e.target.checked})}),t('I have access and the tool; I can gather this','Tengo acceso y herramienta; puedo recolectarlo'));
-    const priced=r=>h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(r.it.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(r.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(r.a,lang),' · ',h('a',{href:r.it.source},t('Item source','Ficha del objeto')));
-    const readyRows=(!expired&&ah?rows.filter(r=>r.qualifies):[]).slice(0,5);
-    const otherRows=rows.filter(r=>!readyRows.some(a=>a.id===r.id)).slice(0,5);
+    const fit=r=>level!==null&&level>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||assumed>=r.skill);
+    const routes=expired?[]:(data.routes||[]).filter(r=>topIds.has(r.id)&&fit(r)).map(r=>{
+      const it=info(r.id);
+      return {...r,it,extra:auction(r.id)-it.vendor};
+    }).filter(r=>r.extra>0).sort((a,b)=>b.extra-a.extra||a.id-b.id).slice(0,5);
+    const transforms=expired?[]:(data.transforms||[]).filter(o=>char[3].includes(o.profession)&&assumed>=o.skill&&quote(o.id)>0&&o.inputs.every(([id])=>quote(id)>0)).map(o=>{
+      const gain=auction(o.id)-o.inputs.reduce((a,[id,n])=>a+Math.max(info(id).vendor,auction(id))*n,0);
+      return {...o,gain};
+    }).filter(o=>o.gain>0);
+    if(!routes.length&&!transforms.length)return null;
     return h('div',{className:'mr-current'},
-      !expired?rawGroups.map(g=>h('details',{key:g.k,className:'mr-section'},
-        h('summary',null,g.title),
-        h('p',{className:'mr-note'},g.k==='rawFishing'?t('Sell the fish raw if you already have it. Fishing skill is not assumed.','Vende el pescado crudo si ya lo tienes. No doy por aprendida Pesca.'):t('Sell surplus drops as-is. No Cooking or recipe required.','Vende lo que te sobre tal cual. No necesitas Cocina ni receta.')),
-        g.items.map(i=>h('details',{key:i.id,className:'mr-op'},
-          h('summary',null,name(i)+' · ≈ +'+coin(auction(i.id)-i.vendor,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
-          h('p',{className:'mr-note'},t('NPC ','NPC ')+coin(i.vendor,lang)+' · '+t('AH listed ','AH anunciado ')+coin(quote(i.id),lang)+' · '+t('AH net ≈ ','AH neto ≈ ')+coin(auction(i.id),lang)),
-          hero==='luna'&&i.id===6889?h('p',null,t('On Zephras Isle, check for Galestrider drops during quests. If doing Restocking the Larders, set aside 3 eggs.','En Zephras Isle, guarda los huevos de Galestrider que te caigan al hacer misiones. Reserva 3 si vas a hacer Restocking the Larders.')):null,
-          h('a',{href:i.source},t('Item source','Ficha del objeto')))))):null,
-      h('details',{className:'mr-section'},
-        h('summary',null,t('My access, skills and bag','Mi acceso, habilidades y bolsas')),
-        h('p',{className:'mr-note'},t('Blank skill fields use a level-based estimate. Correct them if you know the real number.','Si dejas una habilidad en blanco, se usa una estimación por nivel. Corrígela si sabes el valor real.')),
-        h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:ah,onChange:e=>AH(e.target.checked)}),t('I can post to this faction’s auction house','Puedo publicar en la subasta de mi facción')),
-        h('div',{className:'mr-inputs'},char[3].filter(p=>['Herbalism','Mining','Engineering'].includes(p)).map(p=>h('label',{key:p},p+' · '+t('current skill','habilidad actual'),h('input',{type:'number',min:0,max:300,placeholder:String(assumed),value:actual[p]??'',onChange:e=>Actual({...actual,[p]:inputNum(e,0,300)})})))),
-        h('div',{className:'mr-bag'},h('label',null,t('Spare item','Objeto que te sobra'),h('select',{value:bagId,onChange:e=>BagId(+e.target.value)},
-          h('option',{value:0},t('Choose an item','Elige un objeto')),positiveItems.map(i=>h('option',{key:i.id,value:i.id},name(i))))),
-          h('label',null,t('Owned units','Unidades que tienes'),h('input',{type:'number',min:0,max:200,value:amount,onChange:e=>Amount(inputNum(e,0,200))}))),
-        queried&&q>0&&ah&&!expired?h('div',{role:'status',className:'mr-revenue'},h('strong',null,action(queried.id)+': ≈ '+coin(cashOf(queried.id)*q,lang)+' / '+q),
-          h('p',{className:'mr-note'},t('Estimated proceeds, not profit. No inventory is uploaded.','Ingreso estimado, no ganancia. No se sube tu inventario.'))):null),
-      readyRows.length?h('div',{className:'mr-section'},h('h3',null,t('Ready to try','Listas para probar')),
-        ...readyRows.map((r,k)=>h('details',{className:'mr-op',key:r.id},h('summary',null,(k+1)+'. '+name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),priced(r),h('p',null,t(r.en,r.es)),r.profession?yes(r):null))):null,
-      !expired&&otherRows.length?h('div',{className:'mr-section'},h('h3',null,t('On your route, if eligible','En tu ruta, si cumples los requisitos')),
-        ...otherRows.map(r=>h('details',{className:'mr-op',key:r.id},h('summary',null,name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),priced(r),
-          h('p',null,t(r.en,r.es)),r.profession?h('p',{className:'mr-note'},r.profession+(r.skill!==undefined?' '+r.skill+'+':'')):null,
-          r.profession?yes(r):null))):null,
-      supp.length?h('div',{className:'mr-section'},h('h3',null,t('Compare a transformation','Compara una transformación')),
-        supp.map(o=>h('details',{className:'mr-op',key:o.id},h('summary',null,t(o.en,o.es)+' · '+(o.qualifies&&o.gain>0?'≈ +'+coin(o.gain,lang)+' '+t('vs. raw sale','vs. vender en bruto'):t('Check requirements','Verifica requisitos'))),
-          h('p',null,o.profession+' '+o.skill+'+ · ',h('a',{href:o.source},t('Recipe and requirements','Receta y requisitos'))),
-          h('label',{className:'mr-check'},h('input',{type:'checkbox',checked:ready['craft'+o.id]===true,onChange:e=>Ready({...ready,['craft'+o.id]:e.target.checked})}),t('I know the recipe and have the material and station','Sé la receta y tengo el material y acceso a la estación')),
-          ah?h('p',{className:'mr-note'},t('Raw sale ≈ ','Venta en bruto ≈ ')+coin(o.before,lang)+' · '+t('After transformation ≈ ','Tras transformar ≈ ')+coin(cashOf(o.id),lang)+' · '+t('Difference ≈ ','Diferencia ≈ ')+coin(o.gain,lang)):null,
-          null))):null,
-      h('p',{className:'mr-note'},t('Ranked by estimated extra per unit among priced candidates, not by gold per hour. No sale or yield is guaranteed.','Orden por extra estimado por unidad entre los candidatos con precio, no por oro/hora. No se garantiza venta ni rendimiento.')));
+      routes.length?h('div',{className:'mr-section'},h('h3',null,t('On your route, if eligible','En tu ruta, si cumples los requisitos')),
+        routes.map(r=>h('details',{className:'mr-op',key:r.id},h('summary',null,name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),
+          h('p',null,t(r.en,r.es)),
+          r.profession?h('p',{className:'mr-note'},r.profession+(r.skill!==undefined?' '+r.skill+'+':'')):null,
+          h('a',{href:r.it.source},t('Item source','Ficha del objeto'))))):null,
+      transforms.length?h('div',{className:'mr-section'},h('h3',null,t('Compare a transformation','Compara una transformación')),
+        transforms.map(o=>h('details',{className:'mr-op',key:o.id},
+          h('summary',null,t(o.en,o.es)+' · ≈ +'+coin(o.gain,lang)+' '+t('vs. raw sale if sold','vs. vender en bruto si se vende')),
+          h('p',null,o.profession+' '+o.skill+'+ · ',h('a',{href:o.source},t('Recipe and requirements','Receta y requisitos')))))):null);
   }
 
   function ProfitHelp({lang}){
@@ -126,7 +83,6 @@
     const [data,Data]=useState(null);
     const [error,ErrorState]=useState(false);
     const [hero,Hero]=useState(byHash);
-    const [actual,Actual]=useState({});
     const t=(en,es)=>lang==='es'?es:en;
     const marketName=m=>m==='alliance'?t('PvE Alliance','PvE Alianza'):t('PvE Horde','PvE Horda');
     useEffect(()=>{
@@ -138,7 +94,7 @@
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
-      Hero(id);Actual({});
+      Hero(id);
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
     const char=roster[hero], faction=char[1], market=faction;
@@ -165,7 +121,7 @@
         h('span',{role:'img','aria-label':label,title:label,className:delta>0?'mr-pos':delta<0?'mr-neg':'mr-note'},symbol));
     };
     const net=n=>Math.round(n*(1-data.auctionCut));
-    const relevant=(data.routes||[]).filter(r=>char[2]!==null&&char[2]>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||(actual[r.profession]!==undefined&&actual[r.profession]!==''?Number(actual[r.profession]):assumedSkill(char[2]))>=r.skill))
+    const relevant=(data.routes||[]).filter(r=>char[2]!==null&&char[2]>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||assumedSkill(char[2])>=r.skill))
       .filter(r=>quote(r.id)>0).sort((a,b)=>{
         const points=r=>net(quote(r.id))-data.items.find(i=>i.id===r.id).vendor;
         return points(b)-points(a);
@@ -204,7 +160,7 @@
             h('div',{className:'mr-call'},h('strong',null,t('Best options for this character now','Mejor oportunidad ahora')),
               h('p',null,best?[h('strong',{key:'material'},t(best.en,best.es)),' · +'+coin(score(best),lang)+t(' per unit vs. NPC if sold',' por unidad frente al NPC si se vende')]:
                 fresh?t('No positive margins found.','No hay márgenes positivos verificados.'):t('Refresh the scan to see the best option.','Actualiza la captura para ver la mejor opción.'))),
-            h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,topIds,actual,Actual})),
+            h(CurrentPlan,{key:hero,data,char,lang,expired:hours>48,topIds,quote})),
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
             h('p',{className:'mr-note'},t('Up to five materials per profession, ranked by extra per unit over NPC. Only positive margins.','Hasta cinco materiales por profesión, ordenados por ganancia extra frente al NPC por unidad. Solo márgenes positivos.')),
