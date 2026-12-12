@@ -343,13 +343,14 @@
       }
     }
     const context=data.marketContext||{};
-    const measured=[],candidates=[];
+    const measured=[],candidates=[],dropStats=[];
     for(const entry of farmItems){
       for(const s of entry.item.sources||[]){
         const evidence=dropEvidence(s), geo=evidence?farmAccess(s,character,context):null;
         if(!geo)continue;
         const farm=farmEstimate({entry,source:s,evidence,character,context,cut:data.auctionCut,now});
         const candidate={...entry,geography:geo,evidence,farm};
+        dropStats.push({...candidate,farm:null});
         // Outlier quotes still appear in the sell table, but aren't a sound farm basis.
         if(!['above-range','below-range'].includes(entry.priceConfidence.status)){
           if(farm)measured.push(candidate);
@@ -365,7 +366,11 @@
       (b.evidence.sample??0)-(a.evidence.sample??0)||a.item.id-b.item.id);
     const bestFarm=measured[0]&&measured[0].farm[metric]>0?measured[0]:null;
     const farmLead=candidates[0]||null;
-    return {groups:[...groups],best,insight,active:bestFarm||farmLead,bestFarm,farmLead,farmMetric:metric,crafts:recipeComparisons(data,character,book,now),staleCount,coverage:{records:isCopper(data.counts?.[character.market])?data.counts[character.market]:null,analyzed:unique.size,current,eligible}};
+    dropStats.sort((a,b)=>Number(b.geography.type==='local')-Number(a.geography.type==='local')||
+      (b.evidence.sample??0)-(a.evidence.sample??0));
+    const farmByItem=new Map();
+    for(const x of [bestFarm||farmLead,...measured,...dropStats])if(x&&!farmByItem.has(x.item.id))farmByItem.set(x.item.id,x);
+    return {groups:[...groups],best,insight,active:bestFarm||farmLead,bestFarm,farmLead,farmMetric:metric,farmByItem,crafts:recipeComparisons(data,character,book,now),staleCount,coverage:{records:isCopper(data.counts?.[character.market])?data.counts[character.market]:null,analyzed:unique.size,current,eligible}};
   }
   globalThis.ProfitRadarEngine=Object.freeze({rank,hydrate,dropEvidence,farmEstimate,geography,priceConfidence,recipeComparisons,knownSkill,observationTime,priceBook,popularity,ahPremium,gatheringRevenue,craftingNetProfit,disenchantingExpectedProfit});
 })();
