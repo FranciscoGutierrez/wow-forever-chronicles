@@ -1,0 +1,56 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-12 12:56, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Luna - level 11 High Order Skyborne Mage (Alliance)
+XP: 528 / 8800 (6%)
+Gold: 0g 61s 84c
+Zone: Zephras Isle - Shen'dar Highlands
+
+== TALENTS ==
+Points per tree: Arcane 2 / Fire 0 / Frost 0
+Arcane (2 points): Wand Specialization 2/2
+Fire (0 points): (none)
+Frost (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 18, Agility 26, Stamina 23, Intellect 43, Spirit 35
+Survival: Health 217, Mana 580, Armor 230
+Melee: Attack power 8, Crit 4.57%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 7-10 @ 2.75s (3.3 dps)
+Ranged: Attack power 0, Crit 5.29%, Damage 15-27 @ 1.47s (14.4 dps)
+Spell: Spell damage 1, Healing 1, Spell crit 5.49%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 43.76 / 0.01
+Defense: Defense 49, Dodge 5.09%, Parry 0%
+Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: (empty)
+Shoulder: (empty)
+Back: Hunter's Simple Cloak [ilvl 8, Uncommon, item 257943]
+    Back | 8 Armor | +1 Stamina
+Chest: Thin Cloth Armor [ilvl 5, Common, item 2121]
+    Chest / Cloth | 10 Armor
+Wrist: Elegant Cuffs [ilvl 10, Common, item 263425]
+    Wrist / Cloth | 8 Armor
+Hands: Thendal Ranger's Gloves [ilvl 5, Common, item 257264]
+    Hands / Cloth | 6 Armor
+Waist: Skyseer's Belt [ilvl 10, Uncommon, item 285272]
+    Waist / Cloth | 11 Armor | +1 Spirit | Requires Level 5
+Legs: Patchwork Leggings [ilvl 7, Common, item 263422]
+    Legs / Cloth | 12 Armor
+Feet: Farmer's Field Boots [ilvl 10, Common, item 257340]
+    Feet / Cloth | 13 Armor
+Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]
+    Finger | "Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'."
+Finger 2: (empty)
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Novice's Quarterstaff [ilvl 5, Common, item 257282]
+    Two-Hand / Staff | 6 - 9 Damage / Speed 2.80 | (2.7 damage per second)
+Off hand: (empty)
+Ranged / relic: Lesser Magic Wand [ilvl 15, Uncommon, item 11287]
+    Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5
+
+== SKILLS ==
+Professions: Enchanting 2/75, Tailoring 19/75
+Secondary Skills: Comprehension 7/55, Fishing 1/75
+Weapon Skills: Daggers 1/55, Defense 49/55, Staves 36/55, Unarmed 1/55, Wands 54/55
