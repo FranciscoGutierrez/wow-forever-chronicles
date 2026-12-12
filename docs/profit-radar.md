@@ -81,3 +81,5 @@ Drop % permite mostrar una tasa observada de Forever de una fuente remota para c
 La columna **%** muestra solo el porcentaje; el tooltip identifica la versión y el origen. Las referencias Classic se pueden mostrar directamente, pero no intervienen en el cálculo de G/Hr ni en el ranking de farmeo.
 
 La categoría general **Loot** se conserva en los datos de origen para futuro análisis (incluido desencantar), pero no alimenta la tabla, las estrellas ni el insight. Los ingredientes tipificados como Alimentos/Pescado crudos o material de una profesión permanecen en su propia categoría. Los contadores siguen midiendo el universo analizado, no solo las filas mostradas.
+
+G/Hr muestra el extra frente al NPC, no ventas cobradas. Si falta ritmo medido y hay una fuente local/cercana elegible con muestra de Forever, `≈` indica este escenario comparable: 60 intentos por hora × probabilidad × unidades por drop × margen sobre NPC. Una unidad por drop cuando no se observó la media es un supuesto explícito. Los escenarios no cambian el ranking ni las estrellas; se excluyen tasas Classic, rutas remotas y precios fuera de historial.
