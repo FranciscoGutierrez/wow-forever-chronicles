@@ -79,3 +79,7 @@
 .mr-farm-meta a{color:inherit}
 
 .mr-quantity{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.mr-drop-trigger{background:none;border:0;margin:0;padding:0;line-height:inherit;font:inherit;color:inherit;cursor:help;font-variant-numeric:tabular-nums}
+.mr-drop-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:580px){.mr-table:has(.mr-drop-trigger) td:has(.mr-drop-trigger) [role=tooltip]{inset-inline-start:0!important;inset-inline-end:auto!important;width:min(11rem,42vw)!important}}
