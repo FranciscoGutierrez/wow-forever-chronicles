@@ -1,0 +1,7 @@
+import fs from 'node:fs';
+import {parseExport} from './character-parser.mjs';
+const [file,offset]=process.argv.slice(2);if(!file||!offset)throw Error('Usage: node scripts/import-character.mjs EXPORT.txt -06:00');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),write=(p,v)=>fs.writeFileSync(p,JSON.stringify(v,null,2)+'\n');
+const raw=fs.readFileSync(file,'utf8'),s=parseExport(raw,read('data/characters/registry.json'),offset),dir='data/characters/'+s.characterId,stamp=s.capturedAt.replace(/:/g,''),rawDir='imports/characters/'+s.characterId;
+const history=fs.existsSync(dir+'/history.json')?read(dir+'/history.json'):[];const prior=history.find(x=>x.capturedAt&&Date.parse(x.capturedAt)===Date.parse(s.capturedAt));if(prior){if(JSON.stringify(prior)!==JSON.stringify(s))throw Error('Conflicting snapshot');console.log('Duplicate; no changes');process.exit(0);}
+fs.mkdirSync(dir+'/snapshots',{recursive:true});fs.mkdirSync(rawDir,{recursive:true});const snapshot=dir+'/snapshots/'+stamp+'.json',original=rawDir+'/'+stamp+'.txt';if(fs.existsSync(snapshot)||fs.existsSync(original))throw Error('Snapshot exists');write(snapshot,s);fs.writeFileSync(original,raw);history.push(s);history.sort((a,b)=>a.capturedAt&&b.capturedAt?Date.parse(a.capturedAt)-Date.parse(b.capturedAt):a.capturedAt?1:b.capturedAt?-1:0);write(dir+'/history.json',history);write(dir+'/current.json',history.filter(x=>x.capturedAt).at(-1));console.log(s.characterId+' | level '+s.progression.level+' | '+history.length+' observations');
