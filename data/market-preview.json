@@ -27,14 +27,16 @@
       "en": "Wool Cloth",
       "es": "Paño de lana",
       "vendor": 33,
-      "source": "https://wowfah.com/item/wool-cloth"
+      "source": "https://wowfah.com/item/wool-cloth",
+      "commercialProfession": "Tailoring"
     },
     {
       "id": 4306,
       "en": "Silk Cloth",
       "es": "Paño de seda",
       "vendor": 150,
-      "source": "https://wowfah.com/item/silk-cloth"
+      "source": "https://wowfah.com/item/silk-cloth",
+      "commercialProfession": "Tailoring"
     },
     {
       "id": 2318,
@@ -69,14 +71,16 @@
       "en": "Rough Stone",
       "es": "Piedra férrea",
       "vendor": 2,
-      "source": "https://wowfah.com/item/rough-stone"
+      "source": "https://wowfah.com/item/rough-stone",
+      "commercialProfession": "Mining"
     },
     {
       "id": 2840,
       "en": "Copper Bar",
       "es": "Barra de cobre",
       "vendor": 10,
-      "source": "https://wowfah.com/item/copper-bar"
+      "source": "https://wowfah.com/item/copper-bar",
+      "commercialProfession": "Mining"
     },
     {
       "id": 765,
@@ -104,7 +108,8 @@
       "en": "Rough Blasting Powder",
       "es": "Pólvora férrea",
       "vendor": 4,
-      "source": "https://wowfah.com/item/rough-blasting-powder"
+      "source": "https://wowfah.com/item/rough-blasting-powder",
+      "commercialProfession": "Engineering"
     },
     {
       "id": 10938,
