@@ -255,11 +255,11 @@ test('analyzes thousands without an analysis cap or more than five displayed per
 
 test('level 8 Zephras Isle: a remote expensive drop stays sale-only, and common verified local loot drives the session',()=>{
   const remote={id:2110,en:'Light Magesmith Robe',es:'Túnica',vendor:6,catalogLoot:{alliance:3},
-    sources:[{zone:'Dun Morogh',side:1,level:3,kind:'drop',repeatable:true,chance:.15,verified:true}]};
+    sources:[{zone:'Dun Morogh',side:1,level:3,kind:'drop',repeatable:true,chance:.15,verified:true,edition:'forever',attemptBasis:'looted-corpse',source:'https://example.test/remote'}]};
   const egg={id:6889,en:'Small Egg',es:'Huevo pequeño',vendor:4,rawCooking:4,
-    sources:[{zone:'Zephras Isle',side:1,level:6,kind:'drop',repeatable:true,chance:.1954,verified:true,actor:'Galestrider'}]};
+    sources:[{zone:'Zephras Isle',side:1,level:6,kind:'drop',repeatable:true,chance:.1954,verified:true,actor:'Galestrider',n:87,edition:'forever',attemptBasis:'looted-corpse',source:'https://example.test/egg'}]};
   const rare={id:10,en:'Rare',es:'Raro',vendor:2,
-    sources:[{zone:'Zephras Isle',side:1,level:4,kind:'drop',repeatable:true,chance:.01,verified:true,rare:true}]};
+    sources:[{zone:'Zephras Isle',side:1,level:4,kind:'drop',repeatable:true,chance:.01,verified:true,rare:true,edition:'forever',attemptBasis:'looted-corpse',source:'https://example.test/rare'}]};
   const d={auctionCut:.05,items:[remote,egg,rare],
     observations:[[2110,40000],[6889,340],[10,60000]].map(([id,minimum])=>({id,minimum,market:'alliance',day:'2026-12-11'}))};
   const char={...luna,level:8,zone:'Zephras Isle'};
@@ -305,7 +305,7 @@ test('Raw Food and Raw Fish do not depend on learned professions, preserve level
     item(30000,{rawCooking:20}),
     item(40000,{catalogLoot:{alliance:8}}),
   ];
-  pool[0].sources=[{zone:'Zephras Isle',side:1,level:5,kind:'drop',verified:true,repeatable:true,chance:.2}];
+  pool[0].sources=[{zone:'Zephras Isle',side:1,level:5,kind:'drop',verified:true,repeatable:true,chance:.2,n:80,edition:'forever',attemptBasis:'looted-corpse',source:'https://example.test/raw'}];
   const d={auctionCut:.05,items:pool,observations:pool.map((i,n)=>({id:i.id,market:'alliance',day:'2026-12-11',minimum:320-n}))};
   const base={...luna,level:8,zone:'Zephras Isle'};
   const terms=E.rank(d,base,now);
@@ -319,4 +319,56 @@ test('Raw Food and Raw Fish do not depend on learned professions, preserve level
   assert.equal(terms.active.item.id,10000);
   assert.equal(terms.active.geography.type,'local');
   assert(!items(terms).some(x=>x.item.id===30000));
+});
+
+test('measured farming can favor cheap common loot over an expensive rare item; sale star stays separate',()=>{
+  const char={...luna,id:'luna',level:8,zone:'Zephras Isle'};
+  const source=(farmId,chance,rare,extras={})=>({farmId,zone:'Zephras Isle',side:1,level:6,kind:'drop',verified:true,repeatable:true,
+    edition:'forever',attemptBasis:'looted-corpse',n:1000,chance,rare,meanQuantity:1,source:'https://example.test/forever',...extras});
+  const cheap=source('cheap',.5,false,{meanQuantity:2}), rare=source('rare',.001,true);
+  const item=(id,s)=>({id,en:'Item '+id,vendor:1,rawCooking:4,sources:[s]});
+  const entries=[item(1,cheap),item(2,rare)];
+  const session=(farmId,extra={})=>({characterId:'luna',market:'alliance',level:8,zone:'Zephras Isle',attemptBasis:'looted-corpse',
+    observedAt:'2026-12-11T23:00:00Z',mode:'observed',farmId,attempts:20,creaturesKilled:22,
+    activitySeconds:1200,travelSeconds:300,recoverySeconds:300,operatingCopper:100,...extra});
+  const snapshot={auctionCut:.05,items:entries,marketContext:{farmSessions:[session('cheap'),session('rare')]},
+    observations:[[1,100],[2,10000]].map(([id,minimum])=>({id,market:'alliance',day:'2026-12-11',minimum}))};
+  const r=E.rank(snapshot,char,now);
+  assert.equal(r.best.item.id,2);assert.equal(r.bestFarm.item.id,1);
+  assert.equal(r.bestFarm.farm.attemptsPerHour,40);
+  assert.equal(r.bestFarm.farm.unitsPerHour,40);
+  assert.equal(r.bestFarm.farm.materialCopperPerHour,3800);
+  assert.equal(r.bestFarm.farm.afterCostsCopperPerHour,3600);
+  assert.equal(r.bestFarm.farm.confirmedSalesCopperPerHour,null);
+  const noSession=E.rank({...snapshot,marketContext:{}},char,now);
+  assert.equal(noSession.bestFarm,null);
+  assert.equal(noSession.farmLead.item.id,1);
+  assert.equal(E.rank(snapshot,{...char,level:9},now).bestFarm,null);
+  const noQty=E.rank({...snapshot,items:[item(1,{...cheap,meanQuantity:null}),entries[1]],
+    marketContext:{farmSessions:[session('cheap')]}},char,now);
+  assert.equal(noQty.bestFarm,null);
+  const noCosts=E.rank({...snapshot,marketContext:{farmSessions:[
+    session('cheap',{operatingCopper:undefined,elapsedSeconds:3600}),session('rare',{mode:'hypothetical'})]}},char,now);
+  assert.equal(noCosts.bestFarm.item.id,1);
+  assert.equal(noCosts.bestFarm.farm.afterCostsCopperPerHour,null);
+  assert.equal(noCosts.bestFarm.farm.attemptsPerHour,20);
+  assert.equal(noCosts.farmMetric,'materialCopperPerHour');
+  assert.equal(E.dropEvidence({...cheap,edition:'classic'}),null);
+  assert.equal(E.dropEvidence({...cheap,attemptBasis:'kill'}),null);
+});
+test('gathering requires a verified profession and a method-specific count',()=>{
+  const source={farmId:'copper',zone:'Loch Modan',side:1,level:8,kind:'mining',skill:1,tool:'Mining Pick',verified:true,repeatable:true,
+    edition:'forever',attemptBasis:'node',n:80,chance:1,meanQuantity:2,source:'https://example.test/forever'};
+  const char={...luna,id:'luna',level:8,zone:'Loch Modan',professions:['Mining']};
+  const items=[{id:2770,vendor:5,sources:[source]}];
+  const observations=[{id:2770,market:'alliance',day:'2026-12-11',minimum:100}];
+  const marketContext={farmSessions:[{characterId:'luna',farmId:'copper',market:'alliance',level:8,zone:'Loch Modan',attemptBasis:'node',mode:'observed',
+    observedAt:'2026-12-11T23:00:00Z',elapsedSeconds:1800,attempts:15}]};
+  const data={auctionCut:.05,items,observations,marketContext};
+  assert.equal(E.rank(data,char,now).bestFarm,null);
+  assert.equal(E.rank(data,{...char,skills:{Mining:{points:1,verifiedAt:'2026-12-11T14:00:00Z',source:'profile'}}},now).bestFarm,null);
+  const qualified={...char,tools:['Mining Pick'],skills:{Mining:{points:1,verifiedAt:'2026-12-11T14:00:00Z',source:'profile'}}};
+  assert.equal(E.rank(data,qualified,now).bestFarm.farm.unitsPerHour,60);
+  marketContext.farmSessions[0].attemptBasis='cast';
+  assert.equal(E.rank(data,qualified,now).bestFarm,null);
 });
