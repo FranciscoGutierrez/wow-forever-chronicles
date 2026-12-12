@@ -1,0 +1,38 @@
+{
+  "rowan": {
+    "name": "Rowan Ravenshade",
+    "gameName": "Rowan",
+    "market": "alliance",
+    "class": "Hunter"
+  },
+  "aveline": {
+    "name": "Aveline Ravenshade",
+    "gameName": "Aveline",
+    "market": "alliance",
+    "class": "Warrior"
+  },
+  "rosaline": {
+    "name": "Rosaline Witherstorm",
+    "gameName": "Rosaline",
+    "market": "horde",
+    "class": "Paladin"
+  },
+  "rayven": {
+    "name": "Rayven Witherstorm",
+    "gameName": "Rayven",
+    "market": "horde",
+    "class": "Rogue"
+  },
+  "luna": {
+    "name": "Luna Dreamshard",
+    "gameName": "Luna",
+    "market": "alliance",
+    "class": "Mage"
+  },
+  "aurora": {
+    "name": "Aurora Dreamshard",
+    "gameName": "Aurora",
+    "market": "alliance",
+    "class": "Shaman"
+  }
+}
