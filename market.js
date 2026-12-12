@@ -85,7 +85,7 @@
     const character={id:hero,name,market:faction,level,professions,zone,skills:data.characterSkills?.[hero]};
     const rootStyle=getComputedStyle(document.documentElement);
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
-    const {groups,best,bestFarm,farmLead,farmMetric,farmByItem,crafts,staleCount,coverage}=engine.rank(data,character,Date.now());
+    const {groups,best,bestFarm,farmLead,farmByItem,crafts,staleCount,coverage}=engine.rank(data,character,Date.now());
     const farm=bestFarm||farmLead;
     const fmt=new Intl.NumberFormat(lang==='es'?'es-MX':'en-US');
     const coverageValues=[
@@ -161,19 +161,22 @@
       const isSale=item.id===best?.item.id;
       const stats=farmByItem.get(item.id), info=stats?.evidence;
       const reference=data.marketContext?.dropReferences?.[item.id];
-      const hourly=stats?.farm?.[farmMetric];
+      const hourly=engine.premiumPerHour(entry,stats);
       const rate=info||reference;
       const drop=Number.isFinite(rate?.chance)?new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'percent',maximumFractionDigits:1}).format(rate.chance):null;
       const origin=info?'WoW Forever':reference?.edition==='classic'?'Classic':reference?.edition||t('Other','Otro');
       const detail=rate?[origin,rate.actor,rate.zone,rate.sample!=null?'n='+fmt.format(rate.sample):null,
         reference&&!info?t('Reference only, not used for farming','Solo referencia, no se usa para farmeo'):null].filter(Boolean).join(' · '):null;
-      const valueHint=Number.isFinite(hourly)?t('Estimated material value, not confirmed sales.','Valor estimado de materiales, no ventas confirmadas.')+
-        (farmMetric==='afterCostsCopperPerHour'?t(' After recorded costs.',' Después de costos registrados.'):t(' Before unrecorded costs.',' Antes de costos no registrados.'))
-        :t('No supported hourly estimate for this route.','Sin estimación por hora respaldada para esta ruta.');
+      const valueHint=hourly?.mode==='scenario'?
+        t('Scenario, not measured: 60 attempts/hour × drop rate × quantity × extra over Vendor. Assumes the items sell.','Escenario, no medición: 60 intentos/h × probabilidad × cantidad × extra sobre Vendor. Supone que se vende.')+
+        (hourly.quantityAssumed?t(' One item per drop assumed.',' Se supone un objeto por drop.'):''):
+        hourly?t('Estimated extra over Vendor using the measured farming pace. Not confirmed sales.','Extra estimado sobre Vendor usando el ritmo medido. No son ventas confirmadas.'):
+        t('No supported hourly estimate for this route.','Sin estimación por hora respaldada para esta ruta.');
+      const hourValue=hourly?(hourly.mode==='scenario'?'≈':'')+coin(Math.round(hourly.copperPerHour),lang):'—';
       const values=[coin(item.vendor,lang),marketPrice(entry),profit(entry),
         drop?h(RadarHelp,{id:'mr-drop-'+item.id,label:drop+' · '+origin,desc:detail,trigger:drop}):
           h('span',{title:t('No sourced drop rate','Sin tasa de drop documentada'),className:'mr-note'},'—'),
-        h('span',{title:valueHint,className:Number.isFinite(hourly)?'mr-quantity':'mr-note'},Number.isFinite(hourly)?coin(Math.round(hourly),lang):'—')];
+        h('span',{title:valueHint,className:hourly?'mr-quantity':'mr-note'},hourValue)];
       if(showPopularity)values.push(popular(entry));
       return h('tr',{key:item.id},h('th',{scope:'row'},h('span',{className:'mr-item-cell'},
         WoWIcon?h(WoWIcon,{iconName:item.iconName,size:24,quality:item.quality}):null,h('span',null,
