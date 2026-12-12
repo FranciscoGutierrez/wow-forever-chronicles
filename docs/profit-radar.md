@@ -77,3 +77,5 @@ La tabla lleva dos marcas: **★ azul** para mayor margen de venta por unidad; *
 Las columnas **Drop %** y **Oro/h** muestran datos por objeto y fuente compatible con el personaje. «—» indica que no hay datos respaldados para esa métrica; nunca significa cero. La tasa enlaza a su fuente observada.
 
 Drop % permite mostrar una tasa observada de Forever de una fuente remota para consulta, con su zona, sin hacerla elegible para el consejo de farmeo ni para Oro/h. Una referencia Classic explícita queda debajo del «—» y nunca entra en los cálculos. No se combinan tasas de observadores diferentes. Fuentes adicionales: [carne de jabalí](https://wowfah.com/item/chunk-of-boar-meat), [AHledger: Elder Mottled Boar](https://ahledger.com/wow-forever/npcs/3100-elder-mottled-boar) y [ForeverDB: túnica con tasa Classic](https://foreverdb.net/es/item/2110).
+
+La columna **%** muestra solo el porcentaje; el tooltip identifica la versión y el origen. Las referencias Classic se pueden mostrar directamente, pero no intervienen en el cálculo de G/Hr ni en el ranking de farmeo.
