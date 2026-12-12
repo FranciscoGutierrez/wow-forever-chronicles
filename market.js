@@ -4,7 +4,7 @@
   const ui = window.ChronicleUI;
   if (!mount || !ui) return;
   const {React,createRoot,ConfigProvider,Tag,Select,theme}=ui;
-  const h=React.createElement, {useState,useEffect,useRef}=React;
+  const h=React.createElement, {useState,useEffect}=React;
   const roster={
     luna:['Luna Dreamshard','alliance',4,['Tailoring','Enchanting']],
     rowan:['Rowan Ravenshade','alliance',25,['Skinning','Herbalism']],
@@ -26,56 +26,11 @@
     const value=event.target.value;
     return value===''?'':Math.max(min,Math.min(max,Math.trunc(Number(value)||min)));
   };
-  function History({item, observations, market, lang}){
-    const t=(a,b)=>lang==='es'?b:a;
-    const chartRef=useRef(null);
-    const [chartWidth,ChartWidth]=useState(475);
-    useEffect(()=>{
-      const chart=chartRef.current;
-      if(!chart||typeof ResizeObserver==='undefined')return;
-      const observer=new ResizeObserver(([entry])=>{
-        if(entry.contentRect.width>0)ChartWidth(Math.max(285,Math.round(entry.contentRect.width)));
-      });
-      observer.observe(chart);
-      return ()=>observer.disconnect();
-    },[]);
-    const right=chartWidth-32, span=right-53;
-    // Plug in later published daily points without interpolating uncaptured days.
-    const points=observations.filter(o=>o.id===item.id&&o.market===market).sort((a,b)=>a.day.localeCompare(b.day));
-    const end=Date.parse(points.at(-1)?.day || '2026-12-11'), day=86400000;
-    const p=points.filter(x=>Date.parse(x.day)>=end-6*day);
-    const ceil=Math.max(10,Math.ceil(Math.max(item.vendor,...p.map(x=>x.minimum))/10)*10);
-    const X=d=>53+((Date.parse(d)-(end-6*day))/day)*span/6;
-    const Y=v=>123-v*93/ceil;
-    const children=[h('title',{key:'title'},t('Auction snapshots and NPC price','Capturas de subasta y precio del vendedor'))];
-    for(let i=0;i<4;i++){
-      const y=30+i*31;
-      children.push(h('line',{key:'line'+i,x1:53,x2:right,y1:y,y2:y,className:'mr-axis'}),h('text',{key:'tick'+i,x:45,y:y+3,textAnchor:'end'},Math.round(ceil*(3-i)/3)+'c'));
-    }
-    const base=Y(item.vendor);
-    children.push(h('line',{key:'vendor',x1:53,x2:right,y1:base,y2:base,className:'mr-vendor-line'}));
-    p.forEach((o,i)=>{
-      const x=X(o.day),y=Y(o.minimum);
-      if(i&&Date.parse(o.day)-Date.parse(p[i-1].day)===day)children.push(h('line',{key:'join'+o.day,x1:X(p[i-1].day),y1:Y(p[i-1].minimum),x2:x,y2:y,className:'mr-trend'}));
-      children.push(h('circle',{key:'point'+o.day,cx:x,cy:y,r:4.7,className:'mr-point'},h('title',null,o.day+' · '+coin(o.minimum,lang))));
-    });
-    [6,4,2,0].forEach((k,i)=>{
-      const date=new Date(end-k*day);
-      children.push(h('text',{key:'date'+k,x:53+i*span/3,y:145,textAnchor:'middle'},new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(date)));
-    });
-    return h('section',{className:'mr-history-content','aria-labelledby':'mr-history'},
-      h('h3',{id:'mr-history'},lang==='es'?item.es:item.en),
-      h('p',{className:'mr-note'},t('Copper per unit · seven days ending at the latest observation','Cobre por unidad · siete días hasta la última observación')),
-      h('svg',{ref:chartRef,className:'mr-chart',viewBox:`0 0 ${chartWidth} 154`,role:'img','aria-label':p.map(o=>o.day+': '+coin(o.minimum,lang)).join(', ')+'; NPC '+coin(item.vendor,lang)},children),
-      h('div',{className:'mr-legend'},h('span',null,'● '+t('Observed AH minimum','Mínimo AH observado')),h('span',null,'╌ '+t('NPC price reference','Referencia del vendedor NPC'))),
-      h('p',{className:'mr-note'},p.length<2?t('One observed day. Blank days are not estimates.','Un día observado. Los espacios en blanco no son estimaciones.'):t('Gaps are days without observations.','Los espacios en blanco son días sin observaciones.')));
-  }
-
   function assumedSkill(level){
     if(level===null||level<5)return 0;
     return level<10?1:level<20?25:level<30?75:level<40?125:level<50?175:225;
   }
-  function CurrentPlan({data, char, hero, lang, expired, onItem, topIds, actual, Actual}){
+  function CurrentPlan({data, char, hero, lang, expired, topIds, actual, Actual}){
     const t=(a,b)=>lang==='es'?b:a;
     const [bagId,BagId]=useState(0),[amount,Amount]=useState('');
     const [ah,AH]=useState(false),[ready,Ready]=useState({});
@@ -128,11 +83,11 @@
         queried&&q>0&&ah&&!expired?h('div',{role:'status',className:'mr-revenue'},h('strong',null,action(queried.id)+': ≈ '+coin(cashOf(queried.id)*q,lang)+' / '+q),
           h('p',{className:'mr-note'},t('Estimated proceeds, not profit. No inventory is uploaded.','Ingreso estimado, no ganancia. No se sube tu inventario.'))):null),
       readyRows.length?h('div',{className:'mr-section'},h('h3',null,t('Ready to try','Listas para probar')),
-        ...readyRows.map((r,k)=>h('details',{className:'mr-op',key:r.id},h('summary',null,(k+1)+'. '+name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),priced(r),h('p',null,t(r.en,r.es)),h('button',{type:'button',className:'mr-item',onClick:()=>onItem(r.id)},t('See history','Ver histórico')),r.profession?yes(r):null))):null,
+        ...readyRows.map((r,k)=>h('details',{className:'mr-op',key:r.id},h('summary',null,(k+1)+'. '+name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),priced(r),h('p',null,t(r.en,r.es)),r.profession?yes(r):null))):null,
       !expired&&otherRows.length?h('div',{className:'mr-section'},h('h3',null,t('On your route, if eligible','En tu ruta, si cumples los requisitos')),
         ...otherRows.map(r=>h('details',{className:'mr-op',key:r.id},h('summary',null,name(r.it)+' · ≈ +'+coin(r.extra,lang)+' '+t('vs. NPC / unit','vs. NPC por unidad')),priced(r),
           h('p',null,t(r.en,r.es)),r.profession?h('p',{className:'mr-note'},r.profession+(r.skill!==undefined?' '+r.skill+'+':'')):null,
-          r.profession?yes(r):null,h('button',{type:'button',className:'mr-item',onClick:()=>onItem(r.id)},t('See history','Ver histórico'))))):null,
+          r.profession?yes(r):null))):null,
       supp.length?h('div',{className:'mr-section'},h('h3',null,t('Compare a transformation','Compara una transformación')),
         supp.map(o=>h('details',{className:'mr-op',key:o.id},h('summary',null,t(o.en,o.es)+' · '+(o.qualifies&&o.gain>0?'≈ +'+coin(o.gain,lang)+' '+t('vs. raw sale','vs. vender en bruto'):t('Check requirements','Verifica requisitos'))),
           h('p',null,o.profession+' '+o.skill+'+ · ',h('a',{href:o.source},t('Recipe and requirements','Receta y requisitos'))),
@@ -171,8 +126,6 @@
     const [data,Data]=useState(null);
     const [error,ErrorState]=useState(false);
     const [hero,Hero]=useState(byHash);
-    const [itemId,Item]=useState(null);
-    const [historyOpen,HistoryOpen]=useState(true);
     const [actual,Actual]=useState({});
     const t=(en,es)=>lang==='es'?es:en;
     const marketName=m=>m==='alliance'?t('PvE Alliance','PvE Alianza'):t('PvE Horde','PvE Horda');
@@ -185,20 +138,39 @@
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
-      Hero(id);Item(null);Actual({});
+      Hero(id);Actual({});
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
     const char=roster[hero], faction=char[1], market=faction;
     const rootStyle=getComputedStyle(document.documentElement);
     const getColor=(k,v)=>rootStyle.getPropertyValue(k).trim()||v;
-    const quote=(id,m)=>data.observations.filter(o=>o.id===id&&o.market===m).sort((a,b)=>b.day.localeCompare(a.day))[0]?.minimum??null;
+    const prices=new Map();
+    for(const o of data.observations){
+      if(o.market!==market||!Number.isFinite(o.minimum)||o.minimum<=0)continue;
+      const at=Date.parse(o.observedAt||o.day);
+      if(!Number.isFinite(at))continue;
+      if(!prices.has(o.id))prices.set(o.id,new Map());
+      prices.get(o.id).set(at,o.minimum);
+    }
+    for(const [id,points] of prices)prices.set(id,[...points].sort((a,b)=>b[0]-a[0]).slice(0,2).map(([,copper])=>copper));
+    const quote=id=>prices.get(id)?.[0]??null;
+    const marketPrice=id=>{
+      const [latest,previous]=prices.get(id)||[];
+      const delta=previous===undefined?null:latest-previous;
+      const symbol=delta===null?'—':delta>0?'↑':delta<0?'↓':'→';
+      const label=delta===null?t('No previous measurement','Sin medición anterior'):
+        (delta>0?t('Price rose','Subió el precio'):delta<0?t('Price fell','Bajó el precio'):t('No price change','Sin cambio de precio'))+
+        t(' · Previous: ',' · Anterior: ')+coin(previous,lang);
+      return h('span',{style:{whiteSpace:'nowrap'}},coin(latest,lang),' ',
+        h('span',{role:'img','aria-label':label,title:label,className:delta>0?'mr-pos':delta<0?'mr-neg':'mr-note'},symbol));
+    };
     const net=n=>Math.round(n*(1-data.auctionCut));
     const relevant=(data.routes||[]).filter(r=>char[2]!==null&&char[2]>=r.minLevel&&(!r.profession||char[3].includes(r.profession))&&(!r.skill||(actual[r.profession]!==undefined&&actual[r.profession]!==''?Number(actual[r.profession]):assumedSkill(char[2]))>=r.skill))
-      .filter(r=>quote(r.id,market)>0).sort((a,b)=>{
-        const points=r=>net(quote(r.id,market))-data.items.find(i=>i.id===r.id).vendor;
+      .filter(r=>quote(r.id)>0).sort((a,b)=>{
+        const points=r=>net(quote(r.id))-data.items.find(i=>i.id===r.id).vendor;
         return points(b)-points(a);
       });
-    const score=i=>{const m=quote(i.id,market);return m===null?null:net(m)-i.vendor;};
+    const score=i=>{const m=quote(i.id);return m===null?null:net(m)-i.vendor;};
     const scoped=new Set([...relevant.map(r=>r.id),...data.items.filter(i=>(i.surplus&&char[3].includes(i.surplus))||((i.rawCooking||i.rawFishing)&&char[2]!==null&&char[2]>=(i.rawCooking||i.rawFishing))).map(i=>i.id)]);
     const fresh=(Date.now()-Date.parse(data.savedAt))/3600000<=48;
     const positive=data.items.filter(i=>scoped.has(i.id)&&score(i)>0).sort((a,b)=>score(b)-score(a)||a.id-b.id);
@@ -216,7 +188,6 @@
     const ranked=[...byProfession.values()].flatMap(items=>items.map(({i})=>i));
     const topIds=new Set(fresh?ranked.map(i=>i.id):[]);
     const best=fresh?positive[0]:null;
-    const displayed=ranked.find(x=>x.id===itemId)||positive[0];
     const hours=(Date.now()-Date.parse(data.savedAt))/3600000;
     const hoursLabel=hours>48?t('Old snapshot','Captura antigua'):t('Saved snapshot','Captura guardada');
     const fields=[t('Item','Objeto'),t('NPC pays','Paga el NPC'),t('AH listed','AH anunciado'),t('Profit','Ganancia')];
@@ -233,7 +204,7 @@
             h('div',{className:'mr-call'},h('strong',null,t('Best options for this character now','Mejor oportunidad ahora')),
               h('p',null,best?[h('strong',{key:'material'},t(best.en,best.es)),' · +'+coin(score(best),lang)+t(' per unit vs. NPC if sold',' por unidad frente al NPC si se vende')]:
                 fresh?t('No positive margins found.','No hay márgenes positivos verificados.'):t('Refresh the scan to see the best option.','Actualiza la captura para ver la mejor opción.'))),
-            h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,topIds,actual,Actual,onItem:id=>{Item(id);HistoryOpen(true)}})),
+            h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,topIds,actual,Actual})),
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
             h('p',{className:'mr-note'},t('Up to five materials per profession, ranked by extra per unit over NPC. Only positive margins.','Hasta cinco materiales por profesión, ordenados por ganancia extra frente al NPC por unidad. Solo márgenes positivos.')),
@@ -241,14 +212,11 @@
               groups.map(([key,items])=>h('tbody',{key},
                 h('tr',{key:'group-'+key,style:{background:'var(--ink)'}},h('th',{scope:'rowgroup',colSpan:fields.length,style:{color:'var(--gold)',fontSize:'.75rem',textAlign:'start',paddingInline:'.4rem'}},lang==='es'?labels[key]:key)),
                 items.map(({i,rank})=>{
-                  const values=[coin(i.vendor,lang),coin(quote(i.id,market),lang),'≈ +'+coin(score(i),lang)];
-                  return h('tr',{key:i.id},h('th',{scope:'row'},h('button',{type:'button',onClick:()=>{Item(i.id);HistoryOpen(true)},'aria-pressed':i.id===displayed?.id,className:'mr-item'},rank+'. '+(lang==='es'?i.es:i.en))),
+                  const values=[coin(i.vendor,lang),marketPrice(i.id),'≈ +'+coin(score(i),lang)];
+                  return h('tr',{key:i.id},h('th',{scope:'row'},rank+'. '+t(i.en,i.es)),
                     values.map((v,k)=>h('td',{key:k,'data-col':fields[k+1],className:k===2?'mr-pos':undefined},v)));
                 })
-              )))):h('p',{className:'mr-note'},fresh?t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'):t('Update the snapshot to rank current opportunities.','Actualiza la captura para ordenar oportunidades actuales.'))),
-          displayed?h('details',{className:'mr-card mr-history-card',open:historyOpen,onToggle:e=>HistoryOpen(e.currentTarget.open)},
-            h('summary',null,t('Price history','Histórico de precios')),
-            h(History,{item:displayed,observations:data.observations,market,lang})):null),
+              )))):h('p',{className:'mr-note'},fresh?t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'):t('Update the snapshot to rank current opportunities.','Actualiza la captura para ordenar oportunidades actuales.')))),
         h('p',{className:'mr-sources'},t('Sources: Auctionator snapshot; ','Fuentes: captura de Auctionator; '),h('a',{href:'https://wowfah.com/item/linen-cloth'},t('NPC prices and AH fee','precios NPC y comisión AH')),', ',h('a',{href:'https://wowfah.com/item/linen-bag'},t('bag and thread','bolsa e hilo')),', ',h('a',{href:'https://wowforever.ninja/professions/tailoring/3755-linen-bag/'},t('observed recipe requirement','requisito observado de la receta')),', ',h('a',{href:'https://umbralmarket.com/forever'},'Umbral Market (recipes / recetas)'),', ',h('a',{href:'https://azerothprime.com/en/forever/professions/tailoring'},t('training thresholds','rangos de entrenamiento')),'.')));
   }
   createRoot(mount).render(h(App));
