@@ -4,7 +4,7 @@
   const ui = window.ChronicleUI;
   if (!mount || !ui) return;
   const {React,createRoot,ConfigProvider,Tag,Select,theme}=ui;
-  const h=React.createElement, {useState,useEffect}=React;
+  const h=React.createElement, {useState,useEffect,useRef}=React;
   const roster={
     luna:['Luna Dreamshard','alliance',4,['Tailoring','Enchanting']],
     rowan:['Rowan Ravenshade','alliance',25,['Skinning','Herbalism']],
@@ -28,20 +28,32 @@
   };
   function History({item, observations, market, lang}){
     const t=(a,b)=>lang==='es'?b:a;
+    const chartRef=useRef(null);
+    const [chartWidth,ChartWidth]=useState(475);
+    useEffect(()=>{
+      const chart=chartRef.current;
+      if(!chart||typeof ResizeObserver==='undefined')return;
+      const observer=new ResizeObserver(([entry])=>{
+        if(entry.contentRect.width>0)ChartWidth(Math.max(285,Math.round(entry.contentRect.width)));
+      });
+      observer.observe(chart);
+      return ()=>observer.disconnect();
+    },[]);
+    const right=chartWidth-32, span=right-53;
     // Plug in later published daily points without interpolating uncaptured days.
     const points=observations.filter(o=>o.id===item.id&&o.market===market).sort((a,b)=>a.day.localeCompare(b.day));
     const end=Date.parse(points.at(-1)?.day || '2026-12-11'), day=86400000;
     const p=points.filter(x=>Date.parse(x.day)>=end-6*day);
     const ceil=Math.max(10,Math.ceil(Math.max(item.vendor,...p.map(x=>x.minimum))/10)*10);
-    const X=d=>53+((Date.parse(d)-(end-6*day))/day)*376/6;
+    const X=d=>53+((Date.parse(d)-(end-6*day))/day)*span/6;
     const Y=v=>123-v*93/ceil;
     const children=[h('title',{key:'title'},t('Auction snapshots and NPC price','Capturas de subasta y precio del vendedor'))];
     for(let i=0;i<4;i++){
       const y=30+i*31;
-      children.push(h('line',{key:'line'+i,x1:53,x2:429,y1:y,y2:y,className:'mr-axis'}),h('text',{key:'tick'+i,x:45,y:y+3,textAnchor:'end'},Math.round(ceil*(3-i)/3)+'c'));
+      children.push(h('line',{key:'line'+i,x1:53,x2:right,y1:y,y2:y,className:'mr-axis'}),h('text',{key:'tick'+i,x:45,y:y+3,textAnchor:'end'},Math.round(ceil*(3-i)/3)+'c'));
     }
     const base=Y(item.vendor);
-    children.push(h('line',{key:'vendor',x1:53,x2:429,y1:base,y2:base,className:'mr-vendor-line'}));
+    children.push(h('line',{key:'vendor',x1:53,x2:right,y1:base,y2:base,className:'mr-vendor-line'}));
     p.forEach((o,i)=>{
       const x=X(o.day),y=Y(o.minimum);
       if(i&&Date.parse(o.day)-Date.parse(p[i-1].day)===day)children.push(h('line',{key:'join'+o.day,x1:X(p[i-1].day),y1:Y(p[i-1].minimum),x2:x,y2:y,className:'mr-trend'}));
@@ -49,12 +61,12 @@
     });
     [6,4,2,0].forEach((k,i)=>{
       const date=new Date(end-k*day);
-      children.push(h('text',{key:'date'+k,x:53+i*376/3,y:145,textAnchor:'middle'},new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(date)));
+      children.push(h('text',{key:'date'+k,x:53+i*span/3,y:145,textAnchor:'middle'},new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(date)));
     });
-    return h('section',{className:'mr-card','aria-labelledby':'mr-history'},
-      h('h2',{id:'mr-history'},t('Price history','Histórico de precio')+' · '+(lang==='es'?item.es:item.en)),
+    return h('section',{className:'mr-history-content','aria-labelledby':'mr-history'},
+      h('h3',{id:'mr-history'},lang==='es'?item.es:item.en),
       h('p',{className:'mr-note'},t('Copper per unit · seven days ending at the latest observation','Cobre por unidad · siete días hasta la última observación')),
-      h('svg',{className:'mr-chart',viewBox:'0 0 475 154',role:'img','aria-label':p.map(o=>o.day+': '+coin(o.minimum,lang)).join(', ')+'; NPC '+coin(item.vendor,lang)},children),
+      h('svg',{ref:chartRef,className:'mr-chart',viewBox:`0 0 ${chartWidth} 154`,role:'img','aria-label':p.map(o=>o.day+': '+coin(o.minimum,lang)).join(', ')+'; NPC '+coin(item.vendor,lang)},children),
       h('div',{className:'mr-legend'},h('span',null,'● '+t('Observed AH minimum','Mínimo AH observado')),h('span',null,'╌ '+t('NPC price reference','Referencia del vendedor NPC'))),
       h('p',{className:'mr-note'},p.length<2?t('One observed day. Blank days are not estimates.','Un día observado. Los espacios en blanco no son estimaciones.'):t('Gaps are days without observations.','Los espacios en blanco son días sin observaciones.')));
   }
@@ -174,7 +186,7 @@
     const [error,ErrorState]=useState(false);
     const [hero,Hero]=useState(byHash);
     const [itemId,Item]=useState(null);
-    const [historyOpen,HistoryOpen]=useState(false);
+    const [historyOpen,HistoryOpen]=useState(true);
     const [actual,Actual]=useState({});
     const t=(en,es)=>lang==='es'?es:en;
     const marketName=m=>m==='alliance'?t('PvE Alliance','PvE Alianza'):t('PvE Horde','PvE Horda');
@@ -187,7 +199,7 @@
       return ()=>{ob.disconnect();window.removeEventListener('hashchange',redirect)};
     },[]);
     function chooseHero(id){
-      Hero(id);Item(null);HistoryOpen(false);Actual({});
+      Hero(id);Item(null);Actual({});
     }
     if(!data)return h('p',{role:'status'},error?t('Could not load the market snapshot.','No se pudo cargar la captura de mercado.'):t('Loading market snapshot…','Cargando captura de mercado…'));
     const char=roster[hero], faction=char[1], market=faction;
@@ -221,7 +233,13 @@
       h('div',{className:'mr-shell'},
         h('div',{className:'mr-hero'},h('div',null,h('div',{className:'label'},'Azeroth Market Intelligence'),h('h1',null,'Profit Radar'),h('p',null,t('See what the market offers, then check what your character can do.','Mira qué paga el mercado y después qué puede hacer tu personaje.'))),
           h('div',{className:'mr-stamp'},h(Tag,{color:hours>48?'orange':'green'},hoursLabel),h('div',null,new Intl.DateTimeFormat(lang==='es'?'es-MX':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Mexico_City'}).format(new Date(data.savedAt))),h('div',{className:'mr-note'},t('Auctionator · Mexico City time · not live prices','Auctionator · hora de CDMX · no son precios en tiempo real')))),
-        h('div',{className:'mr-grid'},
+        h('div',{className:'mr-grid mr-dashboard-layout'},
+          h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
+            h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
+            h('h3',null,char[0]),h('p',{className:'mr-note'},marketName(faction)+' · '+(char[2]===null?t('Level not verified','Nivel sin verificar'):t('Last known level: ','Último nivel conocido: ')+char[2])),
+            h('div',{className:'mr-tags'},char[3].length?char[3].map(p=>h(Tag,{key:p},p)):h(Tag,null,t('Professions not verified','Profesiones sin verificar'))),
+            char[3].length?h('p',{className:'mr-note'},assumedSkill(char[2])?t('Planning estimate: ','Referencia por nivel: ')+assumedSkill(char[2])+' '+t('skill points per profession. Not confirmed.','puntos por profesión. No es habilidad confirmada.'):t('No profession skill assumed at this level.','No doy por aprendida ninguna habilidad de profesión a este nivel.')):null,
+            h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,topIds,actual,Actual,onItem:id=>{Item(id);HistoryOpen(true)}})),
           h('section',{className:'mr-card','aria-labelledby':'mr-market-heading'},
             h('div',{className:'mr-row'},h('h2',{id:'mr-market-heading'},t('What should I sell?','¿Qué conviene vender?')),h(ProfitHelp,{lang})),
             h('p',{className:'mr-note'},t('Up to five positive candidates, ranked by extra per unit over NPC and grouped by profession. Sell only what you can obtain or already own.','Hasta cinco candidatos positivos, por ganancia extra frente al NPC por unidad y agrupados por profesión. Vende solo lo que puedas conseguir o ya tengas.')),
@@ -234,13 +252,7 @@
                     values.map((v,k)=>h('td',{key:k,'data-col':fields[k+1],className:k===2?'mr-pos':undefined},v)));
                 })
               ])))):h('p',{className:'mr-note'},fresh?t('No positive sale candidate verified for this character’s context.','No hay ventas con margen positivo verificadas para el contexto de este personaje.'):t('Update the snapshot to rank current opportunities.','Actualiza la captura para ordenar oportunidades actuales.'))),
-          h('section',{className:'mr-card','aria-labelledby':'mr-char-heading'},
-            h('div',{className:'mr-row'},h('h2',{id:'mr-char-heading'},t('Professions & Economy','Profesiones y economía')),h(Select,{'aria-label':t('Character','Personaje'),value:hero,options:Object.entries(roster).map(([value,v])=>({value,label:v[0]})),onChange:chooseHero,className:'mr-select'})),
-            h('h3',null,char[0]),h('p',{className:'mr-note'},marketName(faction)+' · '+(char[2]===null?t('Level not verified','Nivel sin verificar'):t('Last known level: ','Último nivel conocido: ')+char[2])),
-            h('div',{className:'mr-tags'},char[3].length?char[3].map(p=>h(Tag,{key:p},p)):h(Tag,null,t('Professions not verified','Profesiones sin verificar'))),
-            char[3].length?h('p',{className:'mr-note'},assumedSkill(char[2])?t('Planning estimate: ','Referencia por nivel: ')+assumedSkill(char[2])+' '+t('skill points per profession. Not confirmed.','puntos por profesión. No es habilidad confirmada.'):t('No profession skill assumed at this level.','No doy por aprendida ninguna habilidad de profesión a este nivel.')):null,
-            h(CurrentPlan,{key:hero,data,char,hero,lang,expired:hours>48,topIds,actual,Actual,onItem:id=>{Item(id);HistoryOpen(true)}})),
-          displayed?h('details',{className:'mr-card',open:historyOpen,onToggle:e=>HistoryOpen(e.currentTarget.open)},
+          displayed?h('details',{className:'mr-card mr-history-card',open:historyOpen,onToggle:e=>HistoryOpen(e.currentTarget.open)},
             h('summary',null,t('Price history','Histórico de precios')),
             h(History,{item:displayed,observations:data.observations,market,lang})):null),
         h('p',{className:'mr-sources'},t('Sources: Auctionator snapshot; ','Fuentes: captura de Auctionator; '),h('a',{href:'https://wowfah.com/item/linen-cloth'},t('NPC prices and AH fee','precios NPC y comisión AH')),', ',h('a',{href:'https://wowfah.com/item/linen-bag'},t('bag and thread','bolsa e hilo')),', ',h('a',{href:'https://wowforever.ninja/professions/tailoring/3755-linen-bag/'},t('observed recipe requirement','requisito observado de la receta')),', ',h('a',{href:'https://umbralmarket.com/forever'},'Umbral Market (recipes / recetas)'),', ',h('a',{href:'https://azerothprime.com/en/forever/professions/tailoring'},t('training thresholds','rangos de entrenamiento')),'.')));
