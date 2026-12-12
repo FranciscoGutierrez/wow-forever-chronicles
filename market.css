@@ -58,3 +58,16 @@
 .mr-coverage-detail>div+div{margin-top:.37rem}
 .mr-coverage-detail dt{font-weight:650}
 @media(max-width:760px){.mr-coverage-line{justify-content:flex-start}.mr-coverage [role=tooltip]{inset-inline-start:0;inset-inline-end:auto!important}}
+
+.wow-icon{display:inline-block;flex:none;box-sizing:border-box;vertical-align:middle;border-radius:4px;object-fit:cover}
+.wow-icon-missing{visibility:hidden}
+.wow-icon[class*=wow-quality]{border:1px solid var(--wow-quality)}
+.wow-quality-0{--wow-quality:#9d9d9d}.wow-quality-1{--wow-quality:#ddd}.wow-quality-2{--wow-quality:#1eff00}.wow-quality-3{--wow-quality:#0070dd}.wow-quality-4{--wow-quality:#a335ee}.wow-quality-5{--wow-quality:#ff8000}.wow-quality-6{--wow-quality:#e6cc80}.wow-quality-7{--wow-quality:#00ccff}
+.mr-item-cell{display:inline-flex;gap:.4rem;align-items:center}
+.mr-prof-tag.ant-tag{display:inline-flex;align-items:center;gap:.3rem;padding-block:.1rem}
+.mr-anomaly{color:var(--gold);font-weight:bold}
+.mr-craft-line{color:var(--muted);position:relative}
+.mr-craft-line>span:last-child{position:static!important}
+#mr-craft-tooltip{inset-inline-start:0;inset-inline-end:auto!important;width:min(19rem,calc(100vw - 4rem))!important}
+
+.mr-insight-item{display:inline-flex;gap:.3em;align-items:center;vertical-align:middle}

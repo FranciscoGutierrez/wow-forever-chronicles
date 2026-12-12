@@ -233,8 +233,8 @@ test('coverage counts base IDs, recent quotes and context separately before limi
   ]};
   const data=E.hydrate(preview,feed,catalog);
   const result=E.rank(data,{...luna,startingZone:'Zephras Isle'},now);
-  assert.deepEqual(result.coverage,{records:1000,analyzed:6,current:4,eligible:2});
-  assert.deepEqual(items(result).map(x=>x.item.id),[1]);
+  assert.deepEqual(result.coverage,{records:1000,analyzed:6,current:4,eligible:3});
+  assert.deepEqual(items(result).map(x=>x.item.id),[1,6]);
   assert.equal(result.best.latest.minimum,100);
   assert.equal(result.best.potentialReason,'loot');
   assert.deepEqual(E.rank(data,{...luna,startingZone:'Zephras Isle'},now+72*3600000).coverage,
@@ -251,4 +251,47 @@ test('analyzes thousands without an analysis cap or more than five displayed per
   assert.equal(result.best.item.id,10000+n-1);
   const dup={...feed,markets:{...feed.markets,alliance:{records:n*3,quotes:[...quotes,quotes[0]]}}};
   assert.throws(()=>E.hydrate({auctionCut:.05},dup,catalog),/Duplicate base IDs/);
+});
+
+test('level 8 Zephras Isle: a remote expensive drop stays sale-only, and common verified local loot drives the session',()=>{
+  const remote={id:2110,en:'Light Magesmith Robe',es:'Túnica',vendor:6,catalogLoot:{alliance:3},
+    sources:[{zone:'Dun Morogh',side:1,level:3,kind:'drop',repeatable:true,chance:.15,verified:true}]};
+  const egg={id:6889,en:'Small Egg',es:'Huevo pequeño',vendor:4,rawCooking:4,
+    sources:[{zone:'Zephras Isle',side:1,level:6,kind:'drop',repeatable:true,chance:.1954,verified:true,actor:'Galestrider'}]};
+  const rare={id:10,en:'Rare',es:'Raro',vendor:2,
+    sources:[{zone:'Zephras Isle',side:1,level:4,kind:'drop',repeatable:true,chance:.01,verified:true,rare:true}]};
+  const d={auctionCut:.05,items:[remote,egg,rare],
+    observations:[[2110,40000],[6889,340],[10,60000]].map(([id,minimum])=>({id,minimum,market:'alliance',day:'2026-12-11'}))};
+  const char={...luna,level:8,zone:'Zephras Isle'};
+  const r=E.rank(d,char,now);
+  assert.equal(r.active.item.id,6889);
+  assert.equal(r.active.geography.type,'local');
+  assert.equal(r.best.item.id,10); // the sale table still ranks by margin
+  assert.equal(items(r).find(x=>x.item.id===2110).geography.type,'remote');
+  assert.equal(E.rank({...d,items:[remote]},char,now).active,null);
+  assert.equal(E.rank(d,{...char,zone:null},now).active,null);
+  assert.equal(E.geography(remote.sources,{...char,nearbyZones:['Dun Morogh']},{}).type,'nearby');
+  assert.equal(E.geography(remote.sources,{...char,market:'horde'},{}).type,'unknown');
+});
+test('anomalies are descriptive and require 20 earlier distinct days, not duplicate scans',()=>{
+  const ts=Date.parse('2026-12-11T15:00:00Z'), day=86400000;
+  const latest={at:ts,minimum:400};
+  const past=Array.from({length:20},(_,n)=>({at:ts-(n+1)*day,minimum:100+n}));
+  assert.equal(E.priceConfidence([latest,...past]).status,'above-range');
+  assert.equal(E.priceConfidence([latest,...past.slice(0,19),{...past[0],at:past[0].at-3600000}]).status,'low');
+  assert.equal(E.priceConfidence([{...latest,minimum:111},...past]).status,'in-range');
+});
+test('conditional crafting stays separate from AH premium and has no recommendation without verified skill and recipe',()=>{
+  const d={auctionCut:.05,items:[{id:2589,vendor:13},{id:2996,vendor:40}],
+    observations:[[2589,24],[2996,45]].map(([id,minimum])=>({id,minimum,market:'alliance',day:'2026-12-11'})),
+    marketContext:{recipes:[{key:'bolt',profession:'Tailoring',skill:1,spellId:2963,id:2996,out:1,inputs:[[2589,2]]}]}};
+  const [r]=E.rank(d,luna,now).crafts;
+  assert.equal(r.copper,-3);assert.equal(r.requirementsConfirmed,false);assert.equal(r.destination,'ah');
+});
+test('coverage-backed observations reach the popularity engine when scans exist',()=>{
+  const history=[9,10,11].map(n=>({id:'a'+n,market:'alliance',observedAt:'2026-12-'+String(n).padStart(2,'0')+'T18:00:00Z',coverage:'all-items'}));
+  const source={schema:1,savedAt:new Date(now).toISOString(),markets:{alliance:{records:1,quotes:[[6889,2536,340]]},horde:{records:0,quotes:[]}},
+    scans:history,scanObservations:history.map(s=>({id:6889,market:s.market,scanId:s.id,observedAt:s.observedAt,minimum:340,listedUnits:20}))};
+  const d=E.hydrate({auctionCut:.05,items:[{id:6889,vendor:4,rawCooking:4}]},source,{schema:1,rows:[]});
+  assert.equal(E.rank(d,luna,now).best.popularity.label,'High');
 });

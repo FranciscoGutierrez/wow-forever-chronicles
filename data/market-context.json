@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "zones": {
+    "Duskwood": [
+      "Westfall",
+      "Redridge Mountains"
+    ],
+    "Hillsbrad Foothills": [
+      "Silverpine Forest",
+      "Alterac Mountains",
+      "Arathi Highlands"
+    ],
+    "Silverpine Forest": [
+      "Tirisfal Glades",
+      "Hillsbrad Foothills"
+    ]
+  },
+  "verified": [
+    {
+      "id": 6889,
+      "zone": "Zephras Isle",
+      "side": 1,
+      "level": 6,
+      "kind": "drop",
+      "repeatable": true,
+      "chance": 0.1954,
+      "n": 87,
+      "actor": "Galestrider",
+      "source": "https://wowfah.com/gold-farming/zephras-isle"
+    },
+    {
+      "id": 2589,
+      "zone": "Zephras Isle",
+      "side": 1,
+      "level": 3,
+      "kind": "drop",
+      "repeatable": true,
+      "chance": 0.3529,
+      "actor": "Al’Aketh Convert",
+      "source": "https://wowfah.com/item/linen-cloth"
+    },
+    {
+      "id": 2672,
+      "zone": "Zephras Isle",
+      "side": 1,
+      "level": 1,
+      "kind": "drop",
+      "repeatable": true,
+      "chance": 0.2632,
+      "actor": "Juvenile Vuldren",
+      "source": "https://wowfah.com/gold-farming/zephras-isle"
+    }
+  ],
+  "materials": {
+    "2320": {
+      "vendorBuy": 10
+    },
+    "2589": {
+      "stack": 20
+    },
+    "2996": {
+      "stack": 20,
+      "vendorSell": 40
+    },
+    "4238": {
+      "vendorSell": 200
+    },
+    "4470": {
+      "vendorBuy": 38
+    },
+    "6889": {
+      "stack": 20
+    },
+    "10938": {
+      "stack": 20
+    },
+    "10940": {
+      "stack": 20
+    },
+    "11287": {
+      "vendorSell": 110
+    },
+    "11288": {
+      "vendorSell": 200
+    },
+    "247786": {
+      "vendorSell": 1
+    },
+    "247789": {
+      "vendorSell": 5
+    }
+  },
+  "recipes": [
+    {
+      "key": "novice-wand",
+      "profession": "Enchanting",
+      "skill": 1,
+      "spellId": 1245321,
+      "id": 247789,
+      "out": 1,
+      "tool": "Runed Copper Rod",
+      "inputs": [
+        [
+          4470,
+          1
+        ],
+        [
+          247786,
+          1
+        ]
+      ],
+      "source": "https://www.wowhead.com/forever/spell=1245321/novices-practice-wand"
+    },
+    {
+      "key": "bolt",
+      "profession": "Tailoring",
+      "skill": 1,
+      "spellId": 2963,
+      "id": 2996,
+      "out": 1,
+      "inputs": [
+        [
+          2589,
+          2
+        ]
+      ],
+      "source": "https://wowforever.ninja/professions/tailoring/2963-bolt-of-linen-cloth/"
+    },
+    {
+      "key": "bag",
+      "profession": "Tailoring",
+      "skill": 5,
+      "spellId": 3755,
+      "id": 4238,
+      "out": 1,
+      "inputs": [
+        [
+          2996,
+          3
+        ],
+        [
+          2320,
+          3
+        ]
+      ],
+      "chainSkill": 1,
+      "chainInputs": [
+        [
+          2589,
+          6
+        ],
+        [
+          2320,
+          3
+        ]
+      ],
+      "source": "https://wowforever.ninja/professions/tailoring/3755-linen-bag/"
+    },
+    {
+      "key": "lesser-wand",
+      "profession": "Enchanting",
+      "skill": 10,
+      "spellId": 14293,
+      "id": 11287,
+      "out": 1,
+      "tool": "Runed Copper Rod",
+      "inputs": [
+        [
+          4470,
+          1
+        ],
+        [
+          10938,
+          1
+        ]
+      ],
+      "source": "https://wowforever.ninja/professions/enchanting/14293-lesser-magic-wand/"
+    },
+    {
+      "key": "greater-wand",
+      "profession": "Enchanting",
+      "skill": 70,
+      "spellId": 14807,
+      "id": 11288,
+      "out": 1,
+      "tool": "Runed Copper Rod",
+      "inputs": [
+        [
+          4470,
+          1
+        ],
+        [
+          10938,
+          2
+        ]
+      ],
+      "source": "https://wowforever.ninja/professions/enchanting/14807-greater-magic-wand/"
+    }
+  ]
+}
