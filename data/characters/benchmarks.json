@@ -94,6 +94,100 @@
         "Armor": 124.5,
         "Mana regen": 38
       }
+    },
+    {
+      "race": "High Order Skyborne",
+      "class": "Mage",
+      "level": 15,
+      "faction": "alliance",
+      "collectedDate": "2026-12-13",
+      "source": "Out of Games Armory",
+      "method": "Convenience sample of four displayed level-15 profiles, mixed Arcane/Fire and US/EU realms; buff status not verified. Excludes Luna. Not population representative.",
+      "peers": [
+        {
+          "name": "Mage Pewpews",
+          "region": "us",
+          "realm": "Normal",
+          "lastChecked": "2026-12-13",
+          "url": "https://outof.games/realms/forever/character/us/mage-pewpews/",
+          "stats": {
+            "Strength": 19,
+            "Agility": 26,
+            "Stamina": 26,
+            "Intellect": 49,
+            "Spirit": 39,
+            "Health": 297,
+            "Mana": 718,
+            "Armor": 156,
+            "Spell Damage": 4
+          }
+        },
+        {
+          "name": "Areyou Sure",
+          "region": "us",
+          "realm": "PvP",
+          "lastChecked": "2026-12-13",
+          "url": "https://outof.games/realms/forever/character/us/areyou-sure/",
+          "stats": {
+            "Strength": 19,
+            "Agility": 27,
+            "Stamina": 29,
+            "Intellect": 54,
+            "Spirit": 38,
+            "Health": 312,
+            "Mana": 801,
+            "Armor": 174,
+            "Spell Damage": 28
+          }
+        },
+        {
+          "name": "Saxon Tubbs",
+          "region": "us",
+          "realm": "Normal",
+          "lastChecked": "2026-12-13",
+          "url": "https://outof.games/realms/forever/character/us/saxon-tubbs/",
+          "stats": {
+            "Strength": 19,
+            "Agility": 27,
+            "Stamina": 28,
+            "Intellect": 57,
+            "Spirit": 38,
+            "Health": 302,
+            "Mana": 846,
+            "Armor": 172,
+            "Spell Damage": 17
+          }
+        },
+        {
+          "name": "Wex Anwen",
+          "region": "eu",
+          "realm": "Normal",
+          "lastChecked": "2026-12-13",
+          "url": "https://outof.games/realms/forever/character/eu/wex-anwen/",
+          "stats": {
+            "Strength": 19,
+            "Agility": 27,
+            "Stamina": 28,
+            "Intellect": 62,
+            "Spirit": 40,
+            "Health": 342,
+            "Mana": 921,
+            "Armor": 175,
+            "Spell Damage": 12
+          }
+        }
+      ],
+      "median": {
+        "Strength": 19,
+        "Agility": 27,
+        "Stamina": 28,
+        "Intellect": 55.5,
+        "Spirit": 38.5,
+        "Health": 307,
+        "Mana": 823.5,
+        "Armor": 173,
+        "Spell Damage": 14.5
+      }
     }
   ]
 }
