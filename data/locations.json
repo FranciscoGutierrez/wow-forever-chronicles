@@ -206,5 +206,16 @@
     "precision": "Approximate regional or nearby landmark position; not exact visit coordinates",
     "source": "https://azerothtools.com/forever/maps/kalimdor",
     "parentId": null
+  },
+  {
+    "id": "dalaran",
+    "name": "Dalaran",
+    "continent": "ek",
+    "zone": "Dalaran",
+    "type": "city",
+    "coordinates": null,
+    "precision": "Visit confirmed; no verified position on the regional map",
+    "source": "Published character chronicle and player confirmation, 2026-12-12",
+    "parentId": null
   }
 ]

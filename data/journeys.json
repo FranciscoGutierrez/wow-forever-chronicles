@@ -417,5 +417,30 @@
       "#beneath-the-shadows-of-silverpine"
     ],
     "source": "Player confirmation, 2026-12-07"
+  },
+  {
+    "id": "luna-dalaran-2026-12-12",
+    "locationId": "dalaran",
+    "characters": [
+      "luna"
+    ],
+    "date": "2026-12-12",
+    "level": 14,
+    "category": "travel",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "The City of Violet Spires",
+      "es": "La ciudad de las torres violetas"
+    },
+    "summary": {
+      "en": "Luna visited Dalaran at level 14 during The Arcane Pilgrimage.",
+      "es": "Luna visitó Dalaran al nivel 14 durante La peregrinación arcana."
+    },
+    "relatedContent": [
+      "#the-city-of-violet-spires",
+      "#luna"
+    ],
+    "source": "Published character chronicle and player confirmation, 2026-12-12"
   }
 ]
