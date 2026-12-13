@@ -1,0 +1,56 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-13 11:39, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Luna - level 15 High Order Skyborne Mage (Alliance)
+XP: 9883 / 14400 (69%), rested 64
+Gold: 2g 25s 45c
+Zone: Darnassus
+
+== TALENTS ==
+Points per tree: Arcane 6 / Fire 0 / Frost 0
+Arcane (6 points): Wand Specialization 2/2, Improved Channeling 3/5, Arcane Concentration 1/5
+Fire (0 points): (none)
+Frost (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 19, Agility 27, Stamina 29, Intellect 59, Spirit 43
+Survival: Health 657, Mana 876, Armor 280
+Melee: Attack power 9, Crit 4.31%, Hit from gear/talents 0%, Haste 17.3%, Expertise 0, Main hand 13-20 @ 2.47s (7.0 dps)
+Ranged: Attack power 0, Crit 5.31%, Damage 27-51 @ 1.54s (25.7 dps)
+Spell: Spell damage 17, Healing 17, Spell crit 4.84%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 63.76 / 10
+Defense: Defense 68, Dodge 5.03%, Parry 0%
+Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: (empty)
+Shoulder: (empty)
+Back: Hunter's Simple Cloak [ilvl 8, Uncommon, item 257943]
+    Back | 8 Armor | +1 Stamina
+Chest: Green Woolen Vest [ilvl 17, Uncommon, item 2582, enchant 24]
+    Chest / Cloth | 30 Armor | +4 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 4. | Enchanted: Intellect +2 | Requires Level 12
+Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336, enchant 41]
+    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2
+Hands: Sorrowsong Gloves [ilvl 11, Uncommon, item 263310]
+    Hands / Cloth | 13 Armor | +1 Intellect
+Waist: Novice Arcanist's Sash [ilvl 15, Rare, item 253885]
+    Waist / Cloth | 17 Armor | +3 Stamina | +3 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 4. | Requires Level 10
+Legs: Shadowgale Pants [ilvl 11, Uncommon, item 263307]
+    Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2.
+Feet: Empyrean Shoes [ilvl 15, Uncommon, item 263406]
+    Feet / Cloth | 19 Armor | +2 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2.
+Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]
+    Finger | "Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'."
+Finger 2: (empty)
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Ley Staff [ilvl 10, Uncommon, item 9513]
+    Two-Hand / Staff | 12 - 19 Damage / Speed 2.90 | (5.3 damage per second) | +1 Intellect | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Classes: Mage
+Off hand: (empty)
+Ranged / relic: Greater Magic Wand [ilvl 23, Uncommon, item 11288]
+    Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13
+
+== SKILLS ==
+Professions: Enchanting 48/75, Tailoring 75/150
+Secondary Skills: Comprehension 14/75, Fishing 122/150
+Weapon Skills: Daggers 1/75, Defense 68/75, Staves 50/75, Unarmed 1/75, Wands 75/75
