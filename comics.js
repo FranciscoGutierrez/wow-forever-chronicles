@@ -113,6 +113,18 @@ const comicStrips = [
     panels: [
       ['Rayven fills a vial of green poison by candlelight, with his two daggers resting on the workbench.', 'Rayven llena un frasco de veneno verde a la luz de las velas, con sus dos dagas sobre la mesa.']
     ]
+  },
+  {
+    id: 'comic-economics-of-magic', folder: 'economics-of-magic', character: 'Luna Dreamshard',
+    title: ['The Economics of Magic', 'La economía de la magia'], cover: 1,
+    published: '2026-12-12',
+    synopsis: [
+      'Luna studies market trends to finance her training in Tailoring and Enchanting.',
+      'Luna analiza las tendencias del mercado para financiar su formación en Sastrería y Encantamiento.'
+    ],
+    panels: [
+      ['Luna studies charts by candlelight, surrounded by coins, fabric, and enchanting materials.', 'Luna estudia gráficas a la luz de las velas, rodeada de monedas, telas y materiales de encantamiento.']
+    ]
   }
 ];
 
