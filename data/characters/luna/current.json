@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "characterId": "luna",
-  "capturedAt": "2026-12-13T00:39:00-06:00",
+  "capturedAt": "2026-12-13T11:33:00-06:00",
   "source": {
     "type": "exporter",
     "version": "1.3.0",
     "client": "1.60.1",
     "interface": 16001,
-    "buffed": true
+    "buffed": false
   },
   "identity": {
     "gameName": "Luna",
@@ -17,36 +17,39 @@
   },
   "progression": {
     "level": 15,
-    "xp": 9,
+    "xp": 9883,
     "xpRequired": 14400,
-    "goldCopper": 20830
+    "restedXp": 54,
+    "goldCopper": 23245
   },
   "location": {
-    "zone": "Darkshore",
-    "subzone": "Bashal'Aran"
+    "zone": "Darnassus",
+    "subzone": "Tradesmen's Terrace"
   },
   "attributes": {
-    "Strength": 20,
-    "Agility": 29,
-    "Stamina": 28,
-    "Intellect": 67,
-    "Spirit": 42
+    "Strength": 19,
+    "Agility": 27,
+    "Stamina": 26,
+    "Intellect": 53,
+    "Spirit": 43
   },
   "resources": {
-    "Health": 642,
-    "Mana": 996,
-    "Armor": 274
+    "Health": 312,
+    "Mana": 786,
+    "Armor": 171
   },
   "combat": {
-    "rangedDps": 25.7,
-    "spellCrit": 15.47,
-    "mp5Out": 62.51,
-    "mp5Casting": 10
+    "spellDamage": 13,
+    "haste": 2,
+    "rangedDps": 22.3,
+    "spellCrit": 4.37,
+    "mp5Out": 53.76,
+    "mp5Casting": 0.01
   },
   "talents": [
     {
       "tree": "Arcane",
-      "points": 5,
+      "points": 6,
       "nodes": [
         {
           "name": "Wand Specialization",
@@ -56,6 +59,11 @@
         {
           "name": "Improved Channeling",
           "rank": 3,
+          "maxRank": 5
+        },
+        {
+          "name": "Arcane Concentration",
+          "rank": 1,
           "maxRank": 5
         }
       ]
@@ -71,7 +79,7 @@
       "nodes": []
     }
   ],
-  "unspentTalentPoints": 1,
+  "unspentTalentPoints": 0,
   "equipment": {
     "Head": null,
     "Neck": null,
@@ -86,13 +94,13 @@
       ]
     },
     "Chest": {
-      "name": "Elder's Tunic",
-      "itemLevel": 13,
+      "name": "Green Woolen Vest",
+      "itemLevel": 17,
       "quality": "Uncommon",
-      "itemId": 263332,
+      "itemId": 2582,
       "enchantId": 24,
       "tooltip": [
-        "Chest / Cloth | 25 Armor | +4 Intellect | Enchanted: Intellect +2"
+        "Chest / Cloth | 30 Armor | +4 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 4. | Enchanted: Intellect +2 | Requires Level 12"
       ]
     },
     "Wrist": {
@@ -115,12 +123,12 @@
       ]
     },
     "Waist": {
-      "name": "Sash of Sorrow",
-      "itemLevel": 11,
+      "name": "Seer's Belt",
+      "itemLevel": 18,
       "quality": "Uncommon",
-      "itemId": 263402,
+      "itemId": 4699,
       "tooltip": [
-        "Waist / Cloth | 12 Armor | +1 Intellect"
+        "Waist / Cloth | 18 Armor | +4 Intellect | Requires Level 13"
       ]
     },
     "Legs": {
@@ -176,7 +184,7 @@
   "skills": {
     "Professions": {
       "Enchanting": {
-        "skill": 35,
+        "skill": 43,
         "max": 75
       },
       "Tailoring": {
@@ -190,7 +198,7 @@
         "max": 75
       },
       "Fishing": {
-        "skill": 95,
+        "skill": 122,
         "max": 150
       }
     },
@@ -200,11 +208,11 @@
         "max": 75
       },
       "Defense": {
-        "skill": 65,
+        "skill": 68,
         "max": 75
       },
       "Staves": {
-        "skill": 49,
+        "skill": 50,
         "max": 75
       },
       "Unarmed": {
@@ -212,7 +220,7 @@
         "max": 75
       },
       "Wands": {
-        "skill": 70,
+        "skill": 75,
         "max": 75
       }
     }
@@ -220,24 +228,23 @@
   "sections": {
     "CHARACTER": [
       "Luna - level 15 High Order Skyborne Mage (Alliance)",
-      "XP: 9 / 14400 (0%)",
-      "Gold: 2g 8s 30c",
-      "Zone: Darkshore - Bashal'Aran"
+      "XP: 9883 / 14400 (69%), rested 54",
+      "Gold: 2g 32s 45c",
+      "Zone: Darnassus - Tradesmen's Terrace"
     ],
     "TALENTS": [
-      "Points per tree: Arcane 5 / Fire 0 / Frost 0",
-      "Unspent talent points: 1",
-      "Arcane (5 points): Wand Specialization 2/2, Improved Channeling 3/5",
+      "Points per tree: Arcane 6 / Fire 0 / Frost 0",
+      "Arcane (6 points): Wand Specialization 2/2, Improved Channeling 3/5, Arcane Concentration 1/5",
       "Fire (0 points): (none)",
       "Frost (0 points): (none)"
     ],
     "STATS (character sheet, with current buffs)": [
-      "Attributes: Strength 20, Agility 29, Stamina 28, Intellect 67, Spirit 42",
-      "Survival: Health 642, Mana 996, Armor 274",
-      "Melee: Attack power 150, Crit 14.43%, Hit from gear/talents 0%, Haste 17.3%, Expertise 0, Main hand 43-50 @ 2.47s (18.8 dps)",
-      "Ranged: Attack power 140, Crit 15.27%, Damage 27-51 @ 1.54s (25.7 dps)",
-      "Spell: Spell damage 89, Healing 89, Spell crit 15.47%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 62.51 / 10",
-      "Defense: Defense 65, Dodge 5.07%, Parry 0%",
+      "Attributes: Strength 19, Agility 27, Stamina 26, Intellect 53, Spirit 43",
+      "Survival: Health 312, Mana 786, Armor 171",
+      "Melee: Attack power 9, Crit 4.31%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 13-20 @ 2.84s (6.1 dps)",
+      "Ranged: Attack power 0, Crit 5.31%, Damage 27-51 @ 1.77s (22.3 dps)",
+      "Spell: Spell damage 13, Healing 13, Spell crit 4.37%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 53.76 / 0.01",
+      "Defense: Defense 68, Dodge 5.03%, Parry 0%",
       "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
     ],
     "EQUIPPED GEAR": [
@@ -246,14 +253,14 @@
       "Shoulder: (empty)",
       "Back: Hunter's Simple Cloak [ilvl 8, Uncommon, item 257943]",
       "    Back | 8 Armor | +1 Stamina",
-      "Chest: Elder's Tunic [ilvl 13, Uncommon, item 263332, enchant 24]",
-      "    Chest / Cloth | 25 Armor | +4 Intellect | Enchanted: Intellect +2",
+      "Chest: Green Woolen Vest [ilvl 17, Uncommon, item 2582, enchant 24]",
+      "    Chest / Cloth | 30 Armor | +4 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 4. | Enchanted: Intellect +2 | Requires Level 12",
       "Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336, enchant 41]",
       "    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2",
       "Hands: Sorrowsong Gloves [ilvl 11, Uncommon, item 263310]",
       "    Hands / Cloth | 13 Armor | +1 Intellect",
-      "Waist: Sash of Sorrow [ilvl 11, Uncommon, item 263402]",
-      "    Waist / Cloth | 12 Armor | +1 Intellect",
+      "Waist: Seer's Belt [ilvl 18, Uncommon, item 4699]",
+      "    Waist / Cloth | 18 Armor | +4 Intellect | Requires Level 13",
       "Legs: Shadowgale Pants [ilvl 11, Uncommon, item 263307]",
       "    Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2.",
       "Feet: Empyrean Shoes [ilvl 15, Uncommon, item 263406]",
@@ -270,9 +277,9 @@
       "    Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13"
     ],
     "SKILLS": [
-      "Professions: Enchanting 35/75, Tailoring 75/150",
-      "Secondary Skills: Comprehension 14/75, Fishing 95/150",
-      "Weapon Skills: Daggers 1/75, Defense 65/75, Staves 49/75, Unarmed 1/75, Wands 70/75"
+      "Professions: Enchanting 43/75, Tailoring 75/150",
+      "Secondary Skills: Comprehension 14/75, Fishing 122/150",
+      "Weapon Skills: Daggers 1/75, Defense 68/75, Staves 50/75, Unarmed 1/75, Wands 75/75"
     ]
   }
 }
