@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "characterId": "luna",
-  "capturedAt": "2026-12-12T13:34:00-06:00",
+  "capturedAt": "2026-12-12T20:44:00-06:00",
   "source": {
     "type": "exporter",
     "version": "1.3.0",
@@ -16,42 +16,47 @@
     "market": "alliance"
   },
   "progression": {
-    "level": 11,
-    "xp": 3679,
-    "xpRequired": 8800,
-    "goldCopper": 9927
+    "level": 13,
+    "xp": 2831,
+    "xpRequired": 11400,
+    "goldCopper": 21072
   },
   "location": {
     "zone": "Zephras Isle",
-    "subzone": "Valanaar"
+    "subzone": "Nightclaw Cavern"
   },
   "attributes": {
-    "Strength": 18,
-    "Agility": 26,
-    "Stamina": 23,
-    "Intellect": 39,
-    "Spirit": 32
+    "Strength": 23,
+    "Agility": 31,
+    "Stamina": 31,
+    "Intellect": 50,
+    "Spirit": 45
   },
   "resources": {
-    "Health": 217,
-    "Mana": 520,
-    "Armor": 123
+    "Health": 357,
+    "Mana": 711,
+    "Armor": 289
   },
   "combat": {
     "rangedDps": 14.4,
-    "spellCrit": 5,
-    "mp5Out": 40.01,
+    "spellCrit": 5.3,
+    "mp5Out": 56.26,
     "mp5Casting": 0.01
   },
   "talents": [
     {
       "tree": "Arcane",
-      "points": 2,
+      "points": 4,
       "nodes": [
         {
           "name": "Wand Specialization",
           "rank": 2,
           "maxRank": 2
+        },
+        {
+          "name": "Improved Channeling",
+          "rank": 2,
+          "maxRank": 5
         }
       ]
     },
@@ -89,12 +94,12 @@
       ]
     },
     "Wrist": {
-      "name": "Elegant Cuffs",
-      "itemLevel": 10,
-      "quality": "Common",
-      "itemId": 263425,
+      "name": "Windsong Bangles",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 263336,
       "tooltip": [
-        "Wrist / Cloth | 8 Armor"
+        "Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1."
       ]
     },
     "Hands": {
@@ -107,30 +112,30 @@
       ]
     },
     "Waist": {
-      "name": "Skyseer's Belt",
-      "itemLevel": 10,
+      "name": "Sash of Sorrow",
+      "itemLevel": 11,
       "quality": "Uncommon",
-      "itemId": 285272,
+      "itemId": 263402,
       "tooltip": [
-        "Waist / Cloth | 11 Armor | +1 Spirit | Requires Level 5"
+        "Waist / Cloth | 12 Armor | +1 Intellect"
       ]
     },
     "Legs": {
-      "name": "Patchwork Leggings",
-      "itemLevel": 7,
-      "quality": "Common",
-      "itemId": 263422,
+      "name": "Shadowgale Pants",
+      "itemLevel": 11,
+      "quality": "Uncommon",
+      "itemId": 263307,
       "tooltip": [
-        "Legs / Cloth | 12 Armor"
+        "Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2."
       ]
     },
     "Feet": {
-      "name": "Farmer's Field Boots",
-      "itemLevel": 10,
-      "quality": "Common",
-      "itemId": 257340,
+      "name": "Windswept Slippers",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 263339,
       "tooltip": [
-        "Feet / Cloth | 13 Armor"
+        "Feet / Cloth | 17 Armor | +2 Spirit"
       ]
     },
     "Finger 1": {
@@ -146,12 +151,12 @@
     "Trinket 1": null,
     "Trinket 2": null,
     "Main hand": {
-      "name": "Novice's Quarterstaff",
-      "itemLevel": 5,
-      "quality": "Common",
-      "itemId": 257282,
+      "name": "Balanced Quarterstaff",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 257343,
       "tooltip": [
-        "Two-Hand / Staff | 6 - 9 Damage / Speed 2.80 | (2.7 damage per second)"
+        "Two-Hand / Staff | 15 - 24 Damage / Speed 2.20 | (8.9 damage per second) | +2 Stamina | +2 Spirit"
       ]
     },
     "Off hand": null,
@@ -168,67 +173,67 @@
   "skills": {
     "Professions": {
       "Enchanting": {
-        "skill": 3,
+        "skill": 7,
         "max": 75
       },
       "Tailoring": {
-        "skill": 24,
+        "skill": 35,
         "max": 75
       }
     },
     "Secondary Skills": {
       "Comprehension": {
-        "skill": 7,
-        "max": 55
+        "skill": 11,
+        "max": 65
       },
       "Fishing": {
-        "skill": 1,
+        "skill": 66,
         "max": 75
       }
     },
     "Weapon Skills": {
       "Daggers": {
         "skill": 1,
-        "max": 55
+        "max": 65
       },
       "Defense": {
-        "skill": 51,
-        "max": 55
+        "skill": 60,
+        "max": 65
       },
       "Staves": {
-        "skill": 36,
-        "max": 55
+        "skill": 47,
+        "max": 65
       },
       "Unarmed": {
         "skill": 1,
-        "max": 55
+        "max": 65
       },
       "Wands": {
-        "skill": 55,
-        "max": 55
+        "skill": 65,
+        "max": 65
       }
     }
   },
   "sections": {
     "CHARACTER": [
-      "Luna - level 11 High Order Skyborne Mage (Alliance)",
-      "XP: 3679 / 8800 (42%)",
-      "Gold: 0g 99s 27c",
-      "Zone: Zephras Isle - Valanaar"
+      "Luna - level 13 High Order Skyborne Mage (Alliance)",
+      "XP: 2831 / 11400 (25%)",
+      "Gold: 2g 10s 72c",
+      "Zone: Zephras Isle - Nightclaw Cavern"
     ],
     "TALENTS": [
-      "Points per tree: Arcane 2 / Fire 0 / Frost 0",
-      "Arcane (2 points): Wand Specialization 2/2",
+      "Points per tree: Arcane 4 / Fire 0 / Frost 0",
+      "Arcane (4 points): Wand Specialization 2/2, Improved Channeling 2/5",
       "Fire (0 points): (none)",
       "Frost (0 points): (none)"
     ],
     "STATS (character sheet, with current buffs)": [
-      "Attributes: Strength 18, Agility 26, Stamina 23, Intellect 39, Spirit 32",
-      "Survival: Health 217, Mana 520, Armor 123",
-      "Melee: Attack power 8, Crit 4.57%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 7-10 @ 2.75s (3.3 dps)",
-      "Ranged: Attack power 0, Crit 5.33%, Damage 15-27 @ 1.47s (14.4 dps)",
-      "Spell: Spell damage 1, Healing 1, Spell crit 5%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 40.01 / 0.01",
-      "Defense: Defense 51, Dodge 5.17%, Parry 0%",
+      "Attributes: Strength 23, Agility 31, Stamina 31, Intellect 50, Spirit 45",
+      "Survival: Health 357, Mana 711, Armor 289",
+      "Melee: Attack power 13, Crit 5.02%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 17-26 @ 2.16s (10.0 dps)",
+      "Ranged: Attack power 0, Crit 5.74%, Damage 15-27 @ 1.47s (14.4 dps)",
+      "Spell: Spell damage 4, Healing 4, Spell crit 5.3%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 56.26 / 0.01",
+      "Defense: Defense 60, Dodge 5.54%, Parry 0%",
       "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
     ],
     "EQUIPPED GEAR": [
@@ -239,31 +244,31 @@
       "    Back | 8 Armor | +1 Stamina",
       "Chest: Patchwork Armor [ilvl 7, Poor, item 1433]",
       "    Chest / Cloth | 13 Armor | Requires Level 2",
-      "Wrist: Elegant Cuffs [ilvl 10, Common, item 263425]",
-      "    Wrist / Cloth | 8 Armor",
+      "Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336]",
+      "    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1.",
       "Hands: Thendal Ranger's Gloves [ilvl 5, Common, item 257264]",
       "    Hands / Cloth | 6 Armor",
-      "Waist: Skyseer's Belt [ilvl 10, Uncommon, item 285272]",
-      "    Waist / Cloth | 11 Armor | +1 Spirit | Requires Level 5",
-      "Legs: Patchwork Leggings [ilvl 7, Common, item 263422]",
-      "    Legs / Cloth | 12 Armor",
-      "Feet: Farmer's Field Boots [ilvl 10, Common, item 257340]",
-      "    Feet / Cloth | 13 Armor",
+      "Waist: Sash of Sorrow [ilvl 11, Uncommon, item 263402]",
+      "    Waist / Cloth | 12 Armor | +1 Intellect",
+      "Legs: Shadowgale Pants [ilvl 11, Uncommon, item 263307]",
+      "    Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2.",
+      "Feet: Windswept Slippers [ilvl 13, Uncommon, item 263339]",
+      "    Feet / Cloth | 17 Armor | +2 Spirit",
       "Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]",
       "    Finger | \"Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'.\"",
       "Finger 2: (empty)",
       "Trinket 1: (empty)",
       "Trinket 2: (empty)",
-      "Main hand: Novice's Quarterstaff [ilvl 5, Common, item 257282]",
-      "    Two-Hand / Staff | 6 - 9 Damage / Speed 2.80 | (2.7 damage per second)",
+      "Main hand: Balanced Quarterstaff [ilvl 13, Uncommon, item 257343]",
+      "    Two-Hand / Staff | 15 - 24 Damage / Speed 2.20 | (8.9 damage per second) | +2 Stamina | +2 Spirit",
       "Off hand: (empty)",
       "Ranged / relic: Lesser Magic Wand [ilvl 15, Uncommon, item 11287]",
       "    Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5"
     ],
     "SKILLS": [
-      "Professions: Enchanting 3/75, Tailoring 24/75",
-      "Secondary Skills: Comprehension 7/55, Fishing 1/75",
-      "Weapon Skills: Daggers 1/55, Defense 51/55, Staves 36/55, Unarmed 1/55, Wands 55/55"
+      "Professions: Enchanting 7/75, Tailoring 35/75",
+      "Secondary Skills: Comprehension 11/65, Fishing 66/75",
+      "Weapon Skills: Daggers 1/65, Defense 60/65, Staves 47/65, Unarmed 1/65, Wands 65/65"
     ]
   }
 }
