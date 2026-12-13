@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "characterId": "luna",
-  "capturedAt": "2026-12-12T21:29:00-06:00",
+  "capturedAt": "2026-12-13T00:39:00-06:00",
   "source": {
     "type": "exporter",
     "version": "1.3.0",
@@ -16,37 +16,37 @@
     "market": "alliance"
   },
   "progression": {
-    "level": 13,
-    "xp": 7292,
-    "xpRequired": 11400,
-    "goldCopper": 23036
+    "level": 15,
+    "xp": 9,
+    "xpRequired": 14400,
+    "goldCopper": 20830
   },
   "location": {
-    "zone": "Zephras Isle",
-    "subzone": "Shen'dar Village"
+    "zone": "Darkshore",
+    "subzone": "Bashal'Aran"
   },
   "attributes": {
-    "Strength": 18,
-    "Agility": 26,
-    "Stamina": 26,
-    "Intellect": 45,
-    "Spirit": 37
+    "Strength": 20,
+    "Agility": 29,
+    "Stamina": 28,
+    "Intellect": 67,
+    "Spirit": 42
   },
   "resources": {
-    "Health": 282,
-    "Mana": 636,
-    "Armor": 247
+    "Health": 642,
+    "Mana": 996,
+    "Armor": 274
   },
   "combat": {
-    "rangedDps": 14.4,
-    "spellCrit": 4.79,
-    "mp5Out": 46.26,
-    "mp5Casting": 0.01
+    "rangedDps": 25.7,
+    "spellCrit": 15.47,
+    "mp5Out": 62.51,
+    "mp5Casting": 10
   },
   "talents": [
     {
       "tree": "Arcane",
-      "points": 4,
+      "points": 5,
       "nodes": [
         {
           "name": "Wand Specialization",
@@ -55,7 +55,7 @@
         },
         {
           "name": "Improved Channeling",
-          "rank": 2,
+          "rank": 3,
           "maxRank": 5
         }
       ]
@@ -71,6 +71,7 @@
       "nodes": []
     }
   ],
+  "unspentTalentPoints": 1,
   "equipment": {
     "Head": null,
     "Neck": null,
@@ -85,12 +86,13 @@
       ]
     },
     "Chest": {
-      "name": "Patchwork Armor",
-      "itemLevel": 7,
-      "quality": "Poor",
-      "itemId": 1433,
+      "name": "Elder's Tunic",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 263332,
+      "enchantId": 24,
       "tooltip": [
-        "Chest / Cloth | 13 Armor | Requires Level 2"
+        "Chest / Cloth | 25 Armor | +4 Intellect | Enchanted: Intellect +2"
       ]
     },
     "Wrist": {
@@ -98,17 +100,18 @@
       "itemLevel": 13,
       "quality": "Uncommon",
       "itemId": 263336,
+      "enchantId": 41,
       "tooltip": [
-        "Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1."
+        "Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2"
       ]
     },
     "Hands": {
-      "name": "Thendal Ranger's Gloves",
-      "itemLevel": 5,
-      "quality": "Common",
-      "itemId": 257264,
+      "name": "Sorrowsong Gloves",
+      "itemLevel": 11,
+      "quality": "Uncommon",
+      "itemId": 263310,
       "tooltip": [
-        "Hands / Cloth | 6 Armor"
+        "Hands / Cloth | 13 Armor | +1 Intellect"
       ]
     },
     "Waist": {
@@ -130,12 +133,12 @@
       ]
     },
     "Feet": {
-      "name": "Windswept Slippers",
-      "itemLevel": 13,
+      "name": "Empyrean Shoes",
+      "itemLevel": 15,
       "quality": "Uncommon",
-      "itemId": 263339,
+      "itemId": 263406,
       "tooltip": [
-        "Feet / Cloth | 17 Armor | +2 Spirit"
+        "Feet / Cloth | 19 Armor | +2 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2."
       ]
     },
     "Finger 1": {
@@ -151,89 +154,90 @@
     "Trinket 1": null,
     "Trinket 2": null,
     "Main hand": {
-      "name": "Balanced Quarterstaff",
-      "itemLevel": 13,
+      "name": "Ley Staff",
+      "itemLevel": 10,
       "quality": "Uncommon",
-      "itemId": 257343,
+      "itemId": 9513,
       "tooltip": [
-        "Two-Hand / Staff | 15 - 24 Damage / Speed 2.20 | (8.9 damage per second) | +2 Stamina | +2 Spirit"
+        "Two-Hand / Staff | 12 - 19 Damage / Speed 2.90 | (5.3 damage per second) | +1 Intellect | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Classes: Mage"
       ]
     },
     "Off hand": null,
     "Ranged / relic": {
-      "name": "Lesser Magic Wand",
-      "itemLevel": 15,
+      "name": "Greater Magic Wand",
+      "itemLevel": 23,
       "quality": "Uncommon",
-      "itemId": 11287,
+      "itemId": 11288,
       "tooltip": [
-        "Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5"
+        "Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13"
       ]
     }
   },
   "skills": {
     "Professions": {
       "Enchanting": {
-        "skill": 7,
+        "skill": 35,
         "max": 75
       },
       "Tailoring": {
-        "skill": 74,
+        "skill": 75,
         "max": 150
       }
     },
     "Secondary Skills": {
       "Comprehension": {
-        "skill": 12,
-        "max": 65
+        "skill": 14,
+        "max": 75
       },
       "Fishing": {
-        "skill": 75,
+        "skill": 95,
         "max": 150
       }
     },
     "Weapon Skills": {
       "Daggers": {
         "skill": 1,
-        "max": 65
+        "max": 75
       },
       "Defense": {
-        "skill": 62,
-        "max": 65
+        "skill": 65,
+        "max": 75
       },
       "Staves": {
-        "skill": 47,
-        "max": 65
+        "skill": 49,
+        "max": 75
       },
       "Unarmed": {
         "skill": 1,
-        "max": 65
+        "max": 75
       },
       "Wands": {
-        "skill": 65,
-        "max": 65
+        "skill": 70,
+        "max": 75
       }
     }
   },
   "sections": {
     "CHARACTER": [
-      "Luna - level 13 High Order Skyborne Mage (Alliance)",
-      "XP: 7292 / 11400 (64%)",
-      "Gold: 2g 30s 36c",
-      "Zone: Zephras Isle - Shen'dar Village"
+      "Luna - level 15 High Order Skyborne Mage (Alliance)",
+      "XP: 9 / 14400 (0%)",
+      "Gold: 2g 8s 30c",
+      "Zone: Darkshore - Bashal'Aran"
     ],
     "TALENTS": [
-      "Points per tree: Arcane 4 / Fire 0 / Frost 0",
-      "Arcane (4 points): Wand Specialization 2/2, Improved Channeling 2/5",
+      "Points per tree: Arcane 5 / Fire 0 / Frost 0",
+      "Unspent talent points: 1",
+      "Arcane (5 points): Wand Specialization 2/2, Improved Channeling 3/5",
       "Fire (0 points): (none)",
       "Frost (0 points): (none)"
     ],
     "STATS (character sheet, with current buffs)": [
-      "Attributes: Strength 18, Agility 26, Stamina 26, Intellect 45, Spirit 37",
-      "Survival: Health 282, Mana 636, Armor 247",
-      "Melee: Attack power 8, Crit 4.61%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 16-25 @ 2.16s (9.6 dps)",
-      "Ranged: Attack power 0, Crit 5.33%, Damage 15-27 @ 1.47s (14.4 dps)",
-      "Spell: Spell damage 4, Healing 4, Spell crit 4.79%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 46.26 / 0.01",
-      "Defense: Defense 62, Dodge 5.21%, Parry 0%",
+      "Attributes: Strength 20, Agility 29, Stamina 28, Intellect 67, Spirit 42",
+      "Survival: Health 642, Mana 996, Armor 274",
+      "Melee: Attack power 150, Crit 14.43%, Hit from gear/talents 0%, Haste 17.3%, Expertise 0, Main hand 43-50 @ 2.47s (18.8 dps)",
+      "Ranged: Attack power 140, Crit 15.27%, Damage 27-51 @ 1.54s (25.7 dps)",
+      "Spell: Spell damage 89, Healing 89, Spell crit 15.47%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 62.51 / 10",
+      "Defense: Defense 65, Dodge 5.07%, Parry 0%",
       "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
     ],
     "EQUIPPED GEAR": [
@@ -242,33 +246,33 @@
       "Shoulder: (empty)",
       "Back: Hunter's Simple Cloak [ilvl 8, Uncommon, item 257943]",
       "    Back | 8 Armor | +1 Stamina",
-      "Chest: Patchwork Armor [ilvl 7, Poor, item 1433]",
-      "    Chest / Cloth | 13 Armor | Requires Level 2",
-      "Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336]",
-      "    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1.",
-      "Hands: Thendal Ranger's Gloves [ilvl 5, Common, item 257264]",
-      "    Hands / Cloth | 6 Armor",
+      "Chest: Elder's Tunic [ilvl 13, Uncommon, item 263332, enchant 24]",
+      "    Chest / Cloth | 25 Armor | +4 Intellect | Enchanted: Intellect +2",
+      "Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336, enchant 41]",
+      "    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2",
+      "Hands: Sorrowsong Gloves [ilvl 11, Uncommon, item 263310]",
+      "    Hands / Cloth | 13 Armor | +1 Intellect",
       "Waist: Sash of Sorrow [ilvl 11, Uncommon, item 263402]",
       "    Waist / Cloth | 12 Armor | +1 Intellect",
       "Legs: Shadowgale Pants [ilvl 11, Uncommon, item 263307]",
       "    Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2.",
-      "Feet: Windswept Slippers [ilvl 13, Uncommon, item 263339]",
-      "    Feet / Cloth | 17 Armor | +2 Spirit",
+      "Feet: Empyrean Shoes [ilvl 15, Uncommon, item 263406]",
+      "    Feet / Cloth | 19 Armor | +2 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2.",
       "Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]",
       "    Finger | \"Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'.\"",
       "Finger 2: (empty)",
       "Trinket 1: (empty)",
       "Trinket 2: (empty)",
-      "Main hand: Balanced Quarterstaff [ilvl 13, Uncommon, item 257343]",
-      "    Two-Hand / Staff | 15 - 24 Damage / Speed 2.20 | (8.9 damage per second) | +2 Stamina | +2 Spirit",
+      "Main hand: Ley Staff [ilvl 10, Uncommon, item 9513]",
+      "    Two-Hand / Staff | 12 - 19 Damage / Speed 2.90 | (5.3 damage per second) | +1 Intellect | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Classes: Mage",
       "Off hand: (empty)",
-      "Ranged / relic: Lesser Magic Wand [ilvl 15, Uncommon, item 11287]",
-      "    Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5"
+      "Ranged / relic: Greater Magic Wand [ilvl 23, Uncommon, item 11288]",
+      "    Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13"
     ],
     "SKILLS": [
-      "Professions: Enchanting 7/75, Tailoring 74/150",
-      "Secondary Skills: Comprehension 12/65, Fishing 75/150",
-      "Weapon Skills: Daggers 1/65, Defense 62/65, Staves 47/65, Unarmed 1/65, Wands 65/65"
+      "Professions: Enchanting 35/75, Tailoring 75/150",
+      "Secondary Skills: Comprehension 14/75, Fishing 95/150",
+      "Weapon Skills: Daggers 1/75, Defense 65/75, Staves 49/75, Unarmed 1/75, Wands 70/75"
     ]
   }
 }
