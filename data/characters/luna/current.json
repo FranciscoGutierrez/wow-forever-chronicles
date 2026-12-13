@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "characterId": "luna",
-  "capturedAt": "2026-12-12T20:44:00-06:00",
+  "capturedAt": "2026-12-12T21:29:00-06:00",
   "source": {
     "type": "exporter",
     "version": "1.3.0",
@@ -17,30 +17,30 @@
   },
   "progression": {
     "level": 13,
-    "xp": 2831,
+    "xp": 7292,
     "xpRequired": 11400,
-    "goldCopper": 21072
+    "goldCopper": 23036
   },
   "location": {
     "zone": "Zephras Isle",
-    "subzone": "Nightclaw Cavern"
+    "subzone": "Shen'dar Village"
   },
   "attributes": {
-    "Strength": 23,
-    "Agility": 31,
-    "Stamina": 31,
-    "Intellect": 50,
-    "Spirit": 45
+    "Strength": 18,
+    "Agility": 26,
+    "Stamina": 26,
+    "Intellect": 45,
+    "Spirit": 37
   },
   "resources": {
-    "Health": 357,
-    "Mana": 711,
-    "Armor": 289
+    "Health": 282,
+    "Mana": 636,
+    "Armor": 247
   },
   "combat": {
     "rangedDps": 14.4,
-    "spellCrit": 5.3,
-    "mp5Out": 56.26,
+    "spellCrit": 4.79,
+    "mp5Out": 46.26,
     "mp5Casting": 0.01
   },
   "talents": [
@@ -177,18 +177,18 @@
         "max": 75
       },
       "Tailoring": {
-        "skill": 35,
-        "max": 75
+        "skill": 74,
+        "max": 150
       }
     },
     "Secondary Skills": {
       "Comprehension": {
-        "skill": 11,
+        "skill": 12,
         "max": 65
       },
       "Fishing": {
-        "skill": 66,
-        "max": 75
+        "skill": 75,
+        "max": 150
       }
     },
     "Weapon Skills": {
@@ -197,7 +197,7 @@
         "max": 65
       },
       "Defense": {
-        "skill": 60,
+        "skill": 62,
         "max": 65
       },
       "Staves": {
@@ -217,9 +217,9 @@
   "sections": {
     "CHARACTER": [
       "Luna - level 13 High Order Skyborne Mage (Alliance)",
-      "XP: 2831 / 11400 (25%)",
-      "Gold: 2g 10s 72c",
-      "Zone: Zephras Isle - Nightclaw Cavern"
+      "XP: 7292 / 11400 (64%)",
+      "Gold: 2g 30s 36c",
+      "Zone: Zephras Isle - Shen'dar Village"
     ],
     "TALENTS": [
       "Points per tree: Arcane 4 / Fire 0 / Frost 0",
@@ -228,12 +228,12 @@
       "Frost (0 points): (none)"
     ],
     "STATS (character sheet, with current buffs)": [
-      "Attributes: Strength 23, Agility 31, Stamina 31, Intellect 50, Spirit 45",
-      "Survival: Health 357, Mana 711, Armor 289",
-      "Melee: Attack power 13, Crit 5.02%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 17-26 @ 2.16s (10.0 dps)",
-      "Ranged: Attack power 0, Crit 5.74%, Damage 15-27 @ 1.47s (14.4 dps)",
-      "Spell: Spell damage 4, Healing 4, Spell crit 5.3%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 56.26 / 0.01",
-      "Defense: Defense 60, Dodge 5.54%, Parry 0%",
+      "Attributes: Strength 18, Agility 26, Stamina 26, Intellect 45, Spirit 37",
+      "Survival: Health 282, Mana 636, Armor 247",
+      "Melee: Attack power 8, Crit 4.61%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 16-25 @ 2.16s (9.6 dps)",
+      "Ranged: Attack power 0, Crit 5.33%, Damage 15-27 @ 1.47s (14.4 dps)",
+      "Spell: Spell damage 4, Healing 4, Spell crit 4.79%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 46.26 / 0.01",
+      "Defense: Defense 62, Dodge 5.21%, Parry 0%",
       "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
     ],
     "EQUIPPED GEAR": [
@@ -266,9 +266,9 @@
       "    Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5"
     ],
     "SKILLS": [
-      "Professions: Enchanting 7/75, Tailoring 35/75",
-      "Secondary Skills: Comprehension 11/65, Fishing 66/75",
-      "Weapon Skills: Daggers 1/65, Defense 60/65, Staves 47/65, Unarmed 1/65, Wands 65/65"
+      "Professions: Enchanting 7/75, Tailoring 74/150",
+      "Secondary Skills: Comprehension 12/65, Fishing 75/150",
+      "Weapon Skills: Daggers 1/65, Defense 62/65, Staves 47/65, Unarmed 1/65, Wands 65/65"
     ]
   }
 }
