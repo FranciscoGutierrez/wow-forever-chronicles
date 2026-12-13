@@ -1,0 +1,56 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-12 20:44, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Luna - level 13 High Order Skyborne Mage (Alliance)
+XP: 2831 / 11400 (25%)
+Gold: 2g 10s 72c
+Zone: Zephras Isle - Nightclaw Cavern
+
+== TALENTS ==
+Points per tree: Arcane 4 / Fire 0 / Frost 0
+Arcane (4 points): Wand Specialization 2/2, Improved Channeling 2/5
+Fire (0 points): (none)
+Frost (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 23, Agility 31, Stamina 31, Intellect 50, Spirit 45
+Survival: Health 357, Mana 711, Armor 289
+Melee: Attack power 13, Crit 5.02%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 17-26 @ 2.16s (10.0 dps)
+Ranged: Attack power 0, Crit 5.74%, Damage 15-27 @ 1.47s (14.4 dps)
+Spell: Spell damage 4, Healing 4, Spell crit 5.3%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 56.26 / 0.01
+Defense: Defense 60, Dodge 5.54%, Parry 0%
+Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: (empty)
+Shoulder: (empty)
+Back: Hunter's Simple Cloak [ilvl 8, Uncommon, item 257943]
+    Back | 8 Armor | +1 Stamina
+Chest: Patchwork Armor [ilvl 7, Poor, item 1433]
+    Chest / Cloth | 13 Armor | Requires Level 2
+Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336]
+    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1.
+Hands: Thendal Ranger's Gloves [ilvl 5, Common, item 257264]
+    Hands / Cloth | 6 Armor
+Waist: Sash of Sorrow [ilvl 11, Uncommon, item 263402]
+    Waist / Cloth | 12 Armor | +1 Intellect
+Legs: Shadowgale Pants [ilvl 11, Uncommon, item 263307]
+    Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2.
+Feet: Windswept Slippers [ilvl 13, Uncommon, item 263339]
+    Feet / Cloth | 17 Armor | +2 Spirit
+Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]
+    Finger | "Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'."
+Finger 2: (empty)
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Balanced Quarterstaff [ilvl 13, Uncommon, item 257343]
+    Two-Hand / Staff | 15 - 24 Damage / Speed 2.20 | (8.9 damage per second) | +2 Stamina | +2 Spirit
+Off hand: (empty)
+Ranged / relic: Lesser Magic Wand [ilvl 15, Uncommon, item 11287]
+    Ranged / Wand | 12 - 22 Arcane Damage / Speed 1.50 | (11.3 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 5
+
+== SKILLS ==
+Professions: Enchanting 7/75, Tailoring 35/75
+Secondary Skills: Comprehension 11/65, Fishing 66/75
+Weapon Skills: Daggers 1/65, Defense 60/65, Staves 47/65, Unarmed 1/65, Wands 65/65
