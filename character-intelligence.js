@@ -48,15 +48,21 @@ function App({id,snapshot,history,icons,benchmarks}){
  const ceiling=Math.max(10,Math.ceil(Math.max(0,...history.flatMap(x=>keys.map(k=>x.attributes?.[k]).filter(Number.isFinite)),...keys.map(k=>s.attributes?.[k]).filter(Number.isFinite),...keys.map(k=>med[k]).filter(Number.isFinite))/10)*10);
  const point=(i,v,r=100)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [200+r*v/ceiling*Math.cos(a),150+r*v/ceiling*Math.sin(a)];};
  const poly=x=>keys.map((k,i)=>point(i,x.attributes[k]).map(v=>v.toFixed(2)).join(',')).join(' ');
- const hasPeer=group&&complete({attributes:med});
+ const lower=history.slice(0,selected).filter(x=>complete(x)&&x.progression.level<s.progression.level);
+ const previousLevel=lower.length?Math.max(...lower.map(x=>x.progression.level)):null;
+ const candidates=lower.filter(x=>x.progression.level===previousLevel);
+ const prior=candidates.filter(x=>x.source?.buffed===false).at(-1)||candidates.at(-1);
+ const hasPrevious=!!prior;
+ const priorLabel=prior?t('Level ','Nivel ')+prior.progression.level+(prior.source?.buffed===false?t(' · no buffs',' · sin buffs'):t(' · buffs possible',' · posibles buffs')):'';
+ const priorLegend=h('span',{style:{display:'inline-flex',alignItems:'center',gap:6}},h('i',{style:{width:24,borderTop:'2px dashed #5798d1'}}),priorLabel);
  const labels=[[200,26],[326,107],[282,252],[118,252],[74,107]];
- const radar=complete(s)?h('figure',{style:{margin:'1rem auto',maxWidth:440}},h('h3',null,t('Primary attributes','Atributos principales')),h('svg',{viewBox:'0 0 400 290',role:'img','aria-label':keys.map(k=>metrics[k][es?1:0]+': '+s.attributes[k]+(hasPeer?' / '+med[k]:'')).join(', '),style:{width:'100%',height:'auto',display:'block',overflow:'visible'}},
+ const radar=complete(s)?h('figure',{style:{margin:'1rem auto',maxWidth:440}},h('h3',null,t('Primary attributes','Atributos principales')),h('svg',{viewBox:'0 0 400 290',role:'img','aria-label':keys.map(k=>metrics[k][es?1:0]+': '+s.attributes[k]+(hasPrevious?' / '+prior.attributes[k]:'')).join(', '),style:{width:'100%',height:'auto',display:'block',overflow:'visible'}},
  ...[.25,.5,.75,1].map(q=>h('polygon',{key:q,points:keys.map((k,i)=>point(i,ceiling*q).map(v=>v.toFixed(2)).join(',')).join(' '),fill:'none',stroke:'currentColor',strokeOpacity:.22,strokeWidth:1})),
  ...keys.map((k,i)=>{const [x,y]=point(i,ceiling);return h('line',{key:k,x1:200,y1:150,x2:x,y2:y,stroke:'currentColor',strokeOpacity:.22})}),
  h('polygon',{points:poly(s),fill:'#c69b48',fillOpacity:.24,stroke:'#c69b48',strokeWidth:2.5,strokeLinejoin:'round'}),
- hasPeer?h('polygon',{points:poly({attributes:med}),fill:'none',stroke:'#5798d1',strokeDasharray:'6 4',strokeWidth:2,strokeLinejoin:'round'}):null,
- ...keys.map((k,i)=>{const [x,y]=labels[i];return h('text',{key:k,x,y,textAnchor:'middle',fill:'currentColor',fontSize:12},h('tspan',{x,dy:0},metrics[k][es?1:0]),h('tspan',{x,dy:16,fontWeight:700},String(s.attributes[k])),hasPeer?h('tspan',{fill:'#5798d1',fontWeight:400},' / '+med[k]):null)})),
- h('figcaption',{className:'sub',style:{textAlign:'center'}},h('span',{style:{display:'inline-flex',alignItems:'center',gap:6}},h('i',{style:{width:24,borderTop:'2px solid #c69b48'}}),t('Character','Personaje')),hasPeer?h(R.Fragment,null,' · ',peerLegend):null,h('br'),t('Shared scale: 0–','Escala común: 0–')+ceiling+' '+t('attribute points','puntos de atributo'))):h('p',null,t('Complete primary attributes not recorded.','Atributos principales incompletos.'));
+ hasPrevious?h('polygon',{points:poly(prior),fill:'none',stroke:'#5798d1',strokeDasharray:'6 4',strokeWidth:2,strokeLinejoin:'round'}):null,
+ ...keys.map((k,i)=>{const [x,y]=labels[i];return h('text',{key:k,x,y,textAnchor:'middle',fill:'currentColor',fontSize:12},h('tspan',{x,dy:0},metrics[k][es?1:0]),h('tspan',{x,dy:16,fontWeight:700},String(s.attributes[k])),hasPrevious?h('tspan',{fill:'#5798d1',fontWeight:400},' / '+prior.attributes[k]):null)})),
+ h('figcaption',{className:'sub',style:{textAlign:'center'}},h('span',{style:{display:'inline-flex',alignItems:'center',gap:6}},h('i',{style:{width:24,borderTop:'2px solid #c69b48'}}),t('Character','Personaje')),hasPrevious?h(R.Fragment,null,' · ',priorLegend):null,h('br'),!hasPrevious?t('No earlier level with complete attributes. ','No hay nivel anterior con atributos completos. '):prior.progression.level!==s.progression.level-1?t('Nearest recorded lower level. ','Nivel inferior registrado más cercano. '):null,t('Shared scale: 0–','Escala común: 0–')+ceiling+' '+t('attribute points','puntos de atributo'))):h('p',null,t('Complete primary attributes not recorded.','Atributos principales incompletos.'));
  const profs=entries(s.skills?.Professions).concat(entries(s.skills?.['Secondary Skills']),entries(s.skills?.['Weapon Skills']));
  const resourceBars=h('section',{style:{margin:'1rem 0',display:'grid',gap:12}},h('h3',{style:{margin:0}},t('Vital resources','Recursos vitales')),...[['Health','Vida','#bd4b50'],['Mana','Maná','#487fca']].map(([key,esLabel,color])=>{const v=s.resources?.[key],b=med[key],historical=Math.max(1,...history.map(x=>x.resources?.[key]).filter(Number.isFinite),Number.isFinite(v)?v:0),scale=Math.max(historical,Number.isFinite(b)?b:0)*1.1;return h('div',{key},h('div',{style:{display:'flex',justifyContent:'space-between',gap:8,marginBottom:5}},h('strong',null,t(key,esLabel)),h('strong',null,textVal(v))),Number.isFinite(v)?h('div',{role:'img','aria-label':t(key,esLabel)+': '+v+(Number.isFinite(b)?'; '+t('peer median','mediana de comparables')+': '+b:''),style:{height:20,borderRadius:4,background:'var(--rule)',position:'relative'}},h('div',{style:{height:'100%',width:100*v/scale+'%',background:color,borderRadius:4}}),Number.isFinite(b)?h('span',{title:t('Peer median: ','Mediana: ')+b,style:{position:'absolute',left:100*b/scale+'%',top:-3,bottom:-3,width:3,background:'#e5c77a',boxShadow:'0 0 0 1px #222'}}):null):null,h('small',{className:'sub'},Number.isFinite(b)?t('Median: ','Mediana: ')+b+' · '+deltaText(v,b):t('Recorded maximum: ','Máximo registrado: ')+historical));}),h('p',{className:'sub',style:{margin:0}},t('Recorded capacity; gold marker = peer median when available. Not live health or mana remaining.','Capacidad registrada; marcador dorado = mediana de comparables cuando existe. No representa vida o maná restante en tiempo real.')));
  const xp=metrics.XP[2](s);
@@ -65,16 +71,35 @@ function App({id,snapshot,history,icons,benchmarks}){
  const skillBars=(rows)=>h('div',{style:{display:'grid',gap:10}},...rows.map(([name,v])=>h('div',{key:name},h('div',{style:{display:'flex',justifyContent:'space-between',gap:8}},h('span',null,name),h('strong',null,v.skill+'/'+v.max)),h(U.Progress,{percent:v.max?Math.min(100,100*v.skill/v.max):0,showInfo:false,strokeColor:'var(--gold)',size:'small'}))));
  const primarySkills=entries(s.skills?.Professions);
  const secondary=entries(s.skills?.['Secondary Skills']).concat(entries(s.skills?.['Weapon Skills']));
+
+ const financial=(()=>{
+ const balance=s.progression?.goldCopper;
+ if(!Number.isFinite(balance))return null;
+ const records=history.slice(0,selected+1).filter(x=>Number.isFinite(x.progression?.goldCopper));
+ const amounts=records.map(x=>x.progression.goldCopper);
+ const previous=amounts.length>1?amounts[amounts.length-2]:null;
+ const change=previous===null?null:balance-previous;
+ const goal=[1,5,10,25,50,100,250,500,1000].map(x=>x*10000).find(x=>x>balance);
+ const high=Math.max(balance,...amounts),ceiling=Math.max(10000,Math.ceil(high/10000)*10000);
+ const px=i=>46+324*i/Math.max(1,records.length-1),py=v=>142-116*v/ceiling;
+ const plot=records.length>1?h('svg',{viewBox:'0 0 390 176',role:'img','aria-label':t('Recorded gold balance over time','Saldo de oro registrado a lo largo del tiempo'),style:{width:'100%',height:'auto',display:'block',maxWidth:640,margin:'8px auto'}},
+ ...[0,.5,1].map(q=>h('g',{key:q},h('line',{x1:46,x2:370,y1:py(ceiling*q),y2:py(ceiling*q),stroke:'currentColor',strokeOpacity:.16}),h('text',{x:40,y:py(ceiling*q)+4,textAnchor:'end',fontSize:10,fill:'currentColor'},(ceiling*q/10000)+'g'))),
+ h('polyline',{points:amounts.map((v,i)=>px(i)+','+py(v)).join(' '),fill:'none',stroke:'var(--gold)',strokeWidth:2.5,strokeLinejoin:'round'}),
+ ...records.map((x,i)=>h('circle',{key:i,cx:px(i),cy:py(amounts[i]),r:3,fill:'var(--gold)'},h('title',null,date(x)+' · '+coin(amounts[i])))),
+ ...[0,records.length-1].map(i=>h('text',{key:i,x:px(i),y:160,textAnchor:i===0?'start':'end',fontSize:10,fill:'currentColor'},t('Lv. ','Nv. ')+records[i].progression.level))):null;
+ return h('section',{style:{border:'1px solid var(--rule)',borderRadius:6,padding:14,margin:'16px 0'}},h('h3',{style:{margin:'0 0 8px'}},t('Financial Progress','Progreso económico')),h('strong',{style:{fontSize:'1.6rem',color:'var(--gold)'}},coin(balance)),change===null?null:h('p',{className:'sub',style:{margin:'4px 0'}},(change>0?'+':change<0?'−':'')+coin(Math.abs(change))+(previous>0?' ('+(change>0?'+':'')+(100*change/previous).toFixed(1)+'%)':'')+' · '+t('Since previous recorded balance','Desde el saldo anterior')),plot,h('p',{className:'sub'},t('Recorded peak: ','Máximo registrado: ')+coin(high)),goal?h(R.Fragment,null,h('div',{style:{display:'flex',justifyContent:'space-between',gap:8}},h('span',null,t('Next milestone','Siguiente meta')+' · '+goal/10000+'g'),h('strong',null,(100*balance/goal).toFixed(1)+'%')),h(U.Progress,{percent:Math.max(0,Math.min(100,100*balance/goal)),showInfo:false,strokeColor:'var(--gold)',size:'small'})):null,h('small',{className:'sub'},t('Recorded balances, not net profit.','Saldos registrados, no beneficio neto.')));
+ })();
  const overview=h(R.Fragment,null,
- h('p',{className:'sub'},date(s)+' · '+(s.source?.partial?t('Partial screenshot','Captura parcial'):t('Exporter snapshot · stats with buffs','Exportación · estadísticas con buffs'))),
+ h('p',{className:'sub'},date(s)+' · '+(s.source?.partial?t('Partial screenshot','Captura parcial'):s.source?.buffed===false?t('Exporter snapshot · no buffs','Exportación · sin buffs'):t('Exporter snapshot · buffs possible','Exportación · posibles buffs'))),
  h('div',{style:{border:'1px solid var(--rule)',borderRadius:6,padding:'14px',margin:'12px 0'}},
  h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8,flexWrap:'wrap'}},h('strong',{style:{fontSize:'1.6rem'}},t('Level ','Nivel ')+s.progression.level),h('span',{className:'sub'},Number.isFinite(xp)?xp.toFixed(1)+'% XP':'—')),
  Number.isFinite(xp)?h(R.Fragment,null,h(U.Progress,{percent:Math.max(0,Math.min(100,xp)),showInfo:false,strokeColor:'var(--gold)'}),h('small',{className:'sub'},s.progression.xp.toLocaleString()+' / '+s.progression.xpRequired.toLocaleString()+' XP')):null,
  h('p',{style:{margin:'10px 0 0'}},[s.location?.subzone,s.location?.zone].filter(Boolean).join(' · ')||t('Location not recorded','Ubicación sin registrar'))),
- grid(visualCard(t('Gold','Oro'),h('span',{style:{color:'var(--gold)'}},coin(s.progression.goldCopper))),visualCard(t('Armor','Armadura'),textVal(s.resources?.Armor)),visualCard(t('Talent points','Puntos de talento'),s.talents?String(s.talents.reduce((a,b)=>a+b.points,0)):'—',s.talents?.filter(x=>x.points>0).map(x=>x.tree+' '+x.points).join(' · '))),
+ grid(visualCard(t('Armor','Armadura'),textVal(s.resources?.Armor)),visualCard(t('Talent points','Puntos de talento'),s.talents?String(s.talents.reduce((a,b)=>a+b.points,0)):'—',s.talents?.filter(x=>x.points>0).map(x=>x.tree+' '+x.points).join(' · '))),
  resourceBars,
+ financial,
  h('h3',null,t('Combat','Combate')),
- grid(visualCard(t('Ranged DPS','DPS a distancia'),textVal(s.combat?.rangedDps)),visualCard(t('Spell crit','Crítico mágico'),s.combat?.spellCrit==null?'—':s.combat.spellCrit+'%'),visualCard(t('Mana regen','Regeneración de maná'),textVal(s.combat?.mp5Out),t('MP5 outside casting','MP5 fuera de casteo'))),
+ grid(visualCard(t('Spell Damage','Daño mágico'),textVal(s.combat?.spellDamage)),visualCard(t('Ranged DPS','DPS a distancia'),textVal(s.combat?.rangedDps)),visualCard(t('Spell crit','Crítico mágico'),s.combat?.spellCrit==null?'—':s.combat.spellCrit+'%'),visualCard(t('Mana regen','Regeneración de maná'),textVal(s.combat?.mp5Out),t('MP5 outside casting','MP5 fuera de casteo'))),
  primarySkills.length?h('section',null,h('h3',null,t('Professions','Profesiones')),skillBars(primarySkills)):null,
  secondary.length?h('details',{style:{margin:'14px 0'}},h('summary',null,t('Other skills','Otras habilidades')),skillBars(secondary)):null);
  const gear=s.equipment?table([t('Slot','Ranura'),t('Item','Objeto'),t('Details','Detalles')],entries(s.equipment).map(([slot,v])=>[slot,v?h('span',{style:{display:'inline-flex',alignItems:'center',gap:6}},window.WoWIcon?h(window.WoWIcon,{iconName:icons.items?.[v.itemId]?.[0],quality:icons.items?.[v.itemId]?.[1],size:24}):null,v.name):'—',v?'ilvl '+v.itemLevel+' · '+v.quality+' · '+v.tooltip.join(' · '):'—'])):h('p',null,t('Equipment not recorded','Equipo sin registrar'));
