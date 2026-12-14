@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "characterId": "luna",
+  "capturedAt": "2026-12-13T18:03:00-06:00",
+  "source": {
+    "type": "exporter",
+    "version": "1.3.0",
+    "client": "1.60.1",
+    "interface": 16001,
+    "buffed": false
+  },
+  "identity": {
+    "gameName": "Luna",
+    "race": "High Order Skyborne",
+    "class": "Mage",
+    "market": "alliance"
+  },
+  "progression": {
+    "level": 17,
+    "xp": 15249,
+    "xpRequired": 17700,
+    "restedXp": 4,
+    "goldCopper": 36462
+  },
+  "location": {
+    "zone": "Ironforge",
+    "subzone": null
+  },
+  "attributes": {
+    "Strength": 19,
+    "Agility": 27,
+    "Stamina": 32,
+    "Intellect": 57,
+    "Spirit": 51
+  },
+  "resources": {
+    "Health": 422,
+    "Mana": 880,
+    "Armor": 185
+  },
+  "combat": {
+    "spellDamage": 23,
+    "haste": 2,
+    "rangedDps": 22.3,
+    "spellCrit": 4.22,
+    "mp5Out": 63.13,
+    "mp5Casting": 0.01
+  },
+  "talents": [
+    {
+      "tree": "Arcane",
+      "points": 8,
+      "nodes": [
+        {
+          "name": "Wand Specialization",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
+          "name": "Improved Channeling",
+          "rank": 5,
+          "maxRank": 5
+        },
+        {
+          "name": "Arcane Concentration",
+          "rank": 1,
+          "maxRank": 5
+        }
+      ]
+    },
+    {
+      "tree": "Fire",
+      "points": 0,
+      "nodes": []
+    },
+    {
+      "tree": "Frost",
+      "points": 0,
+      "nodes": []
+    }
+  ],
+  "unspentTalentPoints": 0,
+  "equipment": {
+    "Head": null,
+    "Neck": {
+      "name": "Ephemeral Choker",
+      "itemLevel": 18,
+      "quality": "Rare",
+      "itemId": 270227,
+      "tooltip": [
+        "Neck | +5 Spirit | Requires Level 13"
+      ]
+    },
+    "Shoulder": null,
+    "Back": {
+      "name": "Forest Oracle's Cloak",
+      "itemLevel": 11,
+      "quality": "Uncommon",
+      "itemId": 281250,
+      "tooltip": [
+        "Back | 10 Armor | +1 Stamina"
+      ]
+    },
+    "Chest": {
+      "name": "Robes of the Disgraced Thane",
+      "itemLevel": 18,
+      "quality": "Rare",
+      "itemId": 270261,
+      "enchantId": 24,
+      "tooltip": [
+        "Chest / Cloth | 35 Armor | +4 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 8. | Enchanted: Intellect +2 | Requires Level 13"
+      ]
+    },
+    "Wrist": {
+      "name": "Windsong Bangles",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 263336,
+      "enchantId": 41,
+      "tooltip": [
+        "Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2"
+      ]
+    },
+    "Hands": {
+      "name": "Buccaneer's Gloves of the Sorcerer",
+      "itemLevel": 20,
+      "quality": "Uncommon",
+      "itemId": 14168,
+      "tooltip": [
+        "Hands / Cloth | 21 Armor | +2 Stamina | +4 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 15"
+      ]
+    },
+    "Waist": {
+      "name": "Novice Arcanist's Sash",
+      "itemLevel": 15,
+      "quality": "Rare",
+      "itemId": 253885,
+      "tooltip": [
+        "Waist / Cloth | 17 Armor | +3 Stamina | +3 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 4. | Requires Level 10"
+      ]
+    },
+    "Legs": {
+      "name": "Shadowgale Pants",
+      "itemLevel": 11,
+      "quality": "Uncommon",
+      "itemId": 263307,
+      "tooltip": [
+        "Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2."
+      ]
+    },
+    "Feet": {
+      "name": "Empyrean Shoes",
+      "itemLevel": 15,
+      "quality": "Uncommon",
+      "itemId": 263406,
+      "tooltip": [
+        "Feet / Cloth | 19 Armor | +2 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2."
+      ]
+    },
+    "Finger 1": {
+      "name": "Ancient Heirloom",
+      "itemLevel": 1,
+      "quality": "Common",
+      "itemId": 264908,
+      "tooltip": [
+        "Finger | \"Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'.\""
+      ]
+    },
+    "Finger 2": null,
+    "Trinket 1": null,
+    "Trinket 2": null,
+    "Main hand": {
+      "name": "Ley Staff",
+      "itemLevel": 10,
+      "quality": "Uncommon",
+      "itemId": 9513,
+      "tooltip": [
+        "Two-Hand / Staff | 12 - 19 Damage / Speed 2.90 | (5.3 damage per second) | +1 Intellect | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Classes: Mage"
+      ]
+    },
+    "Off hand": null,
+    "Ranged / relic": {
+      "name": "Greater Magic Wand",
+      "itemLevel": 23,
+      "quality": "Uncommon",
+      "itemId": 11288,
+      "tooltip": [
+        "Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13"
+      ]
+    }
+  },
+  "skills": {
+    "Professions": {
+      "Enchanting": {
+        "skill": 77,
+        "max": 150
+      },
+      "Tailoring": {
+        "skill": 75,
+        "max": 150
+      }
+    },
+    "Secondary Skills": {
+      "Comprehension": {
+        "skill": 22,
+        "max": 85
+      },
+      "Fishing": {
+        "skill": 145,
+        "max": 150
+      }
+    },
+    "Weapon Skills": {
+      "Daggers": {
+        "skill": 1,
+        "max": 85
+      },
+      "Defense": {
+        "skill": 79,
+        "max": 85
+      },
+      "Staves": {
+        "skill": 56,
+        "max": 85
+      },
+      "Unarmed": {
+        "skill": 1,
+        "max": 85
+      },
+      "Wands": {
+        "skill": 84,
+        "max": 85
+      }
+    }
+  },
+  "sections": {
+    "CHARACTER": [
+      "Luna - level 17 High Order Skyborne Mage (Alliance)",
+      "XP: 15249 / 17700 (86%), rested 4",
+      "Gold: 3g 64s 62c",
+      "Zone: Ironforge"
+    ],
+    "TALENTS": [
+      "Points per tree: Arcane 8 / Fire 0 / Frost 0",
+      "Arcane (8 points): Wand Specialization 2/2, Improved Channeling 5/5, Arcane Concentration 1/5",
+      "Fire (0 points): (none)",
+      "Frost (0 points): (none)"
+    ],
+    "STATS (character sheet, with current buffs)": [
+      "Attributes: Strength 19, Agility 27, Stamina 32, Intellect 57, Spirit 51",
+      "Survival: Health 422, Mana 880, Armor 185",
+      "Melee: Attack power 9, Crit 4.15%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 13-20 @ 2.84s (6.1 dps)",
+      "Ranged: Attack power 0, Crit 5.27%, Damage 27-51 @ 1.77s (22.3 dps)",
+      "Spell: Spell damage 23, Healing 23, Spell crit 4.22%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 63.13 / 0.01",
+      "Defense: Defense 79, Dodge 5.07%, Parry 0%",
+      "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
+    ],
+    "EQUIPPED GEAR": [
+      "Head: (empty)",
+      "Neck: Ephemeral Choker [ilvl 18, Rare, item 270227]",
+      "    Neck | +5 Spirit | Requires Level 13",
+      "Shoulder: (empty)",
+      "Back: Forest Oracle's Cloak [ilvl 11, Uncommon, item 281250]",
+      "    Back | 10 Armor | +1 Stamina",
+      "Chest: Robes of the Disgraced Thane [ilvl 18, Rare, item 270261, enchant 24]",
+      "    Chest / Cloth | 35 Armor | +4 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 8. | Enchanted: Intellect +2 | Requires Level 13",
+      "Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336, enchant 41]",
+      "    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2",
+      "Hands: Buccaneer's Gloves of the Sorcerer [ilvl 20, Uncommon, item 14168]",
+      "    Hands / Cloth | 21 Armor | +2 Stamina | +4 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 15",
+      "Waist: Novice Arcanist's Sash [ilvl 15, Rare, item 253885]",
+      "    Waist / Cloth | 17 Armor | +3 Stamina | +3 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 4. | Requires Level 10",
+      "Legs: Shadowgale Pants [ilvl 11, Uncommon, item 263307]",
+      "    Legs / Cloth | 18 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 2.",
+      "Feet: Empyrean Shoes [ilvl 15, Uncommon, item 263406]",
+      "    Feet / Cloth | 19 Armor | +2 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2.",
+      "Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]",
+      "    Finger | \"Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'.\"",
+      "Finger 2: (empty)",
+      "Trinket 1: (empty)",
+      "Trinket 2: (empty)",
+      "Main hand: Ley Staff [ilvl 10, Uncommon, item 9513]",
+      "    Two-Hand / Staff | 12 - 19 Damage / Speed 2.90 | (5.3 damage per second) | +1 Intellect | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Classes: Mage",
+      "Off hand: (empty)",
+      "Ranged / relic: Greater Magic Wand [ilvl 23, Uncommon, item 11288]",
+      "    Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13"
+    ],
+    "SKILLS": [
+      "Professions: Enchanting 77/150, Tailoring 75/150",
+      "Secondary Skills: Comprehension 22/85, Fishing 145/150",
+      "Weapon Skills: Daggers 1/85, Defense 79/85, Staves 56/85, Unarmed 1/85, Wands 84/85 no buffs"
+    ]
+  }
+}
