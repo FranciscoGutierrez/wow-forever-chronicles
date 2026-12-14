@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "characterId": "luna",
-  "capturedAt": "2026-12-13T18:03:00-06:00",
+  "capturedAt": "2026-12-14T11:45:00-06:00",
   "source": {
     "type": "exporter",
     "version": "1.3.0",
     "client": "1.60.1",
     "interface": 16001,
-    "buffed": false
+    "buffed": true
   },
   "identity": {
     "gameName": "Luna",
@@ -16,40 +16,40 @@
     "market": "alliance"
   },
   "progression": {
-    "level": 17,
-    "xp": 15249,
-    "xpRequired": 17700,
-    "restedXp": 4,
-    "goldCopper": 36462
+    "level": 19,
+    "xp": 131,
+    "xpRequired": 21300,
+    "restedXp": null,
+    "goldCopper": 47959
   },
   "location": {
-    "zone": "Ironforge",
+    "zone": "Westfall",
     "subzone": null
   },
   "attributes": {
     "Strength": 19,
     "Agility": 27,
-    "Stamina": 32,
-    "Intellect": 57,
-    "Spirit": 51
+    "Stamina": 43,
+    "Intellect": 72,
+    "Spirit": 53
   },
   "resources": {
-    "Health": 422,
-    "Mana": 880,
-    "Armor": 185
+    "Health": 607,
+    "Mana": 1143,
+    "Armor": 300
   },
   "combat": {
-    "spellDamage": 23,
+    "spellDamage": 34,
     "haste": 2,
     "rangedDps": 22.3,
-    "spellCrit": 4.22,
-    "mp5Out": 63.13,
+    "spellCrit": 4.75,
+    "mp5Out": 64.38,
     "mp5Casting": 0.01
   },
   "talents": [
     {
       "tree": "Arcane",
-      "points": 8,
+      "points": 10,
       "nodes": [
         {
           "name": "Wand Specialization",
@@ -65,6 +65,11 @@
           "name": "Arcane Concentration",
           "rank": 1,
           "maxRank": 5
+        },
+        {
+          "name": "Missile Barrage",
+          "rank": 2,
+          "maxRank": 2
         }
       ]
     },
@@ -93,12 +98,12 @@
     },
     "Shoulder": null,
     "Back": {
-      "name": "Forest Oracle's Cloak",
-      "itemLevel": 11,
+      "name": "Woolen Cape",
+      "itemLevel": 16,
       "quality": "Uncommon",
-      "itemId": 281250,
+      "itemId": 2584,
       "tooltip": [
-        "Back | 10 Armor | +1 Stamina"
+        "Back | 15 Armor | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 11"
       ]
     },
     "Chest": {
@@ -116,9 +121,9 @@
       "itemLevel": 13,
       "quality": "Uncommon",
       "itemId": 263336,
-      "enchantId": 41,
+      "enchantId": 66,
       "tooltip": [
-        "Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2"
+        "Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +3"
       ]
     },
     "Hands": {
@@ -170,12 +175,12 @@
     "Trinket 1": null,
     "Trinket 2": null,
     "Main hand": {
-      "name": "Ley Staff",
-      "itemLevel": 10,
+      "name": "Medicine Staff of Magic",
+      "itemLevel": 19,
       "quality": "Uncommon",
-      "itemId": 9513,
+      "itemId": 4575,
       "tooltip": [
-        "Two-Hand / Staff | 12 - 19 Damage / Speed 2.90 | (5.3 damage per second) | +1 Intellect | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Classes: Mage"
+        "Two-Hand / Staff | 18 - 28 Damage / Speed 2.50 | (9.2 damage per second) | +6 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 12. | Requires Level 14"
       ]
     },
     "Off hand": null,
@@ -192,18 +197,18 @@
   "skills": {
     "Professions": {
       "Enchanting": {
-        "skill": 77,
+        "skill": 110,
         "max": 150
       },
       "Tailoring": {
-        "skill": 75,
+        "skill": 86,
         "max": 150
       }
     },
     "Secondary Skills": {
       "Comprehension": {
-        "skill": 22,
-        "max": 85
+        "skill": 29,
+        "max": 95
       },
       "Fishing": {
         "skill": 145,
@@ -213,46 +218,46 @@
     "Weapon Skills": {
       "Daggers": {
         "skill": 1,
-        "max": 85
+        "max": 95
       },
       "Defense": {
-        "skill": 79,
-        "max": 85
+        "skill": 86,
+        "max": 95
       },
       "Staves": {
-        "skill": 56,
-        "max": 85
+        "skill": 66,
+        "max": 95
       },
       "Unarmed": {
-        "skill": 1,
-        "max": 85
+        "skill": 4,
+        "max": 95
       },
       "Wands": {
-        "skill": 84,
-        "max": 85
+        "skill": 90,
+        "max": 95
       }
     }
   },
   "sections": {
     "CHARACTER": [
-      "Luna - level 17 High Order Skyborne Mage (Alliance)",
-      "XP: 15249 / 17700 (86%), rested 4",
-      "Gold: 3g 64s 62c",
-      "Zone: Ironforge"
+      "Luna - level 19 High Order Skyborne Mage (Alliance)",
+      "XP: 131 / 21300 (1%)",
+      "Gold: 4g 79s 59c",
+      "Zone: Westfall"
     ],
     "TALENTS": [
-      "Points per tree: Arcane 8 / Fire 0 / Frost 0",
-      "Arcane (8 points): Wand Specialization 2/2, Improved Channeling 5/5, Arcane Concentration 1/5",
+      "Points per tree: Arcane 10 / Fire 0 / Frost 0",
+      "Arcane (10 points): Wand Specialization 2/2, Improved Channeling 5/5, Arcane Concentration 1/5, Missile Barrage 2/2",
       "Fire (0 points): (none)",
       "Frost (0 points): (none)"
     ],
     "STATS (character sheet, with current buffs)": [
-      "Attributes: Strength 19, Agility 27, Stamina 32, Intellect 57, Spirit 51",
-      "Survival: Health 422, Mana 880, Armor 185",
-      "Melee: Attack power 9, Crit 4.15%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 13-20 @ 2.84s (6.1 dps)",
-      "Ranged: Attack power 0, Crit 5.27%, Damage 27-51 @ 1.77s (22.3 dps)",
-      "Spell: Spell damage 23, Healing 23, Spell crit 4.22%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 63.13 / 0.01",
-      "Defense: Defense 79, Dodge 5.07%, Parry 0%",
+      "Attributes: Strength 19, Agility 27, Stamina 43, Intellect 72, Spirit 53",
+      "Survival: Health 607, Mana 1143, Armor 300",
+      "Melee: Attack power 9, Crit 4.15%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 19-29 @ 2.45s (10.0 dps)",
+      "Ranged: Attack power 0, Crit 5.11%, Damage 27-51 @ 1.77s (22.3 dps)",
+      "Spell: Spell damage 34, Healing 34, Spell crit 4.75%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 64.38 / 0.01",
+      "Defense: Defense 86, Dodge 4.95%, Parry 0%",
       "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
     ],
     "EQUIPPED GEAR": [
@@ -260,12 +265,12 @@
       "Neck: Ephemeral Choker [ilvl 18, Rare, item 270227]",
       "    Neck | +5 Spirit | Requires Level 13",
       "Shoulder: (empty)",
-      "Back: Forest Oracle's Cloak [ilvl 11, Uncommon, item 281250]",
-      "    Back | 10 Armor | +1 Stamina",
+      "Back: Woolen Cape [ilvl 16, Uncommon, item 2584]",
+      "    Back | 15 Armor | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Requires Level 11",
       "Chest: Robes of the Disgraced Thane [ilvl 18, Rare, item 270261, enchant 24]",
       "    Chest / Cloth | 35 Armor | +4 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 8. | Enchanted: Intellect +2 | Requires Level 13",
-      "Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336, enchant 41]",
-      "    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +2",
+      "Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336, enchant 66]",
+      "    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Stamina +3",
       "Hands: Buccaneer's Gloves of the Sorcerer [ilvl 20, Uncommon, item 14168]",
       "    Hands / Cloth | 21 Armor | +2 Stamina | +4 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 15",
       "Waist: Novice Arcanist's Sash [ilvl 15, Rare, item 253885]",
@@ -279,16 +284,16 @@
       "Finger 2: (empty)",
       "Trinket 1: (empty)",
       "Trinket 2: (empty)",
-      "Main hand: Ley Staff [ilvl 10, Uncommon, item 9513]",
-      "    Two-Hand / Staff | 12 - 19 Damage / Speed 2.90 | (5.3 damage per second) | +1 Intellect | +1 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Classes: Mage",
+      "Main hand: Medicine Staff of Magic [ilvl 19, Uncommon, item 4575]",
+      "    Two-Hand / Staff | 18 - 28 Damage / Speed 2.50 | (9.2 damage per second) | +6 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 12. | Requires Level 14",
       "Off hand: (empty)",
       "Ranged / relic: Greater Magic Wand [ilvl 23, Uncommon, item 11288]",
       "    Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13"
     ],
     "SKILLS": [
-      "Professions: Enchanting 77/150, Tailoring 75/150",
-      "Secondary Skills: Comprehension 22/85, Fishing 145/150",
-      "Weapon Skills: Daggers 1/85, Defense 79/85, Staves 56/85, Unarmed 1/85, Wands 84/85 no buffs"
+      "Professions: Enchanting 110/150, Tailoring 86/150",
+      "Secondary Skills: Comprehension 29/95, Fishing 145/150",
+      "Weapon Skills: Daggers 1/95, Defense 86/95, Staves 66/95, Unarmed 4/95, Wands 90/95"
     ]
   }
 }
