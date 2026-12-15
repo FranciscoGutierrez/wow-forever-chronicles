@@ -1,0 +1,57 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-14 21:48, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Luna - level 20 High Order Skyborne Mage (Alliance)
+XP: 8267 / 23200 (36%), rested 120
+Gold: 5g 62s 33c
+Zone: Elwynn Forest
+
+== TALENTS ==
+Points per tree: Arcane 11 / Fire 0 / Frost 0
+Arcane (11 points): Wand Specialization 2/2, Improved Channeling 5/5, Arcane Concentration 1/5, Missile Barrage 2/2, Arcane Blast 1/1
+Fire (0 points): (none)
+Frost (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 21, Agility 28, Stamina 38, Intellect 68, Spirit 57
+Survival: Health 547, Mana 1111, Armor 319
+Melee: Attack power 11, Crit 4.02%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 36-53 @ 2.94s (15.3 dps)
+Ranged: Attack power 0, Crit 5.06%, Damage 27-51 @ 1.77s (22.3 dps)
+Spell: Holy damage 45, Fire damage 45, Nature damage 45, Frost damage 45, Shadow damage 45, Arcane damage 49, Healing 45, Spell crit 4.23%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 66.88 / 0.01
+Defense: Defense 89, Dodge 4.86%, Parry 0%
+Resistances: Fire 8, Nature 0, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: Ephemeral Choker [ilvl 18, Rare, item 270227]
+    Neck | +5 Spirit | Requires Level 13
+Shoulder: (empty)
+Back: Buccaneer's Cape of Arcane Wrath [ilvl 19, Uncommon, item 14167, enchant 783]
+    Back | 16 Armor | Equip: Increases damage done by Arcane spells and effects by up to 4. | Enchanted: Armor +10 | Requires Level 14
+Chest: Robes of the Disgraced Thane [ilvl 18, Rare, item 270261, enchant 24]
+    Chest / Cloth | 35 Armor | +4 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 8. | Enchanted: Intellect +2 | Requires Level 13
+Wrist: Windsong Bangles [ilvl 13, Uncommon, item 263336, enchant 243]
+    Wrist / Cloth | 11 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 1. | Enchanted: Spirit +3
+Hands: Buccaneer's Gloves of the Sorcerer [ilvl 20, Uncommon, item 14168]
+    Hands / Cloth | 21 Armor | +2 Stamina | +4 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 15
+Waist: Novice Arcanist's Sash [ilvl 15, Rare, item 253885]
+    Waist / Cloth | 17 Armor | +3 Stamina | +3 Intellect | Equip: Increases damage and healing done by magical spells and effects by up to 4. | Requires Level 10
+Legs: Leggings of the People's Militia [ilvl 15, Uncommon, item 12295]
+    Legs / Cloth | 24 Armor | +2 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 2.
+Feet: Empyrean Shoes [ilvl 15, Uncommon, item 263406]
+    Feet / Cloth | 19 Armor | +2 Spirit | Equip: Increases damage and healing done by magical spells and effects by up to 2.
+Finger 1: Ancient Heirloom [ilvl 1, Common, item 264908]
+    Finger | "Deep dents and scratches mar the dull surface of the intricate Kaldorei patterns. Faded but legible script on the inside of the band reads 'With love always, KG'."
+Finger 2: (empty)
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Emberstone Staff [ilvl 22, Rare, item 5201]
+    Two-Hand / Staff | 34 - 51 Damage / Speed 3.00 | (14.2 damage per second) | +8 Stamina | +8 Fire Resistance | Equip: Increases damage and healing done by magical spells and effects by up to 24. | Requires Level 17
+Off hand: (empty)
+Ranged / relic: Greater Magic Wand [ilvl 23, Uncommon, item 11288]
+    Ranged / Wand | 22 - 41 Arcane Damage / Speed 1.80 | (17.5 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 13
+
+== SKILLS ==
+Professions: Enchanting 120/150, Tailoring 86/150
+Secondary Skills: Comprehension 29/100, Fishing 145/150
+Weapon Skills: Daggers 1/100, Defense 89/100, Staves 68/100, Unarmed 4/100, Wands 94/100>
