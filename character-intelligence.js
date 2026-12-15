@@ -99,7 +99,7 @@ function App({id,snapshot,history,icons,benchmarks}){
  resourceBars,
  financial,
  h('h3',null,t('Combat','Combate')),
- grid(visualCard(t('Spell Damage','Daño mágico'),textVal(s.combat?.spellDamage)),visualCard(t('Ranged DPS','DPS a distancia'),textVal(s.combat?.rangedDps)),visualCard(t('Spell crit','Crítico mágico'),s.combat?.spellCrit==null?'—':s.combat.spellCrit+'%'),visualCard(t('Mana regen','Regeneración de maná'),textVal(s.combat?.mp5Out),t('MP5 outside casting','MP5 fuera de casteo'))),
+ grid(visualCard(t('Spell Damage','Daño mágico'),textVal(s.combat?.spellDamage),s.combat?.schoolDamage?Object.entries(s.combat.schoolDamage).filter(([,v])=>v!==s.combat.spellDamage).map(([k,v])=>k+' '+v).join(' · '):undefined),visualCard(t('Ranged DPS','DPS a distancia'),textVal(s.combat?.rangedDps)),visualCard(t('Spell crit','Crítico mágico'),s.combat?.spellCrit==null?'—':s.combat.spellCrit+'%'),visualCard(t('Mana regen','Regeneración de maná'),textVal(s.combat?.mp5Out),t('MP5 outside casting','MP5 fuera de casteo'))),
  primarySkills.length?h('section',null,h('h3',null,t('Professions','Profesiones')),skillBars(primarySkills)):null,
  secondary.length?h('details',{style:{margin:'14px 0'}},h('summary',null,t('Other skills','Otras habilidades')),skillBars(secondary)):null);
  const gear=s.equipment?table([t('Slot','Ranura'),t('Item','Objeto'),t('Details','Detalles')],entries(s.equipment).map(([slot,v])=>[slot,v?h('span',{style:{display:'inline-flex',alignItems:'center',gap:6}},window.WoWIcon?h(window.WoWIcon,{iconName:icons.items?.[v.itemId]?.[0],quality:icons.items?.[v.itemId]?.[1],size:24}):null,v.name):'—',v?'ilvl '+v.itemLevel+' · '+v.quality+' · '+v.tooltip.join(' · '):'—'])):h('p',null,t('Equipment not recorded','Equipo sin registrar'));
