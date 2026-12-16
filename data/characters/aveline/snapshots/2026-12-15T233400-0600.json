@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "characterId": "aveline",
+  "capturedAt": "2026-12-15T23:34:00-06:00",
+  "source": {
+    "type": "exporter",
+    "version": "1.3.0",
+    "client": "1.60.1",
+    "interface": 16001,
+    "buffed": true
+  },
+  "identity": {
+    "gameName": "Aveline",
+    "race": "Human",
+    "class": "Warrior",
+    "market": "alliance"
+  },
+  "progression": {
+    "level": 25,
+    "xp": 31667,
+    "xpRequired": 34000,
+    "restedXp": 51000,
+    "goldCopper": 153167
+  },
+  "location": {
+    "zone": "Stormwind City",
+    "subzone": "Trade District"
+  },
+  "attributes": {
+    "Strength": 97,
+    "Agility": 47,
+    "Stamina": 85,
+    "Intellect": 30,
+    "Spirit": 52
+  },
+  "resources": {
+    "Health": 1569,
+    "Rage": 100,
+    "Armor": 1759
+  },
+  "combat": {
+    "spellDamage": 87,
+    "haste": 15,
+    "rangedDps": 32,
+    "spellCrit": 11,
+    "mp5Out": null,
+    "mp5Casting": null
+  },
+  "talents": [
+    {
+      "tree": "Arms",
+      "points": 0,
+      "nodes": []
+    },
+    {
+      "tree": "Fury",
+      "points": 0,
+      "nodes": []
+    },
+    {
+      "tree": "Protection",
+      "points": 16,
+      "nodes": [
+        {
+          "name": "Shield Specialization",
+          "rank": 5,
+          "maxRank": 5
+        },
+        {
+          "name": "Anticipation",
+          "rank": 2,
+          "maxRank": 5
+        },
+        {
+          "name": "Improved Revenge",
+          "rank": 3,
+          "maxRank": 3
+        },
+        {
+          "name": "Improved Thunder Clap",
+          "rank": 3,
+          "maxRank": 3
+        },
+        {
+          "name": "Master of Defense",
+          "rank": 2,
+          "maxRank": 2
+        },
+        {
+          "name": "Vanguard",
+          "rank": 1,
+          "maxRank": 1
+        }
+      ]
+    }
+  ],
+  "unspentTalentPoints": 0,
+  "equipment": {
+    "Head": null,
+    "Neck": {
+      "name": "Ephemeral Choker",
+      "itemLevel": 18,
+      "quality": "Rare",
+      "itemId": 270227,
+      "tooltip": [
+        "Neck | +5 Spirit | Requires Level 13"
+      ]
+    },
+    "Shoulder": {
+      "name": "Rough Bronze Shoulders",
+      "itemLevel": 22,
+      "quality": "Uncommon",
+      "itemId": 3480,
+      "tooltip": [
+        "Shoulder / Mail | 130 Armor | +3 Strength | +4 Stamina | Requires Level 17"
+      ]
+    },
+    "Back": {
+      "name": "Lambent Scale Cloak",
+      "itemLevel": 24,
+      "quality": "Uncommon",
+      "itemId": 4706,
+      "tooltip": [
+        "Back | 19 Armor | +4 Strength | +2 Spirit | Requires Level 19"
+      ]
+    },
+    "Chest": {
+      "name": "Golemguard Chest",
+      "itemLevel": 18,
+      "quality": "Rare",
+      "itemId": 271098,
+      "enchantId": 8481,
+      "tooltip": [
+        "Chest / Mail | 178 Armor | +6 Stamina | +60 Armor | Enchanted: Stamina +2 and Armor +16 | Requires Level 13"
+      ]
+    },
+    "Wrist": {
+      "name": "Cryptwalker Bracers",
+      "itemLevel": 17,
+      "quality": "Uncommon",
+      "itemId": 280095,
+      "tooltip": [
+        "Wrist / Mail | 69 Armor | +2 Strength | +2 Spirit"
+      ]
+    },
+    "Hands": {
+      "name": "Ogre Grips",
+      "itemLevel": 30,
+      "quality": "Rare",
+      "itemId": 273810,
+      "tooltip": [
+        "Hands / Mail | 136 Armor | +4 Strength | +10 Stamina | Requires Level 25"
+      ]
+    },
+    "Waist": {
+      "name": "Raider's Belt of the Owl",
+      "itemLevel": 18,
+      "quality": "Uncommon",
+      "itemId": 9788,
+      "tooltip": [
+        "Waist / Mail | 91 Armor | +3 Intellect | +3 Spirit | Requires Level 13"
+      ]
+    },
+    "Legs": {
+      "name": "Chausses of Westfall",
+      "itemLevel": 24,
+      "quality": "Rare",
+      "itemId": 6087,
+      "tooltip": [
+        "Legs / Mail | 173 Armor | +11 Strength | +5 Stamina"
+      ]
+    },
+    "Feet": {
+      "name": "Alacritous Treads",
+      "itemLevel": 28,
+      "quality": "Uncommon",
+      "itemId": 277234,
+      "tooltip": [
+        "Feet / Mail | 132 Armor | +5 Strength | +5 Agility"
+      ]
+    },
+    "Finger 1": {
+      "name": "Ring of Iron Will",
+      "itemLevel": 25,
+      "quality": "Uncommon",
+      "itemId": 1319,
+      "tooltip": [
+        "Finger | +4 Stamina | +2 Spirit"
+      ]
+    },
+    "Finger 2": {
+      "name": "Seal of Wrynn",
+      "itemLevel": 31,
+      "quality": "Rare",
+      "itemId": 2933,
+      "tooltip": [
+        "Unique-Equipped | Finger | +3 Strength | +3 Agility | +4 Stamina | +4 Intellect | +3 Spirit"
+      ]
+    },
+    "Trinket 1": null,
+    "Trinket 2": null,
+    "Main hand": {
+      "name": "Smite's Reaver",
+      "itemLevel": 21,
+      "quality": "Rare",
+      "itemId": 5196,
+      "tooltip": [
+        "One-Hand / Axe | 18 - 35 Damage / Speed 1.90 | (13.9 damage per second) | +3 Strength | +3 Spirit | Requires Level 17"
+      ]
+    },
+    "Off hand": {
+      "name": "Repurposed Rack",
+      "itemLevel": 30,
+      "quality": "Rare",
+      "itemId": 273811,
+      "tooltip": [
+        "Off Hand / Shield | 661 Armor | 14 Block | +6 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 7. | Requires Level 25"
+      ]
+    },
+    "Ranged / relic": {
+      "name": "Dwarven Fishing Pole",
+      "itemLevel": 19,
+      "quality": "Uncommon",
+      "itemId": 3567,
+      "tooltip": [
+        "Ranged / Gun | 9 - 19 Damage / Speed 1.90 | (7.4 damage per second) | +2 Strength | \"Dwarves aren't known for their subtlety.\""
+      ]
+    }
+  },
+  "skills": {
+    "Professions": {
+      "Mining": {
+        "skill": 91,
+        "max": 150
+      },
+      "Skinning": {
+        "skill": 137,
+        "max": 150
+      }
+    },
+    "Secondary Skills": {
+      "Cooking": {
+        "skill": 116,
+        "max": 150
+      },
+      "Fishing": {
+        "skill": 51,
+        "max": 150
+      }
+    },
+    "Weapon Skills": {
+      "Axes": {
+        "skill": 124,
+        "max": 125
+      },
+      "Crossbows": {
+        "skill": 77,
+        "max": 125
+      },
+      "Defense": {
+        "skill": 124,
+        "max": 125
+      },
+      "Guns": {
+        "skill": 101,
+        "max": 125
+      },
+      "Maces": {
+        "skill": 114,
+        "max": 125
+      },
+      "Swords": {
+        "skill": 85,
+        "max": 125
+      },
+      "Unarmed": {
+        "skill": 96,
+        "max": 125
+      }
+    }
+  },
+  "sections": {
+    "CHARACTER": [
+      "Aveline - level 25 Human Warrior (Alliance)",
+      "XP: 31667 / 34000 (93%), rested 51000",
+      "Guild: Ravenshade Order",
+      "Gold: 15g 31s 67c",
+      "Zone: Stormwind City - Trade District"
+    ],
+    "TALENTS": [
+      "Points per tree: Arms 0 / Fury 0 / Protection 16",
+      "Arms (0 points): (none)",
+      "Fury (0 points): (none)",
+      "Protection (16 points): Shield Specialization 5/5, Anticipation 2/5, Improved Revenge 3/3, Improved Thunder Clap 3/3, Master of Defense 2/2, Vanguard 1/1"
+    ],
+    "STATS (character sheet, with current buffs)": [
+      "Attributes: Strength 97, Agility 47, Stamina 85, Intellect 30, Spirit 52",
+      "Survival: Health 1569, Rage 100, Armor 1759",
+      "Melee: Attack power 389, Crit 16.18%, Hit from gear/talents 0%, Haste 15%, Expertise 0, Main hand 70-87 @ 1.65s (48.0 dps)",
+      "Ranged: Attack power 239, Crit 15.26%, Damage 47-58 @ 1.65s (32.0 dps)",
+      "Spell: Spell damage 87, Healing 87, Spell crit 11%, Spell hit from gear/talents 0%",
+      "Defense: Defense 132, Dodge 5.5%, Parry 5.28%, Block 10.28%",
+      "Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0"
+    ],
+    "EQUIPPED GEAR": [
+      "Head: (empty)",
+      "Neck: Ephemeral Choker [ilvl 18, Rare, item 270227]",
+      "    Neck | +5 Spirit | Requires Level 13",
+      "Shoulder: Rough Bronze Shoulders [ilvl 22, Uncommon, item 3480]",
+      "    Shoulder / Mail | 130 Armor | +3 Strength | +4 Stamina | Requires Level 17",
+      "Back: Lambent Scale Cloak [ilvl 24, Uncommon, item 4706]",
+      "    Back | 19 Armor | +4 Strength | +2 Spirit | Requires Level 19",
+      "Chest: Golemguard Chest [ilvl 18, Rare, item 271098, enchant 8481]",
+      "    Chest / Mail | 178 Armor | +6 Stamina | +60 Armor | Enchanted: Stamina +2 and Armor +16 | Requires Level 13",
+      "Wrist: Cryptwalker Bracers [ilvl 17, Uncommon, item 280095]",
+      "    Wrist / Mail | 69 Armor | +2 Strength | +2 Spirit",
+      "Hands: Ogre Grips [ilvl 30, Rare, item 273810]",
+      "    Hands / Mail | 136 Armor | +4 Strength | +10 Stamina | Requires Level 25",
+      "Waist: Raider's Belt of the Owl [ilvl 18, Uncommon, item 9788]",
+      "    Waist / Mail | 91 Armor | +3 Intellect | +3 Spirit | Requires Level 13",
+      "Legs: Chausses of Westfall [ilvl 24, Rare, item 6087]",
+      "    Legs / Mail | 173 Armor | +11 Strength | +5 Stamina",
+      "Feet: Alacritous Treads [ilvl 28, Uncommon, item 277234]",
+      "    Feet / Mail | 132 Armor | +5 Strength | +5 Agility",
+      "Finger 1: Ring of Iron Will [ilvl 25, Uncommon, item 1319]",
+      "    Finger | +4 Stamina | +2 Spirit",
+      "Finger 2: Seal of Wrynn [ilvl 31, Rare, item 2933]",
+      "    Unique-Equipped | Finger | +3 Strength | +3 Agility | +4 Stamina | +4 Intellect | +3 Spirit",
+      "Trinket 1: (empty)",
+      "Trinket 2: (empty)",
+      "Main hand: Smite's Reaver [ilvl 21, Rare, item 5196]",
+      "    One-Hand / Axe | 18 - 35 Damage / Speed 1.90 | (13.9 damage per second) | +3 Strength | +3 Spirit | Requires Level 17",
+      "Off hand: Repurposed Rack [ilvl 30, Rare, item 273811]",
+      "    Off Hand / Shield | 661 Armor | 14 Block | +6 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 7. | Requires Level 25",
+      "Ranged / relic: Dwarven Fishing Pole [ilvl 19, Uncommon, item 3567]",
+      "    Ranged / Gun | 9 - 19 Damage / Speed 1.90 | (7.4 damage per second) | +2 Strength | \"Dwarves aren't known for their subtlety.\""
+    ],
+    "SKILLS": [
+      "Professions: Mining 91/150, Skinning 137/150",
+      "Secondary Skills: Cooking 116/150, Fishing 51/150",
+      "Weapon Skills: Axes 124/125, Crossbows 77/125, Defense 124/125, Guns 101/125, Maces 114/125, Swords 85/125, Unarmed 96/125"
+    ]
+  }
+}
