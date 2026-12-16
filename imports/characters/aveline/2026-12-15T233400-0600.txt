@@ -1,0 +1,61 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-15 23:34, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Aveline - level 25 Human Warrior (Alliance)
+XP: 31667 / 34000 (93%), rested 51000
+Guild: Ravenshade Order
+Gold: 15g 31s 67c
+Zone: Stormwind City - Trade District
+
+== TALENTS ==
+Points per tree: Arms 0 / Fury 0 / Protection 16
+Arms (0 points): (none)
+Fury (0 points): (none)
+Protection (16 points): Shield Specialization 5/5, Anticipation 2/5, Improved Revenge 3/3, Improved Thunder Clap 3/3, Master of Defense 2/2, Vanguard 1/1
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 97, Agility 47, Stamina 85, Intellect 30, Spirit 52
+Survival: Health 1569, Rage 100, Armor 1759
+Melee: Attack power 389, Crit 16.18%, Hit from gear/talents 0%, Haste 15%, Expertise 0, Main hand 70-87 @ 1.65s (48.0 dps)
+Ranged: Attack power 239, Crit 15.26%, Damage 47-58 @ 1.65s (32.0 dps)
+Spell: Spell damage 87, Healing 87, Spell crit 11%, Spell hit from gear/talents 0%
+Defense: Defense 132, Dodge 5.5%, Parry 5.28%, Block 10.28%
+Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: Ephemeral Choker [ilvl 18, Rare, item 270227]
+    Neck | +5 Spirit | Requires Level 13
+Shoulder: Rough Bronze Shoulders [ilvl 22, Uncommon, item 3480]
+    Shoulder / Mail | 130 Armor | +3 Strength | +4 Stamina | Requires Level 17
+Back: Lambent Scale Cloak [ilvl 24, Uncommon, item 4706]
+    Back | 19 Armor | +4 Strength | +2 Spirit | Requires Level 19
+Chest: Golemguard Chest [ilvl 18, Rare, item 271098, enchant 8481]
+    Chest / Mail | 178 Armor | +6 Stamina | +60 Armor | Enchanted: Stamina +2 and Armor +16 | Requires Level 13
+Wrist: Cryptwalker Bracers [ilvl 17, Uncommon, item 280095]
+    Wrist / Mail | 69 Armor | +2 Strength | +2 Spirit
+Hands: Ogre Grips [ilvl 30, Rare, item 273810]
+    Hands / Mail | 136 Armor | +4 Strength | +10 Stamina | Requires Level 25
+Waist: Raider's Belt of the Owl [ilvl 18, Uncommon, item 9788]
+    Waist / Mail | 91 Armor | +3 Intellect | +3 Spirit | Requires Level 13
+Legs: Chausses of Westfall [ilvl 24, Rare, item 6087]
+    Legs / Mail | 173 Armor | +11 Strength | +5 Stamina
+Feet: Alacritous Treads [ilvl 28, Uncommon, item 277234]
+    Feet / Mail | 132 Armor | +5 Strength | +5 Agility
+Finger 1: Ring of Iron Will [ilvl 25, Uncommon, item 1319]
+    Finger | +4 Stamina | +2 Spirit
+Finger 2: Seal of Wrynn [ilvl 31, Rare, item 2933]
+    Unique-Equipped | Finger | +3 Strength | +3 Agility | +4 Stamina | +4 Intellect | +3 Spirit
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Smite's Reaver [ilvl 21, Rare, item 5196]
+    One-Hand / Axe | 18 - 35 Damage / Speed 1.90 | (13.9 damage per second) | +3 Strength | +3 Spirit | Requires Level 17
+Off hand: Repurposed Rack [ilvl 30, Rare, item 273811]
+    Off Hand / Shield | 661 Armor | 14 Block | +6 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 7. | Requires Level 25
+Ranged / relic: Dwarven Fishing Pole [ilvl 19, Uncommon, item 3567]
+    Ranged / Gun | 9 - 19 Damage / Speed 1.90 | (7.4 damage per second) | +2 Strength | "Dwarves aren't known for their subtlety."
+
+== SKILLS ==
+Professions: Mining 91/150, Skinning 137/150
+Secondary Skills: Cooking 116/150, Fishing 51/150
+Weapon Skills: Axes 124/125, Crossbows 77/125, Defense 124/125, Guns 101/125, Maces 114/125, Swords 85/125, Unarmed 96/125
