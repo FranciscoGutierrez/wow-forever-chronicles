@@ -442,5 +442,188 @@
       "#luna"
     ],
     "source": "Published character chronicle and player confirmation, 2026-12-12"
+  },
+  {
+    "id": "aurora-thendal",
+    "locationId": "zephras-isle",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-15",
+    "level": 1,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "The first spark",
+      "es": "La primera chispa"
+    },
+    "summary": {
+      "en": "Begins her journey in Thendal Village, as a Windshaper Skyborne in the Horde.",
+      "es": "Comienza su viaje en Thendal Village como Windshaper Skyborne de la Horda."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#journal",
+      "#the-first-spark"
+    ],
+    "source": "Aurora character export / player conversation"
+  },
+  {
+    "id": "aurora-shendar",
+    "locationId": "zephras-isle",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-16",
+    "level": 8,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "The staff and the storm",
+      "es": "El bastón y la tormenta"
+    },
+    "summary": {
+      "en": "Reaches Shen'dar Highlands with a quarterstaff and starts Herbalism and Alchemy.",
+      "es": "Llega a Shen'dar Highlands con bastón e inicia Herboristería y Alquimia."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#journal",
+      "#the-first-spark"
+    ],
+    "source": "Aurora character export / player conversation"
+  },
+  {
+    "id": "aurora-valanaar10",
+    "locationId": "zephras-isle",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-16",
+    "level": 10,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "First talent",
+      "es": "Primer talento"
+    },
+    "summary": {
+      "en": "Convection 1/5 in Valanaar; obtains a Sturdy Quarterstaff of Healing.",
+      "es": "Convection 1/5 en Valanaar; consigue un Sturdy Quarterstaff of Healing."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#journal",
+      "#the-first-spark"
+    ],
+    "source": "Aurora character export / player conversation"
+  },
+  {
+    "id": "aurora-shadowgale12",
+    "locationId": "zephras-isle",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-17",
+    "level": 12,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "A difficult forest",
+      "es": "Un bosque difícil"
+    },
+    "summary": {
+      "en": "Takes heavy damage in Shadowgale Forest; strengthens caster leather with five upgrades in Valanaar.",
+      "es": "Recibe mucho daño en Shadowgale Forest; refuerza su equipo de caster con cinco mejoras en Valanaar."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#journal",
+      "#the-first-spark"
+    ],
+    "source": "Aurora character export / player conversation"
+  },
+  {
+    "id": "aurora-akir13",
+    "locationId": "zephras-isle",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-17",
+    "level": 13,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Shrine of Akir",
+      "es": "Santuario de Akir"
+    },
+    "summary": {
+      "en": "Recorded at the Shrine of Akir, with Convection 4/5.",
+      "es": "Registro en Shrine of Akir, con Convection 4/5."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#journal",
+      "#the-first-spark"
+    ],
+    "source": "Aurora character export / player conversation"
+  },
+  {
+    "id": "aurora-thunderbluff14",
+    "locationId": "thunder-bluff",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-18",
+    "level": 14,
+    "category": "travel",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Thunder Bluff",
+      "es": "Thunder Bluff"
+    },
+    "summary": {
+      "en": "Maxes Convection and equips Totem of Charged Flames, a passive mana-saving relic.",
+      "es": "Maxea Convection y equipa Totem of Charged Flames, una reliquia pasiva de ahorro de maná."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#journal",
+      "#the-first-spark"
+    ],
+    "source": "Aurora character export / player conversation"
+  },
+  {
+    "id": "aurora-ragefire15",
+    "locationId": "ragefire-chasm",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-18",
+    "level": 15,
+    "category": "dungeon",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "The healer who brought thunder",
+      "es": "La sanadora que trajo el trueno"
+    },
+    "summary": {
+      "en": "Debuts as healer and reaches level 15; reports frequent critical hits and outdamaging a level-18 DPS. Clear not confirmed.",
+      "es": "Debuta como healer y llega al nivel 15; reporta críticos frecuentes y superar a un DPS nivel 18. No se confirma que completara la mazmorra."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#journal",
+      "#the-healer-who-brought-thunder",
+      "#comic-healer-who-brought-thunder"
+    ],
+    "source": "Aurora character export / player conversation"
   }
 ]

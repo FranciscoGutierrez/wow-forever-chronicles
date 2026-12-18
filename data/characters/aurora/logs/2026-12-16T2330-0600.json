@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "characterId": "aurora",
+  "capturedAt": "2026-12-16T23:30:00-06:00",
+  "source": {
+    "type": "exporter",
+    "version": "1.3.0",
+    "client": "1.60.1",
+    "interface": 16001,
+    "buffed": true
+  },
+  "identity": {
+    "gameName": "Aurora",
+    "race": "Windshaper Skyborne",
+    "class": "Shaman",
+    "market": "horde"
+  },
+  "progression": {
+    "level": 10,
+    "xp": 0,
+    "xpRequired": 7600,
+    "goldCopper": 2561
+  },
+  "location": {
+    "zone": "Zephras Isle",
+    "subzone": "Valanaar"
+  },
+  "attributes": {
+    "Strength": 27,
+    "Agility": 29,
+    "Stamina": 33,
+    "Intellect": 33,
+    "Spirit": 36
+  },
+  "resources": {
+    "Health": 342,
+    "Mana": 390,
+    "Armor": 330
+  },
+  "combat": {
+    "attackPower": 54,
+    "meleeCrit": 5.45,
+    "meleeHit": 0,
+    "haste": 2,
+    "expertise": 0,
+    "mainHandDamage": "25-33",
+    "mainHandSpeed": 2.75,
+    "mainHandDps": 10.9,
+    "spellDamage": 4,
+    "healing": 11,
+    "spellCrit": 5.48,
+    "spellHit": 0,
+    "mp5Out": 45.01,
+    "mp5Casting": 0.01,
+    "defense": 43,
+    "dodge": 5.41,
+    "parry": 0,
+    "block": 4.72
+  },
+  "resistances": {
+    "Fire": 0,
+    "Nature": 0,
+    "Frost": 0,
+    "Shadow": 0,
+    "Arcane": 0
+  },
+  "talents": [
+    {
+      "tree": "Elemental Combat",
+      "points": 1,
+      "nodes": [
+        {
+          "name": "Convection",
+          "rank": 1,
+          "maxRank": 5
+        }
+      ]
+    },
+    {
+      "tree": "Enhancement",
+      "points": 0,
+      "nodes": []
+    },
+    {
+      "tree": "Restoration",
+      "points": 0,
+      "nodes": []
+    }
+  ],
+  "unspentTalentPoints": 0,
+  "equipment": {
+    "Head": null,
+    "Neck": null,
+    "Shoulder": null,
+    "Back": {
+      "name": "Hunter's Simple Cloak",
+      "itemLevel": 8,
+      "quality": "Uncommon",
+      "itemId": 257943,
+      "tooltip": [
+        "Back | 8 Armor | +1 Stamina"
+      ]
+    },
+    "Chest": {
+      "name": "Bandit's Jerkin",
+      "itemLevel": 7,
+      "quality": "Common",
+      "itemId": 263421,
+      "tooltip": [
+        "Chest / Leather | 41 Armor"
+      ]
+    },
+    "Wrist": {
+      "name": "Worn Leather Bracers",
+      "itemLevel": 9,
+      "quality": "Poor",
+      "itemId": 1420,
+      "tooltip": [
+        "Wrist / Leather | 20 Armor | Requires Level 4"
+      ]
+    },
+    "Hands": {
+      "name": "Traveler's Wraps",
+      "itemLevel": 8,
+      "quality": "Common",
+      "itemId": 263414,
+      "tooltip": [
+        "Hands / Leather | 28 Armor"
+      ]
+    },
+    "Waist": {
+      "name": "Wolfhide Belt",
+      "itemLevel": 10,
+      "quality": "Common",
+      "itemId": 263424,
+      "tooltip": [
+        "Waist / Leather | 29 Armor"
+      ]
+    },
+    "Legs": {
+      "name": "Cracked Leather Pants",
+      "itemLevel": 5,
+      "quality": "Common",
+      "itemId": 2126,
+      "tooltip": [
+        "Legs / Leather | 29 Armor"
+      ]
+    },
+    "Feet": {
+      "name": "Worn Leather Boots",
+      "itemLevel": 8,
+      "quality": "Poor",
+      "itemId": 1419,
+      "tooltip": [
+        "Feet / Leather | 29 Armor | Requires Level 3"
+      ]
+    },
+    "Finger 1": null,
+    "Finger 2": null,
+    "Trinket 1": null,
+    "Trinket 2": null,
+    "Main hand": {
+      "name": "Sturdy Quarterstaff of Healing",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 4566,
+      "tooltip": [
+        "Two-Hand / Staff | 15 - 23 Damage / Speed 2.80 | (6.8 damage per second) | +3 Intellect | Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects. | Requires Level 8"
+      ]
+    },
+    "Off hand": null,
+    "Ranged / relic": null
+  },
+  "skills": {
+    "Professions": {
+      "Alchemy": {
+        "skill": 60,
+        "max": 75
+      },
+      "Herbalism": {
+        "skill": 74,
+        "max": 75
+      }
+    },
+    "Secondary Skills": {
+      "Fishing": {
+        "skill": 30,
+        "max": 75
+      }
+    },
+    "Weapon Skills": {
+      "Daggers": {
+        "skill": 1,
+        "max": 50
+      },
+      "Defense": {
+        "skill": 43,
+        "max": 50
+      },
+      "Maces": {
+        "skill": 22,
+        "max": 50
+      },
+      "Staves": {
+        "skill": 44,
+        "max": 50
+      },
+      "Two-Handed Maces": {
+        "skill": 1,
+        "max": 50
+      },
+      "Unarmed": {
+        "skill": 1,
+        "max": 50
+      }
+    }
+  }
+}

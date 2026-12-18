@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "characterId": "aurora",
+  "capturedAt": "2026-12-18T00:41:00-06:00",
+  "source": {
+    "type": "exporter",
+    "version": "1.3.0",
+    "client": "1.60.1",
+    "interface": 16001,
+    "buffed": true,
+    "note": "Dungeon buffs active: same gear provides 15 spell damage and 32 healing at the prior capture. Player reported frequent critical hits and exceeding a level-18 DPS; no exact combat log available."
+  },
+  "identity": {
+    "gameName": "Aurora",
+    "race": "Windshaper Skyborne",
+    "class": "Shaman",
+    "market": "horde",
+    "guild": "Secret Service"
+  },
+  "progression": {
+    "level": 15,
+    "xp": 3875,
+    "xpRequired": 14400,
+    "goldCopper": 20859
+  },
+  "location": {
+    "zone": "Ragefire Chasm",
+    "subzone": null
+  },
+  "attributes": {
+    "Strength": 31,
+    "Agility": 29,
+    "Stamina": 47,
+    "Intellect": 47,
+    "Spirit": 39
+  },
+  "resources": {
+    "Health": 860,
+    "Mana": 685,
+    "Armor": 363
+  },
+  "combat": {
+    "attackPower": 312,
+    "meleeCrit": 15,
+    "meleeHit": 0,
+    "haste": 17.3,
+    "expertise": 0,
+    "mainHandDamage": "77-85",
+    "mainHandSpeed": 2.39,
+    "mainHandDps": 34.1,
+    "spellDamage": 95,
+    "healing": 112,
+    "spellCrit": 15.47,
+    "spellHit": 0,
+    "mp5Out": 58.76,
+    "mp5Casting": 10,
+    "defense": 68,
+    "dodge": 4.96,
+    "parry": 0,
+    "block": 4.72
+  },
+  "resistances": {
+    "Fire": 0,
+    "Nature": 0,
+    "Frost": 0,
+    "Shadow": 0,
+    "Arcane": 0
+  },
+  "talents": [
+    {
+      "tree": "Elemental Combat",
+      "points": 6,
+      "nodes": [
+        {
+          "name": "Convection",
+          "rank": 5,
+          "maxRank": 5
+        },
+        {
+          "name": "Elemental Alacrity",
+          "rank": 1,
+          "maxRank": 3
+        }
+      ]
+    },
+    {
+      "tree": "Enhancement",
+      "points": 0,
+      "nodes": []
+    },
+    {
+      "tree": "Restoration",
+      "points": 0,
+      "nodes": []
+    }
+  ],
+  "unspentTalentPoints": 0,
+  "equipment": {
+    "Head": null,
+    "Neck": null,
+    "Shoulder": null,
+    "Back": {
+      "name": "Buccaneer's Cape of Intellect",
+      "itemLevel": 19,
+      "quality": "Uncommon",
+      "itemId": 14167,
+      "tooltip": [
+        "Back | 16 Armor | +3 Intellect | Requires Level 14"
+      ]
+    },
+    "Chest": {
+      "name": "White Leather Jerkin",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 2311,
+      "tooltip": [
+        "Chest / Leather | 65 Armor | +2 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 8"
+      ]
+    },
+    "Wrist": {
+      "name": "Inscribed Leather Bracers",
+      "itemLevel": 17,
+      "quality": "Uncommon",
+      "itemId": 3205,
+      "tooltip": [
+        "Wrist / Leather | 32 Armor | +3 Intellect | Requires Level 12"
+      ]
+    },
+    "Hands": {
+      "name": "Lupine Handwraps of Healing",
+      "itemLevel": 16,
+      "quality": "Uncommon",
+      "itemId": 15016,
+      "tooltip": [
+        "Hands / Leather | 44 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 11"
+      ]
+    },
+    "Waist": {
+      "name": "Bard's Belt of Healing",
+      "itemLevel": 15,
+      "quality": "Uncommon",
+      "itemId": 6558,
+      "tooltip": [
+        "Waist / Leather | 39 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 10"
+      ]
+    },
+    "Legs": {
+      "name": "Embossed Leather Pants",
+      "itemLevel": 15,
+      "quality": "Uncommon",
+      "itemId": 4242,
+      "tooltip": [
+        "Legs / Leather | 61 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 3. | Requires Level 10"
+      ]
+    },
+    "Feet": {
+      "name": "Embossed Leather Boots",
+      "itemLevel": 15,
+      "quality": "Uncommon",
+      "itemId": 2309,
+      "tooltip": [
+        "Feet / Leather | 48 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 10"
+      ]
+    },
+    "Finger 1": null,
+    "Finger 2": null,
+    "Trinket 1": null,
+    "Trinket 2": null,
+    "Main hand": {
+      "name": "Sturdy Quarterstaff of Healing",
+      "itemLevel": 13,
+      "quality": "Uncommon",
+      "itemId": 4566,
+      "tooltip": [
+        "Two-Hand / Staff | 15 - 23 Damage / Speed 2.80 | (6.8 damage per second) | +3 Intellect | Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects. | Rockbiter 2 (26 min) | Requires Level 8"
+      ]
+    },
+    "Off hand": null,
+    "Ranged / relic": {
+      "name": "Totem of Charged Flames",
+      "itemLevel": 10,
+      "quality": "Uncommon",
+      "itemId": 263412,
+      "tooltip": [
+        "Relic / Totem | Equip: Reduces the mana cost of Flame Shock and Lightning Bolt by 5 Mana. | Classes: Shaman"
+      ]
+    }
+  },
+  "skills": {
+    "Professions": {
+      "Alchemy": {
+        "skill": 91,
+        "max": 150
+      },
+      "Herbalism": {
+        "skill": 99,
+        "max": 150
+      }
+    },
+    "Secondary Skills": {
+      "Fishing": {
+        "skill": 50,
+        "max": 75
+      }
+    },
+    "Weapon Skills": {
+      "Daggers": {
+        "skill": 1,
+        "max": 75
+      },
+      "Defense": {
+        "skill": 68,
+        "max": 75
+      },
+      "Maces": {
+        "skill": 22,
+        "max": 75
+      },
+      "Staves": {
+        "skill": 69,
+        "max": 75
+      },
+      "Two-Handed Maces": {
+        "skill": 1,
+        "max": 75
+      },
+      "Unarmed": {
+        "skill": 1,
+        "max": 75
+      }
+    }
+  }
+}

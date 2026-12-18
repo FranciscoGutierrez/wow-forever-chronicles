@@ -217,5 +217,16 @@
     "precision": "Visit confirmed; no verified position on the regional map",
     "source": "Published character chronicle and player confirmation, 2026-12-12",
     "parentId": null
+  },
+  {
+    "id": "zephras-isle",
+    "name": "Zephras Isle",
+    "continent": null,
+    "zone": "Zephras Isle",
+    "type": "zone",
+    "coordinates": null,
+    "precision": "Verified visit; regional map position not verified",
+    "source": "Aurora character exports, 15–17 December 2026",
+    "parentId": null
   }
 ]

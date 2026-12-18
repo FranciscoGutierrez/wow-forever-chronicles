@@ -12,7 +12,7 @@
     aveline:['Aveline Ravenshade','alliance',25,[]],
     rosaline:['Rosaline Witherstorm','horde',25,['Skinning','Mining'], 'Hillsbrad Foothills'],
     rayven:['Rayven Witherstorm','horde',25,['Skinning','Engineering'], 'Silverpine Forest'],
-    aurora:['Aurora Dreamshard','alliance',null,[]]
+    aurora:['Aurora Dreamshard','horde',15,['Herbalism','Alchemy','Fishing'],'Ragefire Chasm']
   };
   const marketHash='#market-intelligence';
   const storageKey='profit-radar-character';

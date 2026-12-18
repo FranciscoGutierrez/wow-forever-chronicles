@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "characterId": "aurora",
+  "capturedAt": "2026-12-17T22:20:00-06:00",
+  "source": {
+    "type": "exporter",
+    "version": "1.3.0",
+    "client": "1.60.1",
+    "interface": 16001,
+    "buffed": true,
+    "partial": true,
+    "note": "Partial excerpt from the Alchemy guide conversation; omitted fields not available."
+  },
+  "identity": {
+    "gameName": "Aurora",
+    "race": "Windshaper Skyborne",
+    "class": "Shaman",
+    "market": "horde"
+  },
+  "progression": {
+    "level": 13,
+    "xp": 7328,
+    "xpRequired": 11400,
+    "goldCopper": 7943
+  },
+  "location": {
+    "zone": "Zephras Isle",
+    "subzone": "Shrine of Akir"
+  },
+  "attributes": {
+    "Strength": 29,
+    "Agility": 28,
+    "Stamina": 37,
+    "Intellect": 36,
+    "Spirit": 36
+  },
+  "resources": {
+    "Health": 396,
+    "Mana": 483,
+    "Armor": 353
+  },
+  "talents": [
+    {
+      "tree": "Elemental Combat",
+      "points": 4,
+      "nodes": [
+        {
+          "name": "Convection",
+          "rank": 4,
+          "maxRank": 5
+        }
+      ]
+    },
+    {
+      "tree": "Enhancement",
+      "points": 0,
+      "nodes": []
+    },
+    {
+      "tree": "Restoration",
+      "points": 0,
+      "nodes": []
+    }
+  ],
+  "unspentTalentPoints": 0
+}

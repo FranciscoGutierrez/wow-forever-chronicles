@@ -32,7 +32,7 @@
   "aurora": {
     "name": "Aurora Dreamshard",
     "gameName": "Aurora",
-    "market": "alliance",
+    "market": "horde",
     "class": "Shaman"
   }
 }

@@ -125,6 +125,18 @@ const comicStrips = [
     panels: [
       ['Luna studies charts by candlelight, surrounded by coins, fabric, and enchanting materials.', 'Luna estudia gráficas a la luz de las velas, rodeada de monedas, telas y materiales de encantamiento.']
     ]
+  },
+  {
+    id: 'comic-healer-who-brought-thunder', folder: 'healer-who-brought-thunder', character: 'Aurora Dreamshard',
+    title: ['The Healer Who Brought Thunder', 'La sanadora que trajo el trueno'], cover: 1,
+    published: '2026-12-18',
+    synopsis: [
+      'Aurora signs up as a healer in Ragefire Chasm and surprises the party with her lightning. An illustrated interpretation of the level-15 adventure.',
+      'Aurora se apunta como healer en Ragefire Chasm y sorprende al grupo con sus rayos. Interpretación ilustrada de la aventura al nivel 15.'
+    ],
+    panels: [
+      ['In a lava-lit cavern, Aurora heals a shield-bearing ally and casts lightning.', 'En una caverna iluminada por lava, Aurora sana a un aliado con escudo y lanza un rayo.']
+    ]
   }
 ];
 
