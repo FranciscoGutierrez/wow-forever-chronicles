@@ -56,3 +56,5 @@ main[data-reader-view=wide] .comic-panels { width: calc(100% - 16px); max-width:
 @media (max-width: 720px) {
   .comic-blog { padding-inline: 1rem }
 }
+
+.comic-blog article img { display:block; width:min(100%, 320px); height:auto; }

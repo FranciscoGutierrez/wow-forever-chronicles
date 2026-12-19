@@ -625,5 +625,29 @@
       "#comic-healer-who-brought-thunder"
     ],
     "source": "Aurora character export / player conversation"
+  },
+  {
+    "id": "aurora-barrens17",
+    "locationId": null,
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-18",
+    "level": 17,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "The Barrens",
+      "es": "Los Baldíos"
+    },
+    "summary": {
+      "en": "Recorded in the Barrens at level 17.",
+      "es": "Registrada en Los Baldíos al nivel 17."
+    },
+    "relatedContent": [
+      "#aurora"
+    ],
+    "source": "2026-12-18 23:29 character sheet, recovered summary. Subzone not verified."
   }
 ]

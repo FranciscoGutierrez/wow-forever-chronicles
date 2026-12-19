@@ -137,6 +137,12 @@ const comicStrips = [
     panels: [
       ['In a lava-lit cavern, Aurora heals a shield-bearing ally and casts lightning.', 'En una caverna iluminada por lava, Aurora sana a un aliado con escudo y lanza un rayo.']
     ]
+  },
+  {
+    id: 'comic-six-customers', folder: 'six-customers', character: 'Aurora Dreamshard',
+    title: ['The Stopgap', 'El tapón'], published: '2026-12-19', cover: 1,
+    synopsis: ['An imagined morning in the Barrens. Aurora gives a leaking pool a temporary repair.', 'Una mañana imaginada en Los Baldíos. Aurora improvisa un arreglo para un charco que pierde agua.'],
+    panels: [['Aurora crouches on red clay, pressing her boot into the gap at the edge of a pool.', 'Aurora se agacha sobre la arcilla roja y presiona con la bota una abertura a la orilla del charco.']]
   }
 ];
 
@@ -232,9 +238,11 @@ const comicStrips = [
     const title = article.querySelector('h1').innerHTML;
     const details = article.querySelector('.label')?.innerHTML;
     const excerpt = article.querySelector('p:not(.label)')?.innerHTML;
+    const leadImage = link.classList.contains('feature') ? article.querySelector('figure img') : null;
     return [`<article>
       ${details ? `<div class="sub">${details}</div>` : ''}
       <h3><a href="${link.hash}" data-story="${link.hash}">${title}</a></h3>
+      ${leadImage ? `<a href="${link.hash}" data-story="${link.hash}">${leadImage.outerHTML}</a>` : ''}
       ${excerpt ? `<p>${excerpt}</p>` : ''}
     </article>`];
   });

@@ -1,0 +1,136 @@
+{
+  "asOf": "2026-12-19",
+  "rawFiles": [
+    {
+      "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
+      "character": "aveline",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-15 23:34, client 1.60.1 (interface 16001) ---",
+      "sha256": "4bcca15338187b400b2c9bfa675e30ad9eb3fc9c833936ce162cf96b6ab6b689"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-12T105800-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-12 10:58, client 1.60.1 (interface 16001) ---",
+      "sha256": "709c3483079da63ad4c6be7e0bb392d15bfcddacde0711e67a4a993b44ead99b"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-12T125600-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-12 12:56, client 1.60.1 (interface 16001) ---",
+      "sha256": "f06a68197a35d3036cc10b74379a1a5ef43adbdcac0161bf829423682b007d9b"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-12T133400-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-12 13:34, client 1.60.1 (interface 16001) ---",
+      "sha256": "d9038161a2ce97a9d00de78be7a2dfde6c384fc0f1a51e0e6d1918b1eb666278"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-12T204400-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-12 20:44, client 1.60.1 (interface 16001) ---",
+      "sha256": "aa9fdf9c267e147608f75425e3e5285e133b8320ade18c783821770cc5004e81"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-12T212900-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-12 21:29, client 1.60.1 (interface 16001) ---",
+      "sha256": "af5ea8b5f4bc84e3a400e80d249119f85a20e7161e84da4337dfff06173d264c"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-13T003900-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-13 00:39, client 1.60.1 (interface 16001) ---",
+      "sha256": "cd817e8734d777119e3c4e5ca5d1ca39653307542a243660e6dbcff8938d7bc4"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-13T113200-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-13 11:32, client 1.60.1 (interface 16001) ---",
+      "sha256": "c8de7806dca898be3f0f8be52f9d4f22662ba1629910b601bc47a127eea6ee1c"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-13T113300-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-13 11:33, client 1.60.1 (interface 16001) ---",
+      "sha256": "e615b4c86edbb2b670104603e3d23cfaf76a030b926b6d4a4ddeaa7c5a67ebd8"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-13T113900-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-13 11:39, client 1.60.1 (interface 16001) ---",
+      "sha256": "e70baff99757a45b7340f658f40c7574d2948994aa8d7882dde1c062279f2cbb"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-13T180300-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-13 18:03, client 1.60.1 (interface 16001) ---",
+      "sha256": "bfb0080a2cf52abb17fcc0735837c6f585b63c1bd34de2b0863ef1593b0e1b63"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-14T104400-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-14 10:44, client 1.60.1 (interface 16001) ---",
+      "sha256": "97073d363a06e62b106c6a36e46abd0f749122fda80fd548d844c64e424c6e8a"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-14T114500-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-14 11:45, client 1.60.1 (interface 16001) ---",
+      "sha256": "7e4fe4f719cdbd6604da0c08484b02ec531defacce2dd88df487aee71843ea79"
+    },
+    {
+      "path": "imports/characters/luna/2026-12-14T214800-0600.txt",
+      "character": "luna",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-14 21:48, client 1.60.1 (interface 16001) ---",
+      "sha256": "a8f8c5162e1216045dffb76d9b3d700cddecf21a456e3210638cd0366cbe6070"
+    }
+  ],
+  "latestKnown": {
+    "luna": {
+      "profile": "index.html#luna",
+      "level": 25,
+      "latestDetailedSheet": "data/characters/luna/current.json"
+    },
+    "aveline": {
+      "profile": "index.html#aveline",
+      "level": 25,
+      "latestDetailedSheet": "data/characters/aveline/current.json"
+    },
+    "rowan": {
+      "profile": "index.html#rowan",
+      "level": 25
+    },
+    "rayven": {
+      "profile": "index.html#rayven",
+      "level": 25
+    },
+    "rosaline": {
+      "profile": "index.html#rosaline",
+      "level": 25
+    },
+    "aurora": {
+      "profile": "index.html#aurora",
+      "level": 17,
+      "zone": "The Barrens",
+      "observedAt": "2026-12-18T23:29:00-06:00",
+      "source": "Player export referenced in recovered conversation summary; original bytes unavailable.",
+      "latestDetailedSheet": "data/characters/aurora/current.json"
+    },
+    "celeste": {
+      "profile": "index.html#celeste",
+      "role": "Mother of Luna and Aurora",
+      "level": null
+    }
+  },
+  "decisions": [
+    "Rotate at level 25.",
+    "Luna: Arcane, Tailoring and Enchanting; no Cooking.",
+    "Aurora: Elemental, Herbalism and Alchemy; no Cooking."
+  ],
+  "coverage": [
+    "Repository raw imports indexed by exact file content. Existing normalized snapshots remain in data/characters.",
+    "Recovered conversation references identify two December 18 Aurora exports (sheet and inventory). Exact full text was not returned. No new original was available from saved file search. Earlier conversation coverage is partial.",
+    "Editorial fiction is separate from the progression record."
+  ]
+}

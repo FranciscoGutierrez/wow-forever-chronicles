@@ -110,7 +110,7 @@ Promise.all([registry,states,read('./data/wow-icon-map.json',true).catch(()=>nul
  for(const [id,s] of Object.entries(all)){
  if(!s)continue;const page=document.getElementById(id);if(!page)continue;
  for(const node of document.querySelectorAll('.card[href="#'+id+'"] .sub span, #'+id+' .reporthead .copy > span')){
- if(/^(Level|Nivel) \d+/.test(node.textContent))node.textContent=node.textContent.replace(/^(Level|Nivel) \d+/, '$1 '+s.progression.level);
+ if(/^(Level|Nivel) \d+/.test(node.textContent))node.textContent=node.textContent.replace(/^(Level|Nivel) \d+/, '$1 '+Math.max(Number(page.dataset.observedLevel)||0,s.progression.level));
  }
  const history=await read(base+id+'/history.json',true)||[s];
  const host=document.createElement('div');host.id='character-intelligence-'+id;page.querySelector('.reporthead')?.after(host);if(!host.isConnected)page.append(host);
