@@ -143,6 +143,12 @@ const comicStrips = [
     title: ['The Stopgap', 'El tapón'], published: '2026-12-19', cover: 1,
     synopsis: ['An imagined morning in the Barrens. Aurora gives a leaking pool a temporary repair.', 'Una mañana imaginada en Los Baldíos. Aurora improvisa un arreglo para un charco que pierde agua.'],
     panels: [['Aurora crouches on red clay, pressing her boot into the gap at the edge of a pool.', 'Aurora se agacha sobre la arcilla roja y presiona con la bota una abertura a la orilla del charco.']]
+  },
+  {
+    id: 'comic-listen-again', folder: 'listen-again', character: 'Rowan Ravenshade',
+    title: ['One More Step', 'Un paso más'], published: '2026-12-20', cover: 1,
+    synopsis: ['At the Scarlet Raven Tavern, Rowan asks a watchwoman to take the same step again while he listens. An imagined scene.', 'En la taberna del Cuervo Escarlata, Rowan le pide a una guardia que vuelva a pisar en el mismo sitio mientras él escucha. Escena de ficción.'],
+    panels: [['Rowan lowers his ear to the wooden floor beside a watchwoman testing a board with her boot.', 'Rowan acerca la oreja al piso de madera mientras una guardia tantea la tabla con la bota.']]
   }
 ];
 

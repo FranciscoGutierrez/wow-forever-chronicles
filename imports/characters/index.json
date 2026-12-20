@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-20",
   "rawFiles": [
     {
       "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
@@ -99,7 +99,17 @@
     },
     "rowan": {
       "profile": "index.html#rowan",
-      "level": 25
+      "level": 25,
+      "lastRest": "Scarlet Raven Tavern, Duskwood",
+      "professions": [
+        "Skinning",
+        "Herbalism"
+      ],
+      "plannedProfessionChange": {
+        "from": "Herbalism",
+        "to": "Leatherworking",
+        "date": "2026-12-19"
+      }
     },
     "rayven": {
       "profile": "index.html#rayven",
@@ -111,11 +121,15 @@
     },
     "aurora": {
       "profile": "index.html#aurora",
-      "level": 17,
-      "zone": "The Barrens",
-      "observedAt": "2026-12-18T23:29:00-06:00",
-      "source": "Player export referenced in recovered conversation summary; original bytes unavailable.",
-      "latestDetailedSheet": "data/characters/aurora/current.json"
+      "level": 21,
+      "source": "Recovered player session summaries, 19 Dec local. Level-21 location unreported.",
+      "latestDetailedSheet": "data/characters/aurora/current.json",
+      "reportedDate": "2026-12-19",
+      "lastDocumentedLocation": {
+        "level": 20,
+        "zone": "Undercity",
+        "subzone": "Trade Quarter"
+      }
     },
     "celeste": {
       "profile": "index.html#celeste",
@@ -126,11 +140,13 @@
   "decisions": [
     "Rotate at level 25.",
     "Luna: Arcane, Tailoring and Enchanting; no Cooking.",
-    "Aurora: Elemental, Herbalism and Alchemy; no Cooking."
+    "Aurora: Elemental, Herbalism and Alchemy; no Cooking.",
+    "Rowan plans to replace Herbalism with Leatherworking. Training has not been recorded."
   ],
   "coverage": [
     "Repository raw imports indexed by exact file content. Existing normalized snapshots remain in data/characters.",
     "Recovered conversation references identify two December 18 Aurora exports (sheet and inventory). Exact full text was not returned. No new original was available from saved file search. Earlier conversation coverage is partial.",
-    "Editorial fiction is separate from the progression record."
+    "Editorial fiction is separate from the progression record.",
+    "20 Dec: player conversation retrieval and saved-file search yielded references to Rowan at 25 and Aurora at 19 and 20 (including buffed and baseline sheets), but no complete original text. Daily story uses the documented Scarlet Raven stop; its other people and events are fictional."
   ]
 }

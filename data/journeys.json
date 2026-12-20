@@ -649,5 +649,77 @@
       "#aurora"
     ],
     "source": "2026-12-18 23:29 character sheet, recovered summary. Subzone not verified."
+  },
+  {
+    "id": "aurora-level19",
+    "locationId": null,
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-19",
+    "level": 19,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Durotar",
+      "es": "Durotar"
+    },
+    "summary": {
+      "en": "Level 19 recorded in Durotar.",
+      "es": "Nivel 19 registrado en Durotar."
+    },
+    "relatedContent": [
+      "#aurora"
+    ],
+    "source": "Recovered player session summary, 19 December local."
+  },
+  {
+    "id": "aurora-level20",
+    "locationId": null,
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-19",
+    "level": 20,
+    "category": "dungeon",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Ruins of Lordaeron and Undercity",
+      "es": "Ruinas de Lordaeron y Entrañas"
+    },
+    "summary": {
+      "en": "Completed Ruins of Lordaeron; level-20 sheet in Undercity.",
+      "es": "Completó Ruinas de Lordaeron; ficha de nivel 20 en Entrañas."
+    },
+    "relatedContent": [
+      "#aurora"
+    ],
+    "source": "Recovered player session summary, 19 December local."
+  },
+  {
+    "id": "aurora-level21",
+    "locationId": null,
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-19",
+    "level": 21,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 21",
+      "es": "Nivel 21"
+    },
+    "summary": {
+      "en": "Level-up reported. Location unrecorded.",
+      "es": "Subida de nivel reportada. Sin ubicación confirmada."
+    },
+    "relatedContent": [
+      "#aurora"
+    ],
+    "source": "Recovered player session summary, 19 December local."
   }
 ]
