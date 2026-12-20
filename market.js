@@ -79,7 +79,7 @@
       if(!validHero(id))return;
       Hero(id);
       try{localStorage.setItem(storageKey,id);}catch{}
-      const hash=marketHash+'?hero='+id;
+      const params=new URLSearchParams(location.hash.split('?')[1]||'');params.set('hero',id);const hash=marketHash+'?'+params.toString();
       if(location.hash.split('?')[0]===marketHash&&location.hash!==hash){
         try{history.replaceState(history.state,'',hash);}catch{}
       }
