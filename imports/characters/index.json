@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "rawFiles": [
     {
       "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
@@ -121,20 +121,43 @@
     },
     "aurora": {
       "profile": "index.html#aurora",
-      "level": 21,
-      "source": "Recovered player session summaries, 19 Dec local. Level-21 location unreported.",
+      "level": 23,
+      "source": "20 Dec local, player session and level-23 export reported in retrieved conversation excerpts; full export unavailable.",
       "latestDetailedSheet": "data/characters/aurora/current.json",
-      "reportedDate": "2026-12-19",
+      "reportedDate": "2026-12-20",
       "lastDocumentedLocation": {
-        "level": 20,
-        "zone": "Undercity",
-        "subzone": "Trade Quarter"
+        "level": 23,
+        "zone": "The Barrens"
+      },
+      "reportedSnapshot": {
+        "xp": 26946,
+        "xpRequired": 29400,
+        "goldCopper": 100741,
+        "health": 704,
+        "mana": 1188,
+        "armor": 1150,
+        "natureDamage": 71,
+        "mainHand": "Scepter of the Abandoned",
+        "offHand": "Mirror of Rath’mael",
+        "elementalPoints": 14,
+        "reverberation": "2/5",
+        "exporterVersion": "1.4.0"
       }
     },
     "celeste": {
       "profile": "index.html#celeste",
       "role": "Mother of Luna and Aurora",
       "level": null
+    },
+    "scarlet": {
+      "profile": "index.html#scarlet",
+      "level": 6,
+      "professions": [
+        "Tailoring",
+        "Enchanting"
+      ],
+      "plannedSpecialization": "Discipline",
+      "source": "Published Scarlet Blackrose profile"
     }
   },
   "decisions": [
@@ -147,6 +170,7 @@
     "Repository raw imports indexed by exact file content. Existing normalized snapshots remain in data/characters.",
     "Recovered conversation references identify two December 18 Aurora exports (sheet and inventory). Exact full text was not returned. No new original was available from saved file search. Earlier conversation coverage is partial.",
     "Editorial fiction is separate from the progression record.",
-    "20 Dec: player conversation retrieval and saved-file search yielded references to Rowan at 25 and Aurora at 19 and 20 (including buffed and baseline sheets), but no complete original text. Daily story uses the documented Scarlet Raven stop; its other people and events are fictional."
+    "20 Dec: player conversation retrieval and saved-file search yielded references to Rowan at 25 and Aurora at 19 and 20 (including buffed and baseline sheets), but no complete original text. Daily story uses the documented Scarlet Raven stop; its other people and events are fictional.",
+    "21 Dec: compared repository imports, saved-file search and player conversation excerpts. Level-23 export referenced, full verbatim text unavailable. Failure and later Barrens sheet are documented; encounter phase, killing blow and subsequent group recruitment are unknown."
   ]
 }

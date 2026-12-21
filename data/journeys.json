@@ -721,5 +721,55 @@
       "#aurora"
     ],
     "source": "Recovered player session summary, 19 December local."
+  },
+  {
+    "id": "aurora-muglash-attempt",
+    "locationId": null,
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-20",
+    "level": null,
+    "category": "quest",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Vorsha remains unfinished",
+      "es": "Vorsha sigue pendiente"
+    },
+    "summary": {
+      "en": "Attempted the Muglash escort in Ashenvale and reported needing a group.",
+      "es": "Intentó la escolta de Muglash en Vallefresno y reportó que necesitaba grupo."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#still-need-a-healer"
+    ],
+    "source": "Player conversation, 20 Dec local; recovered excerpts."
+  },
+  {
+    "id": "aurora-barrens23",
+    "locationId": null,
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-20",
+    "level": 23,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 23 in the Barrens",
+      "es": "Nivel 23 en Los Baldíos"
+    },
+    "summary": {
+      "en": "Later sheet records 26,946 of 29,400 experience.",
+      "es": "La ficha posterior registra 26,946 de 29,400 puntos de experiencia."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#still-need-a-healer"
+    ],
+    "source": "Player conversation, 20 Dec local; recovered excerpts."
   }
 ]

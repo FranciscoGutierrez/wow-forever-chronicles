@@ -149,6 +149,12 @@ const comicStrips = [
     title: ['One More Step', 'Un paso más'], published: '2026-12-20', cover: 1,
     synopsis: ['At the Scarlet Raven Tavern, Rowan asks a watchwoman to take the same step again while he listens. An imagined scene.', 'En la taberna del Cuervo Escarlata, Rowan le pide a una guardia que vuelva a pisar en el mismo sitio mientras él escucha. Escena de ficción.'],
     panels: [['Rowan lowers his ear to the wooden floor beside a watchwoman testing a board with her boot.', 'Rowan acerca la oreja al piso de madera mientras una guardia tantea la tabla con la bota.']]
+  },
+  {
+    id: 'comic-a-little-charge', folder: 'a-little-charge', character: 'Aurora Dreamshard',
+    title: ['A Little Charge', 'Una chispa'], published: '2026-12-21', cover: 1,
+    synopsis: ['In the Barrens, Aurora tries her lightning on the rim of her own shield. A scene from today’s fiction.', 'En Los Baldíos, Aurora prueba su electricidad en el borde de su propio escudo. Escena de la ficción de hoy.'],
+    panels: [['A blue spark jumps from Aurora’s fingertips to the rim of the shield across her knees.', 'Una chispa azul salta de los dedos de Aurora al borde del escudo que tiene sobre las rodillas.']]
   }
 ];
 
