@@ -851,5 +851,29 @@
       "#journal"
     ],
     "source": "Full 2026-12-22 00:06 local character export."
+  },
+  {
+    "id": "scarlet-level10",
+    "locationId": null,
+    "characters": [
+      "scarlet"
+    ],
+    "date": "2026-12-21",
+    "level": 10,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Scarlet reaches level 10",
+      "es": "Scarlet alcanza el nivel 10"
+    },
+    "summary": {
+      "en": "Level reported by the player; location unrecorded.",
+      "es": "Nivel reportado por el jugador; ubicación sin confirmar."
+    },
+    "relatedContent": [
+      "#scarlet"
+    ],
+    "source": "Player conversation, 21 December 2026"
   }
 ]
