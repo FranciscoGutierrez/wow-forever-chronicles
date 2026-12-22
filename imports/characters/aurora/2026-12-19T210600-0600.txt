@@ -1,0 +1,57 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-19 21:06, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Aurora - level 19 Windshaper Skyborne Shaman (Horde)
+XP: 54 / 21300 (0%), rested 60
+Guild: Secret Service
+Gold: 3g 19s 79c
+Zone: Durotar
+
+== TALENTS ==
+Points per tree: Elemental Combat 10 / Enhancement 0 / Restoration 0
+Elemental Combat (10 points): Convection 5/5, Concussion 2/5, Elemental Alacrity 3/3
+Enhancement (0 points): (none)
+Restoration (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 43, Agility 32, Stamina 47, Intellect 48, Spirit 66
+Survival: Health 894, Mana 786, Armor 415
+Melee: Attack power 347, Crit 14.82%, Hit from gear/talents 0%, Haste 17.3%, Expertise 0, Main hand 105-122 @ 2.47s (46.3 dps)
+Spell: Holy damage 108, Fire damage 108, Nature damage 117, Frost damage 108, Shadow damage 108, Arcane damage 108, Healing 143, Spell crit 14.94%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 83.51 / 11
+Defense: Defense 84, Dodge 4.9%, Parry 0%, Block 4.56%
+Resistances: Fire 0, Nature 9, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: (empty)
+Shoulder: Talbar Mantle [ilvl 26, Uncommon, item 10657]
+    Shoulder / Cloth | 30 Armor | +2 Stamina | +4 Intellect | Equip: Restores 1 Mana per 5 sec.
+Back: Buccaneer's Cape of Intellect [ilvl 19, Uncommon, item 14167]
+    Back | 16 Armor | +3 Intellect | Requires Level 14
+Chest: White Leather Jerkin [ilvl 13, Uncommon, item 2311]
+    Chest / Leather | 65 Armor | +2 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 8
+Wrist: Inscribed Leather Bracers [ilvl 17, Uncommon, item 3205]
+    Wrist / Leather | 32 Armor | +3 Intellect | Requires Level 12
+Hands: Lupine Handwraps of Healing [ilvl 16, Uncommon, item 15016]
+    Hands / Leather | 44 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 11
+Waist: Wrangler's Belt of Nature's Wrath [ilvl 24, Uncommon, item 15329]
+    Waist / Leather | 47 Armor | Equip: Increases damage done by Nature spells and effects by up to 9. | Requires Level 19
+Legs: Embossed Leather Pants [ilvl 15, Uncommon, item 4242]
+    Legs / Leather | 61 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 3. | Requires Level 10
+Feet: Scouting Boots of Magic [ilvl 22, Uncommon, item 6582]
+    Feet / Leather | 56 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 6. | Requires Level 17
+Finger 1: Quartz Ring of Regeneration [ilvl 20, Uncommon, item 11965]
+    Finger | Equip: Restores 2 Health per 5 sec. | Requires Level 15
+Finger 2: (empty)
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Living Root [ilvl 23, Rare, item 6631]
+    Two-Hand / Staff | 34 - 51 Damage / Speed 2.90 | (14.7 damage per second) | +2 Stamina | +5 Spirit | +9 Nature Resistance | Equip: Increases healing done by up to 45 and damage done by up to 15 for all magical spells and effects. | Rockbiter 3 (40 min) | Requires Level 18
+Off hand: (empty)
+Ranged / relic: Totem of Charged Flames [ilvl 10, Uncommon, item 263412]
+    Relic / Totem | Equip: Reduces the mana cost of Flame Shock and Lightning Bolt by 5 Mana. | Classes: Shaman
+
+== SKILLS ==
+Professions: Alchemy 150/150, Herbalism 127/150
+Secondary Skills: Fishing 75/75
+Weapon Skills: Daggers 1/95, Defense 84/95, Maces 22/95, Staves 82/95, Two-Handed Maces 1/95, Unarmed 1/95

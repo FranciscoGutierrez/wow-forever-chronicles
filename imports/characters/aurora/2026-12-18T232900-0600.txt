@@ -1,0 +1,56 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-18 23:29, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Aurora - level 17 Windshaper Skyborne Shaman (Horde)
+XP: 43 / 17700 (0%)
+Guild: Secret Service
+Gold: 2g 93s 60c
+Zone: The Barrens
+
+== TALENTS ==
+Points per tree: Elemental Combat 8 / Enhancement 0 / Restoration 0
+Elemental Combat (8 points): Convection 5/5, Elemental Alacrity 3/3
+Enhancement (0 points): (none)
+Restoration (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 35, Agility 31, Stamina 44, Intellect 46, Spirit 45
+Survival: Health 530, Mana 711, Armor 372
+Melee: Attack power 224, Crit 14.99%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 59-67 @ 2.75s (23.2 dps)
+Spell: Spell damage 99, Healing 111, Spell crit 15.12%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 56.26 / 0.01
+Defense: Defense 72, Dodge 4.83%, Parry 0%, Block 4.48%
+Resistances: Fire 0, Nature 0, Frost 0, Shadow 0, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: (empty)
+Shoulder: (empty)
+Back: Buccaneer's Cape of Intellect [ilvl 19, Uncommon, item 14167]
+    Back | 16 Armor | +3 Intellect | Requires Level 14
+Chest: White Leather Jerkin [ilvl 13, Uncommon, item 2311]
+    Chest / Leather | 65 Armor | +2 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 8
+Wrist: Inscribed Leather Bracers [ilvl 17, Uncommon, item 3205]
+    Wrist / Leather | 32 Armor | +3 Intellect | Requires Level 12
+Hands: Lupine Handwraps of Healing [ilvl 16, Uncommon, item 15016]
+    Hands / Leather | 44 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 11
+Waist: Rigid Belt of Magic [ilvl 20, Uncommon, item 15110]
+    Waist / Leather | 44 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 6. | Requires Level 15
+Legs: Embossed Leather Pants [ilvl 15, Uncommon, item 4242]
+    Legs / Leather | 61 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 3. | Requires Level 10
+Feet: Embossed Leather Boots [ilvl 15, Uncommon, item 2309]
+    Feet / Leather | 48 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 10
+Finger 1: Quartz Ring of Regeneration [ilvl 20, Uncommon, item 11965]
+    Finger | Equip: Restores 2 Health per 5 sec. | Requires Level 15
+Finger 2: (empty)
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Sturdy Quarterstaff of Healing [ilvl 13, Uncommon, item 4566]
+    Two-Hand / Staff | 15 - 23 Damage / Speed 2.80 | (6.8 damage per second) | +3 Intellect | Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects. | Requires Level 8
+Off hand: (empty)
+Ranged / relic: Totem of Charged Flames [ilvl 10, Uncommon, item 263412]
+    Relic / Totem | Equip: Reduces the mana cost of Flame Shock and Lightning Bolt by 5 Mana. | Classes: Shaman
+
+== SKILLS ==
+Professions: Alchemy 91/150, Herbalism 108/150
+Secondary Skills: Fishing 50/75
+Weapon Skills: Daggers 1/85, Defense 72/85, Maces 22/85, Staves 76/85, Two-Handed Maces 1/85, Unarmed 1/85

@@ -1,0 +1,59 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-19 23:09, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Aurora - level 20 Windshaper Skyborne Shaman (Horde)
+XP: 3882 / 23200 (17%)
+Guild: Secret Service
+Gold: 4g 2s 46c
+Zone: Ruins of Lordaeron - Lordaeron Graveyard
+
+== TALENTS ==
+Points per tree: Elemental Combat 11 / Enhancement 0 / Restoration 0
+Elemental Combat (11 points): Convection 5/5, Concussion 2/5, Elemental Alacrity 3/3, Elemental Focus 1/1
+Enhancement (0 points): (none)
+Restoration (0 points): (none)
+
+== STATS (character sheet, with current buffs) ==
+Attributes: Strength 38, Agility 31, Stamina 44, Intellect 52, Spirit 44
+Survival: Health 560, Mana 870, Armor 938
+Melee: Attack power 96, Crit 2.12%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 34-50 @ 2.55s (16.8 dps)
+Spell: Holy damage 39, Fire damage 39, Nature damage 48, Frost damage 39, Shadow damage 39, Arcane damage 39, Healing 51, Spell crit 5%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 58.01 / 3.01
+Defense: Defense 92, Dodge 4.68%, Parry 0%, Block 5.68%
+Resistances: Fire 0, Nature 0, Frost 0, Shadow 5, Arcane 0
+
+== EQUIPPED GEAR ==
+Head: (empty)
+Neck: (empty)
+Shoulder: Slime-encrusted Pads [ilvl 25, Rare, item 6461]
+    Shoulder / Cloth | 32 Armor | Equip: Restores 3 Mana per 5 sec. | Equip: Restores 10 Health per 5 sec. | Requires Level 20
+Back: Buccaneer's Cape of Intellect [ilvl 19, Uncommon, item 14167]
+    Back | 16 Armor | +3 Intellect | Requires Level 14
+Chest: Rotmender's Garb [ilvl 23, Rare, item 286978]
+    Chest / Cloth | 41 Armor | +10 Intellect | Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects. | Rotmender's Raiment (1/5) | Rotmender's Garb | Rotmender's Sash | Rotmender's Leggings | Rotmender's Treads | Rotmender's Gloves | (2) Set: +5 Shadow Resistance. | (3) Set: +10 Intellect. | (4) Set: When your Mana falls below 15%, restore 200 Mana over 10 sec. Restores twice as much Mana in Haunted and Wasteland areas. May only occur once every 5 min. | (5) Set: Grants your healing spells a chance to heal for an additional 40 Health every 3 sec for 15 sec. | Requires Level 18
+Wrist: Inscribed Leather Bracers [ilvl 17, Uncommon, item 3205]
+    Wrist / Leather | 32 Armor | +3 Intellect | Requires Level 12
+Hands: Lupine Handwraps of Healing [ilvl 16, Uncommon, item 15016]
+    Hands / Leather | 44 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 11
+Waist: Wrangler's Belt of Nature's Wrath [ilvl 24, Uncommon, item 15329]
+    Waist / Leather | 47 Armor | Equip: Increases damage done by Nature spells and effects by up to 9. | Requires Level 19
+Legs: Embossed Leather Pants [ilvl 15, Uncommon, item 4242]
+    Legs / Leather | 61 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 3. | Requires Level 10
+Feet: Scouting Boots of Magic [ilvl 22, Uncommon, item 6582]
+    Feet / Leather | 56 Armor | Equip: Increases damage and healing done by magical spells and effects by up to 6. | Requires Level 17
+Finger 1: Quartz Ring of Regeneration [ilvl 20, Uncommon, item 11965]
+    Finger | Equip: Restores 2 Health per 5 sec. | Requires Level 15
+Finger 2: Slain Baron's Signet [ilvl 23, Uncommon, item 279867]
+    Finger | +3 Stamina | Equip: Increased Defense +1.
+Trinket 1: (empty)
+Trinket 2: (empty)
+Main hand: Scepter of the Abandoned [ilvl 22, Rare, item 271216]
+    Main Hand / Mace | 17 - 33 Damage / Speed 2.60 | (9.6 damage per second) | +5 Shadow Resistance | Equip: Increases damage and healing done by magical spells and effects by up to 24. | Rockbiter 3 (59 min) | Requires Level 17
+Off hand: Mirror of Rath'mael [ilvl 24, Rare, item 271213]
+    Off Hand / Shield | 547 Armor | 11 Block | +5 Strength | Equip: Increases your chance to Block attacks with a shield by 1.0%. | Requires Level 19
+Ranged / relic: Totem of Charged Flames [ilvl 10, Uncommon, item 263412]
+    Relic / Totem | Equip: Reduces the mana cost of Flame Shock and Lightning Bolt by 5 Mana. | Classes: Shaman
+
+== SKILLS ==
+Professions: Alchemy 150/150, Herbalism 127/150
+Secondary Skills: Fishing 75/150
+Weapon Skills: Daggers 1/100, Defense 91/100, Maces 28/100, Staves 90/100, Two-Handed Maces 1/100, Unarmed 1/100

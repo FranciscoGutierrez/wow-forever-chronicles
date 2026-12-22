@@ -690,13 +690,15 @@
       "es": "Ruinas de Lordaeron y Entrañas"
     },
     "summary": {
-      "en": "Completed Ruins of Lordaeron; level-20 sheet in Undercity.",
-      "es": "Completó Ruinas de Lordaeron; ficha de nivel 20 en Entrañas."
+      "en": "Ruins of Lordaeron went well; acquired Scepter of the Abandoned and Mirror of Rath’mael. Later sheet in Undercity records Nature Damage 68 after gear changes.",
+      "es": "La aventura en Ruinas de Lordaeron salió bien; consiguió Scepter of the Abandoned y Mirror of Rath’mael. La ficha posterior en Entrañas registra 68 de daño de naturaleza tras cambiar equipo."
     },
     "relatedContent": [
-      "#aurora"
+      "#aurora",
+      "#the-shield-clause",
+      "#eye-of-the-storm"
     ],
-    "source": "Recovered player session summary, 19 December local."
+    "source": "Full level-20 exports (23:08, 23:09, 23:23) and player screenshots."
   },
   {
     "id": "aurora-level21",
@@ -771,5 +773,83 @@
       "#still-need-a-healer"
     ],
     "source": "Player conversation, 20 Dec local; recovered excerpts."
+  },
+  {
+    "id": "aurora-living-root",
+    "locationId": "wailing-caverns",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-18",
+    "level": 17,
+    "category": "dungeon",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Living Root",
+      "es": "Living Root"
+    },
+    "summary": {
+      "en": "Obtained Living Root from Verdan the Everliving; the level 17 bag export confirms it. Equipped by level 19. The player did not want to repeat the long dungeon.",
+      "es": "Consiguió Living Root de Verdan the Everliving; el inventario al nivel 17 lo confirma. Lo equipó al nivel 19. No quería repetir la larga mazmorra."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#eye-of-the-storm",
+      "#journal"
+    ],
+    "source": "Player screenshot, conversation and 2026-12-18/19 exports."
+  },
+  {
+    "id": "aurora-sorrow-wing",
+    "locationId": "stonetalon-mountains",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-21",
+    "level": null,
+    "category": "exploration",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "The wyvern and the hat",
+      "es": "La wyvern y el sombrero"
+    },
+    "summary": {
+      "en": "Found Sorrow Wing while looking for a headpiece. No kill or loot is confirmed.",
+      "es": "Encontró a Sorrow Wing al buscar un casco. No se confirma la derrota ni el botín."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#eye-of-the-storm",
+      "#journal"
+    ],
+    "source": "Player-supplied screenshot and conversation."
+  },
+  {
+    "id": "aurora-eye-of-the-storm",
+    "locationId": "camp-taurajo",
+    "characters": [
+      "aurora"
+    ],
+    "date": "2026-12-22",
+    "level": 25,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Eye of the Storm",
+      "es": "El ojo de la tormenta"
+    },
+    "summary": {
+      "en": "Chapter I complete: level 25, Eye of the Storm 1/3, Nature Damage 71, Alchemy 150/150. Resting at Camp Taurajo under the level-25 rotation rule.",
+      "es": "Capítulo I completo: nivel 25, Eye of the Storm 1/3, Nature Damage 71, Alchemy 150/150. Descansa en Camp Taurajo según la regla de rotación al nivel 25."
+    },
+    "relatedContent": [
+      "#aurora",
+      "#eye-of-the-storm",
+      "#journal"
+    ],
+    "source": "Full 2026-12-22 00:06 local character export."
   }
 ]

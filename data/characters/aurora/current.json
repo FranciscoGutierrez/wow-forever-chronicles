@@ -1,14 +1,13 @@
 {
   "schemaVersion": 1,
   "characterId": "aurora",
-  "capturedAt": "2026-12-18T00:41:00-06:00",
+  "capturedAt": "2026-12-22T00:06:00-06:00",
   "source": {
     "type": "exporter",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "client": "1.60.1",
     "interface": 16001,
-    "buffed": true,
-    "note": "Dungeon buffs active: same gear provides 15 spell damage and 32 healing at the prior capture. Player reported frequent critical hits and exceeding a level-18 DPS; no exact combat log available."
+    "buffed": true
   },
   "identity": {
     "gameName": "Aurora",
@@ -18,58 +17,68 @@
     "guild": "Secret Service"
   },
   "progression": {
-    "level": 15,
-    "xp": 3875,
-    "xpRequired": 14400,
-    "goldCopper": 20859
+    "level": 25,
+    "xp": 3088,
+    "xpRequired": 34000,
+    "restedXp": 1864,
+    "goldCopper": 65946
   },
   "location": {
-    "zone": "Ragefire Chasm",
-    "subzone": null
+    "zone": "The Barrens",
+    "subzone": "Camp Taurajo"
   },
   "attributes": {
-    "Strength": 31,
-    "Agility": 29,
-    "Stamina": 47,
-    "Intellect": 47,
-    "Spirit": 39
+    "Strength": 49,
+    "Agility": 33,
+    "Stamina": 48,
+    "Intellect": 59,
+    "Spirit": 50
   },
   "resources": {
-    "Health": 860,
-    "Mana": 685,
-    "Armor": 363
+    "Health": 680,
+    "Mana": 1110,
+    "Armor": 994
   },
   "combat": {
-    "attackPower": 312,
-    "meleeCrit": 15,
+    "attackPower": 128,
+    "meleeCrit": 4.18,
     "meleeHit": 0,
-    "haste": 17.3,
     "expertise": 0,
-    "mainHandDamage": "77-85",
-    "mainHandSpeed": 2.39,
-    "mainHandDps": 34.1,
-    "spellDamage": 95,
-    "healing": 112,
-    "spellCrit": 15.47,
+    "mainHandDamage": "40-56",
+    "mainHandSpeed": 2.55,
+    "mainHandDps": 19.1,
+    "healing": 35,
     "spellHit": 0,
-    "mp5Out": 58.76,
-    "mp5Casting": 10,
-    "defense": 68,
-    "dodge": 4.96,
+    "defense": 118,
+    "dodge": 4.62,
     "parry": 0,
-    "block": 4.72
+    "block": 5.72,
+    "spellDamage": 28,
+    "schoolDamage": {
+      "Holy": 28,
+      "Fire": 28,
+      "Nature": 71,
+      "Frost": 28,
+      "Shadow": 28,
+      "Arcane": 28
+    },
+    "haste": 2,
+    "rangedDps": null,
+    "spellCrit": 4.79,
+    "mp5Out": 65.51,
+    "mp5Casting": 3.01
   },
   "resistances": {
     "Fire": 0,
     "Nature": 0,
     "Frost": 0,
-    "Shadow": 0,
+    "Shadow": 5,
     "Arcane": 0
   },
   "talents": [
     {
       "tree": "Elemental Combat",
-      "points": 6,
+      "points": 16,
       "nodes": [
         {
           "name": "Convection",
@@ -77,7 +86,27 @@
           "maxRank": 5
         },
         {
+          "name": "Concussion",
+          "rank": 3,
+          "maxRank": 5
+        },
+        {
+          "name": "Reverberation",
+          "rank": 3,
+          "maxRank": 5
+        },
+        {
           "name": "Elemental Alacrity",
+          "rank": 3,
+          "maxRank": 3
+        },
+        {
+          "name": "Elemental Focus",
+          "rank": 1,
+          "maxRank": 1
+        },
+        {
+          "name": "Eye of the Storm",
           "rank": 1,
           "maxRank": 3
         }
@@ -96,25 +125,41 @@
   ],
   "unspentTalentPoints": 0,
   "equipment": {
-    "Head": null,
-    "Neck": null,
-    "Shoulder": null,
-    "Back": {
-      "name": "Buccaneer's Cape of Intellect",
-      "itemLevel": 19,
-      "quality": "Uncommon",
-      "itemId": 14167,
+    "Head": {
+      "name": "Taurajo Headband",
+      "itemLevel": 23,
+      "quality": "Common",
+      "itemId": 279391,
       "tooltip": [
-        "Back | 16 Armor | +3 Intellect | Requires Level 14"
+        "Head / Cloth | 28 Armor"
+      ]
+    },
+    "Neck": null,
+    "Shoulder": {
+      "name": "Slime-encrusted Pads",
+      "itemLevel": 25,
+      "quality": "Rare",
+      "itemId": 6461,
+      "tooltip": [
+        "Shoulder / Cloth | 32 Armor | Equip: Restores 3 Mana per 5 sec. | Equip: Restores 10 Health per 5 sec. | Requires Level 20"
+      ]
+    },
+    "Back": {
+      "name": "Robust Cloak of Nature's Wrath",
+      "itemLevel": 25,
+      "quality": "Uncommon",
+      "itemId": 15124,
+      "tooltip": [
+        "Back | 19 Armor | Equip: Increases damage done by Nature spells and effects by up to 7. | Requires Level 20"
       ]
     },
     "Chest": {
-      "name": "White Leather Jerkin",
-      "itemLevel": 13,
-      "quality": "Uncommon",
-      "itemId": 2311,
+      "name": "Rotmender's Garb",
+      "itemLevel": 23,
+      "quality": "Rare",
+      "itemId": 286978,
       "tooltip": [
-        "Chest / Leather | 65 Armor | +2 Strength | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 8"
+        "Chest / Cloth | 41 Armor | +10 Intellect | Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects. | Rotmender's Raiment (1/5) | Rotmender's Garb | Rotmender's Sash | Rotmender's Leggings | Rotmender's Treads | Rotmender's Gloves | (2) Set: +5 Shadow Resistance. | (3) Set: +10 Intellect. | (4) Set: When your Mana falls below 15%, restore 200 Mana over 10 sec. Restores twice as much Mana in Haunted and Wasteland areas. May only occur once every 5 min. | (5) Set: Grants your healing spells a chance to heal for an additional 40 Health every 3 sec for 15 sec. | Requires Level 18"
       ]
     },
     "Wrist": {
@@ -127,107 +172,192 @@
       ]
     },
     "Hands": {
-      "name": "Lupine Handwraps of Healing",
-      "itemLevel": 16,
+      "name": "Rigid Gloves of Nature's Wrath",
+      "itemLevel": 22,
       "quality": "Uncommon",
-      "itemId": 15016,
+      "itemId": 15115,
       "tooltip": [
-        "Hands / Leather | 44 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 11"
+        "Hands / Leather | 50 Armor | Equip: Increases damage done by Nature spells and effects by up to 7. | Requires Level 17"
       ]
     },
     "Waist": {
-      "name": "Bard's Belt of Healing",
-      "itemLevel": 15,
+      "name": "Wrangler's Belt of Nature's Wrath",
+      "itemLevel": 24,
       "quality": "Uncommon",
-      "itemId": 6558,
+      "itemId": 15329,
       "tooltip": [
-        "Waist / Leather | 39 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 10"
+        "Waist / Leather | 47 Armor | Equip: Increases damage done by Nature spells and effects by up to 9. | Requires Level 19"
       ]
     },
     "Legs": {
-      "name": "Embossed Leather Pants",
-      "itemLevel": 15,
+      "name": "Rigid Leggings of Nature's Wrath",
+      "itemLevel": 24,
       "quality": "Uncommon",
-      "itemId": 4242,
+      "itemId": 15117,
       "tooltip": [
-        "Legs / Leather | 61 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 3. | Requires Level 10"
+        "Legs / Leather | 73 Armor | Equip: Increases damage done by Nature spells and effects by up to 11. | Requires Level 19"
       ]
     },
     "Feet": {
-      "name": "Embossed Leather Boots",
-      "itemLevel": 15,
+      "name": "Wrangler's Boots of Nature's Wrath",
+      "itemLevel": 25,
       "quality": "Uncommon",
-      "itemId": 2309,
+      "itemId": 15330,
       "tooltip": [
-        "Feet / Leather | 48 Armor | +2 Stamina | Equip: Increases damage and healing done by magical spells and effects by up to 2. | Requires Level 10"
+        "Feet / Leather | 59 Armor | Equip: Increases damage done by Nature spells and effects by up to 9. | Requires Level 20"
       ]
     },
-    "Finger 1": null,
-    "Finger 2": null,
+    "Finger 1": {
+      "name": "Zircon Band of the Bear",
+      "itemLevel": 23,
+      "quality": "Uncommon",
+      "itemId": 11967,
+      "tooltip": [
+        "Finger | +3 Strength | +3 Stamina | Requires Level 18"
+      ]
+    },
+    "Finger 2": {
+      "name": "Loop of Sacrifice",
+      "itemLevel": 28,
+      "quality": "Uncommon",
+      "itemId": 281673,
+      "tooltip": [
+        "Finger | +3 Strength | +5 Intellect"
+      ]
+    },
     "Trinket 1": null,
     "Trinket 2": null,
     "Main hand": {
-      "name": "Sturdy Quarterstaff of Healing",
-      "itemLevel": 13,
-      "quality": "Uncommon",
-      "itemId": 4566,
+      "name": "Scepter of the Abandoned",
+      "itemLevel": 22,
+      "quality": "Rare",
+      "itemId": 271216,
       "tooltip": [
-        "Two-Hand / Staff | 15 - 23 Damage / Speed 2.80 | (6.8 damage per second) | +3 Intellect | Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects. | Rockbiter 2 (26 min) | Requires Level 8"
+        "Main Hand / Mace | 17 - 33 Damage / Speed 2.60 | (9.6 damage per second) | +5 Shadow Resistance | Equip: Increases damage and healing done by magical spells and effects by up to 24. | Requires Level 17"
       ]
     },
-    "Off hand": null,
+    "Off hand": {
+      "name": "Mirror of Rath'mael",
+      "itemLevel": 24,
+      "quality": "Rare",
+      "itemId": 271213,
+      "tooltip": [
+        "Off Hand / Shield | 547 Armor | 11 Block | +5 Strength | Equip: Increases your chance to Block attacks with a shield by 1.0%. | Requires Level 19"
+      ]
+    },
     "Ranged / relic": {
       "name": "Totem of Charged Flames",
       "itemLevel": 10,
       "quality": "Uncommon",
       "itemId": 263412,
       "tooltip": [
-        "Relic / Totem | Equip: Reduces the mana cost of Flame Shock and Lightning Bolt by 5 Mana. | Classes: Shaman"
+        "Relic / Totem | Classes: Shaman"
       ]
     }
   },
   "skills": {
     "Professions": {
       "Alchemy": {
-        "skill": 91,
+        "skill": 150,
         "max": 150
       },
       "Herbalism": {
-        "skill": 99,
+        "skill": 144,
         "max": 150
       }
     },
     "Secondary Skills": {
       "Fishing": {
-        "skill": 50,
-        "max": 75
+        "skill": 90,
+        "max": 150
       }
     },
     "Weapon Skills": {
       "Daggers": {
         "skill": 1,
-        "max": 75
+        "max": 125
       },
       "Defense": {
-        "skill": 68,
-        "max": 75
+        "skill": 118,
+        "max": 125
       },
       "Maces": {
-        "skill": 22,
-        "max": 75
+        "skill": 107,
+        "max": 125
       },
       "Staves": {
-        "skill": 69,
-        "max": 75
+        "skill": 90,
+        "max": 125
       },
       "Two-Handed Maces": {
         "skill": 1,
-        "max": 75
+        "max": 125
       },
       "Unarmed": {
-        "skill": 1,
-        "max": 75
+        "skill": 14,
+        "max": 125
       }
     }
+  },
+  "sections": {
+    "CHARACTER": [
+      "Aurora - level 25 Windshaper Skyborne Shaman (Horde)",
+      "XP: 3088 / 34000 (9%), rested 1864",
+      "Guild: Secret Service",
+      "Gold: 6g 59s 46c",
+      "Zone: The Barrens - Camp Taurajo"
+    ],
+    "TALENTS": [
+      "Points per tree: Elemental Combat 16 / Enhancement 0 / Restoration 0",
+      "Elemental Combat (16 points): Convection 5/5, Concussion 3/5, Reverberation 3/5, Elemental Alacrity 3/3, Elemental Focus 1/1, Eye of the Storm 1/3",
+      "Enhancement (0 points): (none)",
+      "Restoration (0 points): (none)"
+    ],
+    "STATS (including buffs)": [
+      "Attributes: Strength 49, Agility 33, Stamina 48, Intellect 59, Spirit 50",
+      "Survival: Health 680, Mana 1110, Armor 994",
+      "Melee: Attack power 128, Crit 4.18%, Hit from gear/talents 0%, Haste 2%, Expertise 0, Main hand 40-56 @ 2.55s (19.1 dps)",
+      "Spell: Holy damage 28, Fire damage 28, Nature damage 71, Frost damage 28, Shadow damage 28, Arcane damage 28, Healing 35, Spell crit 4.79%, Spell hit from gear/talents 0%, Mana regen (mp5) out of / while casting 65.51 / 3.01",
+      "Defense: Defense 118, Dodge 4.62%, Parry 0%, Block 5.72%",
+      "Resistances: Fire 0, Nature 0, Frost 0, Shadow 5, Arcane 0"
+    ],
+    "EQUIPPED GEAR": [
+      "Head: Taurajo Headband [ilvl 23, Common, item 279391]",
+      "    Head / Cloth | 28 Armor",
+      "Neck: (empty)",
+      "Shoulder: Slime-encrusted Pads [ilvl 25, Rare, item 6461]",
+      "    Shoulder / Cloth | 32 Armor | Equip: Restores 3 Mana per 5 sec. | Equip: Restores 10 Health per 5 sec. | Requires Level 20",
+      "Back: Robust Cloak of Nature's Wrath [ilvl 25, Uncommon, item 15124]",
+      "    Back | 19 Armor | Equip: Increases damage done by Nature spells and effects by up to 7. | Requires Level 20",
+      "Chest: Rotmender's Garb [ilvl 23, Rare, item 286978]",
+      "    Chest / Cloth | 41 Armor | +10 Intellect | Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects. | Rotmender's Raiment (1/5) | Rotmender's Garb | Rotmender's Sash | Rotmender's Leggings | Rotmender's Treads | Rotmender's Gloves | (2) Set: +5 Shadow Resistance. | (3) Set: +10 Intellect. | (4) Set: When your Mana falls below 15%, restore 200 Mana over 10 sec. Restores twice as much Mana in Haunted and Wasteland areas. May only occur once every 5 min. | (5) Set: Grants your healing spells a chance to heal for an additional 40 Health every 3 sec for 15 sec. | Requires Level 18",
+      "Wrist: Inscribed Leather Bracers [ilvl 17, Uncommon, item 3205]",
+      "    Wrist / Leather | 32 Armor | +3 Intellect | Requires Level 12",
+      "Hands: Rigid Gloves of Nature's Wrath [ilvl 22, Uncommon, item 15115]",
+      "    Hands / Leather | 50 Armor | Equip: Increases damage done by Nature spells and effects by up to 7. | Requires Level 17",
+      "Waist: Wrangler's Belt of Nature's Wrath [ilvl 24, Uncommon, item 15329]",
+      "    Waist / Leather | 47 Armor | Equip: Increases damage done by Nature spells and effects by up to 9. | Requires Level 19",
+      "Legs: Rigid Leggings of Nature's Wrath [ilvl 24, Uncommon, item 15117]",
+      "    Legs / Leather | 73 Armor | Equip: Increases damage done by Nature spells and effects by up to 11. | Requires Level 19",
+      "Feet: Wrangler's Boots of Nature's Wrath [ilvl 25, Uncommon, item 15330]",
+      "    Feet / Leather | 59 Armor | Equip: Increases damage done by Nature spells and effects by up to 9. | Requires Level 20",
+      "Finger 1: Zircon Band of the Bear [ilvl 23, Uncommon, item 11967]",
+      "    Finger | +3 Strength | +3 Stamina | Requires Level 18",
+      "Finger 2: Loop of Sacrifice [ilvl 28, Uncommon, item 281673]",
+      "    Finger | +3 Strength | +5 Intellect",
+      "Trinket 1: (empty)",
+      "Trinket 2: (empty)",
+      "Main hand: Scepter of the Abandoned [ilvl 22, Rare, item 271216]",
+      "    Main Hand / Mace | 17 - 33 Damage / Speed 2.60 | (9.6 damage per second) | +5 Shadow Resistance | Equip: Increases damage and healing done by magical spells and effects by up to 24. | Requires Level 17",
+      "Off hand: Mirror of Rath'mael [ilvl 24, Rare, item 271213]",
+      "    Off Hand / Shield | 547 Armor | 11 Block | +5 Strength | Equip: Increases your chance to Block attacks with a shield by 1.0%. | Requires Level 19",
+      "Ranged / relic: Totem of Charged Flames [ilvl 10, Uncommon, item 263412]",
+      "    Relic / Totem | Classes: Shaman"
+    ],
+    "SKILLS": [
+      "Professions: Alchemy 150/150, Herbalism 144/150",
+      "Secondary Skills: Fishing 90/150",
+      "Weapon Skills: Daggers 1/125, Defense 118/125, Maces 107/125, Staves 90/125, Two-Handed Maces 1/125, Unarmed 14/125"
+    ]
   }
 }

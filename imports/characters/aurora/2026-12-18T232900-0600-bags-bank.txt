@@ -1,0 +1,113 @@
+--- Forever Character Data Exporter v1.3.0, 2026-12-18 23:29, client 1.60.1 (interface 16001) ---
+
+== CHARACTER ==
+Aurora - level 17 Windshaper Skyborne Shaman (Horde)
+Gold: 2g 93s 60c
+
+== BAGS ==
+51 of 52 slots used
+[Armor]
+- Bard's Belt of Healing [ilvl 15, Uncommon, item 6558]
+    Waist / Leather | 39 Armor | Equip: Increases healing done by up to 7 and damage done by up to 2 for all magical spells and effects. | Requires Level 10
+- Bloodspattered Loincloth of Arcane Protection [ilvl 18, Uncommon, item 15493]
+    Legs / Mail | 141 Armor | +3 Stamina | +3 Arcane Resistance | Requires Level 13
+- Calico Belt [ilvl 14, Poor, item 3374]
+    Waist / Cloth | 13 Armor | Requires Level 9
+- Ceremonial Leather Bracers [ilvl 13, Common, item 3312]
+    Wrist / Leather | 27 Armor | Requires Level 8
+- Ceremonial Leather Loincloth [ilvl 17, Uncommon, item 3315]
+    Legs / Leather | 64 Armor | +3 Strength | +3 Spirit | Requires Level 12
+- Garrison Cuffs [ilvl 18, Uncommon, item 270003]
+    Wrist / Mail | 71 Armor | +2 Spirit | Equip: Increases healing done by up to 2 and damage done by up to 1 for all magical spells and effects.
+- Grunt's Belt of Fire Protection [ilvl 20, Uncommon, item 15510]
+    Waist / Mail | 94 Armor | +3 Stamina | +3 Fire Resistance | Requires Level 15
+- Lupine Cloak [ilvl 13, Common, item 15015]
+    Back | 12 Armor | Requires Level 8
+- Ritual Gloves of Spirit [ilvl 20, Uncommon, item 14124]
+    Hands / Cloth | 21 Armor | +5 Spirit | Requires Level 15
+- Slime-encrusted Pads [ilvl 25, Rare, item 6461]
+    Shoulder / Cloth | 32 Armor | Equip: Restores 3 Mana per 5 sec. | Equip: Restores 10 Health per 5 sec. | Requires Level 20
+- Soldier's Armor of Intellect [ilvl 18, Uncommon, item 6545]
+    Chest / Mail | 162 Armor | +5 Intellect | Requires Level 13
+- War Paint Gloves [ilvl 18, Uncommon, item 14726]
+    Hands / Mail | 101 Armor | +3 Strength | +1 Stamina | Requires Level 13
+[Consumable]
+- Crisp Spring Water x24 [Common, item 252031]
+    Use: Restores 191 mana over 18 sec. Must remain seated while drinking.
+- Minor Healing Potion [Common, item 118]
+    Use: Restores 88 to 112 health.
+- Minor Mana Potion [Common, item 2455]
+    Use: Restores 140 to 180 mana. | Requires Level 5
+- Red Delicious Stormapple x3 [Common, item 252032]
+    Use: Restores 294 health over 21 sec. Must remain seated while eating. (1 Sec Cooldown) | Requires Level 5
+- Shiny Red Apple x2 [Common, item 4536]
+    Use: Restores 72 health over 18 sec. Must remain seated while eating.
+[Container]
+- Small Brown Pouch [ilvl 5, Common, item 4496]
+    6 Slot Bag
+[Key]
+- Kolkar Booty Key [Common, item 5020]
+    Use: Opens the Kolkar Booty chest.
+[Miscellaneous]
+- Al'Aketh Cultist's Ear x4 [Common, item 258771]
+    "You can't help but wonder what the Nightclaw plans to do with all these ears."
+- Earth Totem [Common, item 5175]
+- Hearthstone [Common, item 6948]
+    Use: Returns you to Valanaar. Speak to an Innkeeper in a different place to change your home location. (1 Hr Cooldown)
+- Light Feather [Common, item 17056]
+    Crafting Reagent
+- Severed Talon [Poor, item 5114]
+[Quest]
+- 99-Year-Old Port [Common, item 5334]
+    Quest Item
+- Advisor Nazgrel's Instructions [Common, item 285357]
+- Deviate Hide x11 [Common, item 6443]
+    Quest Item
+- Glowing Shard [Common, item 10441]
+    This Item Begins a Quest | Requires Level 15
+- Incantations from the Nether [Common, item 14396]
+    Quest Item | "You're glad you don't understand the runes inscribed on the cover."
+- Spells of Shadow [Common, item 14395]
+    Quest Item | "You know opening this would be a terrible idea."
+- Sunscale Feather [Common, item 5165]
+    Use: Place at a scytheclaw nest. (10 Sec Cooldown)
+[Trade Goods]
+- Briarthorn x8 [Common, item 2450]
+    Crafting Reagent
+- Bruiseweed x15 [Common, item 2453]
+    Crafting Reagent
+- Commonplace Herb Seeds x2 [Uncommon, item 268415]
+    Use: Plant the seed in a Greenhouse to grow it over time. | "Grow in a Greenhouse or combine at a Seed Hybridizer at a camp to unlock its full potential."
+- Crocolisk Meat [Common, item 2924]
+    Crafting Reagent
+- Earthroot x23 [Common, item 2449]
+    Crafting Reagent
+- Empty Vial x18 [Common, item 3371]
+    Crafting Reagent
+- Linen Cloth x25 [Common, item 2589]
+    Crafting Reagent
+- Mageroyal x20 [Common, item 785]
+    Crafting Reagent
+- Peacebloom x15 [Common, item 2447]
+    Crafting Reagent
+- Shadowgem [Uncommon, item 1210]
+    Crafting Reagent
+- Silverleaf x34 [Common, item 765]
+    Crafting Reagent
+- Swiftthistle x2 [Common, item 2452]
+    Crafting Reagent
+- Wool Cloth x4 [Common, item 2592]
+    Crafting Reagent
+[Weapon]
+- Fishing Pole [ilvl 1, Common, item 6256]
+    Two-Hand / Fishing Pole | 2 - 4 Damage / Speed 3.00 | (1.0 damage per second)
+- Living Root [ilvl 23, Rare, item 6631]
+    Two-Hand / Staff | 34 - 51 Damage / Speed 2.90 | (14.7 damage per second) | +2 Stamina | +5 Spirit | +9 Nature Resistance | Equip: Increases healing done by up to 45 and damage done by up to 15 for all magical spells and effects. | Requires Level 18
+- Sizzle Stick [ilvl 23, Uncommon, item 8071]
+    Ranged / Wand | 21 - 39 Fire Damage / Speed 1.70 | (17.6 damage per second) | Equip: Increases damage and healing done by magical spells and effects by up to 2.
+
+== BANK ==
+2 of 48 slots used, recorded 2026-12-17 22:50
+[Miscellaneous]
+- Al'Aketh Cultist's Ear x5 [Common, item 258771]
+- Fire Totem [Common, item 5176]

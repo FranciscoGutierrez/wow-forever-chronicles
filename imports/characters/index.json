@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "rawFiles": [
     {
       "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
@@ -84,6 +84,54 @@
       "character": "luna",
       "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-14 21:48, client 1.60.1 (interface 16001) ---",
       "sha256": "a8f8c5162e1216045dffb76d9b3d700cddecf21a456e3210638cd0366cbe6070"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-18T232900-0600.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-18 23:29, client 1.60.1 (interface 16001) ---",
+      "sha256": "10c735ad161dcf361462e0122af6c6878997d5d8ab2956052dd6e0b687860699"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-19T210600-0600.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-19 21:06, client 1.60.1 (interface 16001) ---",
+      "sha256": "e16befaa5caefb3be32e2f490611a2060edb97dc0b879579c1f90224f9bf5650"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-19T230800-0600.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-19 23:08, client 1.60.1 (interface 16001) ---",
+      "sha256": "98c7f11c2e51180c73cff5fd8f804418839a4939c315ff603a1168cfa28d53c9"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-19T230900-0600.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-19 23:09, client 1.60.1 (interface 16001) ---",
+      "sha256": "117758d990be50a51c7d882c01f3f393de895d80f6d87e8792bad4721eee1f9c"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-19T232300-0600.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-19 23:23, client 1.60.1 (interface 16001) ---",
+      "sha256": "3e6a938ae1f070736b4067758360fcdfc6ab1efbc0056d0e7a0784394849019d"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-20T230000-0600.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.4.0, 2026-12-20 23:00, client 1.60.1 (interface 16001) ---",
+      "sha256": "ce923452c80f1b4ff5580fff01b408b2ec7941528c10262ceedcc2c58cd85dd7"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-22T000600-0600.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.4.0, 2026-12-22 00:06, client 1.60.1 (interface 16001) ---",
+      "sha256": "ee51b0f337ca7f9aeada34e27325516d526d7093668914e0da09ab9f80c075bf"
+    },
+    {
+      "path": "imports/characters/aurora/2026-12-18T232900-0600-bags-bank.txt",
+      "character": "aurora",
+      "header": "--- Forever Character Data Exporter v1.3.0, 2026-12-18 23:29, client 1.60.1 (interface 16001) ---",
+      "sha256": "3821b4aa4f8f124cfede19dbe4a02b0909c46fd947c592786ef5c38f01169201"
     }
   ],
   "latestKnown": {
@@ -121,28 +169,40 @@
     },
     "aurora": {
       "profile": "index.html#aurora",
-      "level": 23,
-      "source": "20 Dec local, player session and level-23 export reported in retrieved conversation excerpts; full export unavailable.",
+      "level": 25,
+      "status": "resting",
+      "title": "Eye of the Storm",
+      "source": "2026-12-22 00:06 local character exporter v1.4.0, full sheet supplied by player",
       "latestDetailedSheet": "data/characters/aurora/current.json",
-      "reportedDate": "2026-12-20",
+      "reportedDate": "2026-12-22",
       "lastDocumentedLocation": {
-        "level": 23,
-        "zone": "The Barrens"
+        "level": 25,
+        "zone": "The Barrens",
+        "subzone": "Camp Taurajo"
       },
       "reportedSnapshot": {
-        "xp": 26946,
-        "xpRequired": 29400,
-        "goldCopper": 100741,
-        "health": 704,
-        "mana": 1188,
-        "armor": 1150,
+        "xp": 3088,
+        "xpRequired": 34000,
+        "restedXp": 1864,
+        "goldCopper": 65946,
+        "health": 680,
+        "mana": 1110,
+        "armor": 994,
         "natureDamage": 71,
         "mainHand": "Scepter of the Abandoned",
-        "offHand": "Mirror of Rath’mael",
-        "elementalPoints": 14,
-        "reverberation": "2/5",
+        "offHand": "Mirror of Rath'mael",
+        "elementalPoints": 16,
+        "reverberation": "3/5",
+        "eyeOfTheStorm": "1/3",
         "exporterVersion": "1.4.0"
-      }
+      },
+      "professions": [
+        "Alchemy 150/150",
+        "Herbalism 144/150"
+      ],
+      "secondarySkills": [
+        "Fishing 90/150"
+      ]
     },
     "celeste": {
       "profile": "index.html#celeste",
@@ -171,6 +231,7 @@
     "Recovered conversation references identify two December 18 Aurora exports (sheet and inventory). Exact full text was not returned. No new original was available from saved file search. Earlier conversation coverage is partial.",
     "Editorial fiction is separate from the progression record.",
     "20 Dec: player conversation retrieval and saved-file search yielded references to Rowan at 25 and Aurora at 19 and 20 (including buffed and baseline sheets), but no complete original text. Daily story uses the documented Scarlet Raven stop; its other people and events are fictional.",
-    "21 Dec: compared repository imports, saved-file search and player conversation excerpts. Level-23 export referenced, full verbatim text unavailable. Failure and later Barrens sheet are documented; encounter phase, killing blow and subsequent group recruitment are unknown."
+    "21 Dec: compared repository imports, saved-file search and player conversation excerpts. Level-23 export referenced, full verbatim text unavailable. Failure and later Barrens sheet are documented; encounter phase, killing blow and subsequent group recruitment are unknown.",
+    "22 Dec: recovered full later Aurora sheets from the conversation (17, 19, 20 x3, 23, 25) plus the 17 bags/bank export; indexed the text transcriptions, added seven normalized observations while keeping the original nine. Final level-25 snapshot and milestone are confirmed."
   ]
 }
