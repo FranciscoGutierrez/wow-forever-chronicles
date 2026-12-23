@@ -875,5 +875,55 @@
       "#scarlet"
     ],
     "source": "Player conversation, 21 December 2026"
+  },
+  {
+    "id": "celeste-level12",
+    "locationId": null,
+    "characters": [
+      "celeste"
+    ],
+    "date": "2026-12-22",
+    "level": 12,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 12 in Dolanaar",
+      "es": "Nivel 12 en Dolanaar"
+    },
+    "summary": {
+      "en": "Character sheet places Celeste in Dolanaar.",
+      "es": "La ficha sitúa a Celeste en Dolanaar."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#a-bundle-for-orgrimmar"
+    ],
+    "source": "22 December player character-sheet excerpts."
+  },
+  {
+    "id": "celeste-level13",
+    "locationId": null,
+    "characters": [
+      "celeste"
+    ],
+    "date": "2026-12-22",
+    "level": 13,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 13 in Darnassus",
+      "es": "Nivel 13 en Darnassus"
+    },
+    "summary": {
+      "en": "Character sheet places Celeste in Darnassus.",
+      "es": "La ficha sitúa a Celeste en Darnassus."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#a-bundle-for-orgrimmar"
+    ],
+    "source": "22 December player character-sheet excerpts."
   }
 ]

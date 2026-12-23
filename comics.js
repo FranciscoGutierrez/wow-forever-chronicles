@@ -161,6 +161,12 @@ const comicStrips = [
     title: ['The Taurajo Headband', 'La banda de Taurajo'], published: '2026-12-22', cover: 1,
     synopsis: ['At Camp Taurajo, Aurora adjusts the headband she already owns. Sorrow Wing can wait. A scene from Eye of the Storm.', 'En Camp Taurajo, Aurora se acomoda la banda que ya tiene. Sorrow Wing puede esperar. Una escena de El ojo de la tormenta.'],
     panels: [['Aurora lifts one hand to the plain band across her silver hair, with the grasslands of Taurajo behind her.', 'Aurora se lleva una mano a la banda que le sujeta el pelo plateado. Detrás se extienden los pastizales de Taurajo.']]
+  },
+  {
+    id: 'comic-the-loose-stem', folder: 'the-loose-stem', character: 'Celeste Dreamshard',
+    title: ['The Bruised Stem', 'El tallo magullado'], published: '2026-12-23', cover: 1,
+    synopsis: ['On a bench in Darnassus, Celeste loosens the string around the herbs she had picked out for Aurora. A scene from today’s fiction.', 'En una banca de Darnassus, Celeste afloja el cordel de las hierbas que había escogido para Aurora. Escena de la ficción de hoy.'],
+    panels: [['Celeste loosens the string and examines a single stem from her bundle of herbs.', 'Celeste afloja el cordel y examina un tallo de su manojo de hierbas.']]
   }
 ];
 

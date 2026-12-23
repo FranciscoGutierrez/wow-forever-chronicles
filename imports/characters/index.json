@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "rawFiles": [
     {
       "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
@@ -222,7 +222,7 @@
     "celeste": {
       "profile": "index.html#celeste",
       "role": "Mother of Luna and Aurora",
-      "level": null,
+      "level": 13,
       "professionPlan": {
         "decidedOn": "2026-12-22",
         "throughLevel": 25,
@@ -231,8 +231,24 @@
           "Skinning"
         ],
         "atLevel25": "Reconsider Alchemy",
-        "status": "planned"
-      }
+        "status": "professions confirmed; Alchemy decision pending"
+      },
+      "reportedDate": "2026-12-22",
+      "lastDocumentedLocation": {
+        "level": 13,
+        "zone": "Darnassus"
+      },
+      "professions": {
+        "Herbalism": "74/150",
+        "Skinning": "44/75"
+      },
+      "reportedSnapshot": {
+        "mainHand": "Gritroot Staff",
+        "head": null,
+        "capturedAt": "2026-12-22T23:36:00-06:00",
+        "exporterVersion": "1.4.0"
+      },
+      "source": "Recovered player character-sheet excerpts from Dolanaar and Darnassus; original text incomplete."
     },
     "scarlet": {
       "profile": "index.html#scarlet",
@@ -251,7 +267,8 @@
     "Luna: Arcane, Tailoring and Enchanting; no Cooking.",
     "Aurora: Elemental, Herbalism and Alchemy; no Cooking.",
     "Rowan plans to replace Herbalism with Leatherworking. Training has not been recorded.",
-    "Celeste plans Herbalism and temporary Skinning until the level-25 review. Training ranks were not verified."
+    "Celeste plans Herbalism and temporary Skinning until the level-25 review. Training ranks were not verified.",
+    "Celeste: temporary Skinning and Herbalism confirmed in the level-13 sheets. Bank herbs, reconsider Alchemy at 25. Planned build: 32/0/19 with Swiftmend."
   ],
   "coverage": [
     "Repository raw imports indexed by exact file content. Existing normalized snapshots remain in data/characters.",
@@ -260,6 +277,7 @@
     "20 Dec: player conversation retrieval and saved-file search yielded references to Rowan at 25 and Aurora at 19 and 20 (including buffed and baseline sheets), but no complete original text. Daily story uses the documented Scarlet Raven stop; its other people and events are fictional.",
     "21 Dec: compared repository imports, saved-file search and player conversation excerpts. Level-23 export referenced, full verbatim text unavailable. Failure and later Barrens sheet are documented; encounter phase, killing blow and subsequent group recruitment are unknown.",
     "22 Dec: recovered full later Aurora sheets from the conversation (17, 19, 20 x3, 23, 25) plus the 17 bags/bank export; indexed the text transcriptions, added seven normalized observations while keeping the original nine. Final level-25 snapshot and milestone are confirmed.",
-    "22 Dec daily edition: verified the eight already indexed Aurora files against the repository. Player conversations confirmed Scarlet at 10 and Celeste’s profession plan. Saved-file search and returned excerpts supplied no additional complete original."
+    "22 Dec daily edition: verified the eight already indexed Aurora files against the repository. Player conversations confirmed Scarlet at 10 and Celeste’s profession plan. Saved-file search and returned excerpts supplied no additional complete original.",
+    "23 Dec: checked repository raw imports, saved-file search and player conversations. Retrieved references and selected fields for Celeste at 12 (Dolanaar) and 13 (two Darnassus sheets), not complete source text. No raw import added. The published rotation roadmap distinguishes confirmed milestones 25 and 35 from later proposals."
   ]
 }
