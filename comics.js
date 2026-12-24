@@ -167,6 +167,12 @@ const comicStrips = [
     title: ['The Bruised Stem', 'El tallo magullado'], published: '2026-12-23', cover: 1,
     synopsis: ['On a bench in Darnassus, Celeste loosens the string around the herbs she had picked out for Aurora. A scene from today’s fiction.', 'En una banca de Darnassus, Celeste afloja el cordel de las hierbas que había escogido para Aurora. Escena de la ficción de hoy.'],
     panels: [['Celeste loosens the string and examines a single stem from her bundle of herbs.', 'Celeste afloja el cordel y examina un tallo de su manojo de hierbas.']]
+  },
+  {
+    id: 'comic-under-the-chair', folder: 'under-the-chair', character: 'Luna Dreamshard',
+    title: ['Under the Chair', 'Debajo de la silla'], published: '2026-12-24', cover: 1,
+    synopsis: ['Luna recognizes the slip of paper keeping a chair steady at the Alliance auction counter. A scene from the chronicle.', 'En la casa de subastas de la Alianza, Luna reconoce el papelito que calza una silla. Escena de la crónica.'],
+    panels: [['Luna kneels beside a wooden chair and draws a folded receipt from under its leg.', 'Luna se arrodilla junto a una silla de madera y saca un recibo doblado de debajo de la pata.']]
   }
 ];
 
