@@ -173,6 +173,12 @@ const comicStrips = [
     title: ['Under the Chair', 'Debajo de la silla'], published: '2026-12-24', cover: 1,
     synopsis: ['Luna recognizes the slip of paper keeping a chair steady at the Alliance auction counter. A scene from the chronicle.', 'En la casa de subastas de la Alianza, Luna reconoce el papelito que calza una silla. Escena de la crónica.'],
     panels: [['Luna kneels beside a wooden chair and draws a folded receipt from under its leg.', 'Luna se arrodilla junto a una silla de madera y saca un recibo doblado de debajo de la pata.']]
+  },
+  {
+    id: 'comic-let-it-run', folder: 'let-it-run', character: 'Aveline Ravenshade',
+    title: ["Another Handspan","Otro palmo de sedal"], published: '2026-12-26', cover: 1, width: 900, height: 1600,
+    synopsis: ["Aveline lets the line slip through her bare fingers as the fish turns under the bridge.","El pez da la vuelta bajo el puente y Aveline deja correr el sedal entre los dedos."],
+    panels: [["Aveline lets out a handline from the canal steps as a fish turns in the water.","Aveline suelta sedal desde los escalones del canal mientras un pez da la vuelta en el agua."]]
   }
 ];
 
@@ -186,7 +192,7 @@ const comicStrips = [
   const panelPath = (strip, number) => `comics/${strip.folder}/${number}.webp`;
   const covers = comicStrips.map(strip => `
     <a class="comic-cover" href="#${strip.id}">
-      <img src="${panelPath(strip, strip.cover)}" width="623" height="623" loading="lazy" alt="">
+      <img src="${panelPath(strip, strip.cover)}" width="${strip.width || 623}" height="${strip.height || 623}" loading="lazy" alt="">
       <h2>${localized(strip.title)}</h2><p class="sub">${strip.character}</p>
     </a>`).join('');
   gallery.innerHTML = `<h1>${localized(['Comics', 'Cómics'])}</h1><div class="comic-shelf">${covers}</div>`;
@@ -236,7 +242,7 @@ const comicStrips = [
     section.id = strip.id;
     section.hidden = true;
     const [en, es] = strip.panels[strip.cover - 1];
-    const frames = `<img width="623" height="623" loading="lazy" decoding="async" src="${panelPath(strip, strip.cover)}"
+    const frames = `<img width="${strip.width || 623}" height="${strip.height || 623}" loading="lazy" decoding="async" src="${panelPath(strip, strip.cover)}"
            alt="${en}" data-comic-en="${en}" data-comic-es="${es}">`;
     const date = new Date(strip.published + 'T00:00:00Z');
     section.innerHTML = `<article class="silent-strip">
