@@ -179,6 +179,29 @@ const comicStrips = [
     title: ["Another Handspan","Otro palmo de sedal"], published: '2026-12-26', cover: 1, width: 900, height: 1600,
     synopsis: ["Aveline lets the line slip through her bare fingers as the fish turns under the bridge.","El pez da la vuelta bajo el puente y Aveline deja correr el sedal entre los dedos."],
     panels: [["Aveline lets out a handline from the canal steps as a fish turns in the water.","Aveline suelta sedal desde los escalones del canal mientras un pez da la vuelta en el agua."]]
+  },
+  {
+    "id": "comic-a-finger-above-the-stone",
+    "folder": "a-finger-above-the-stone",
+    "character": "Celeste Dreamshard",
+    "title": [
+      "A Finger Above the Stone",
+      "A un dedo del piso"
+    ],
+    "published": "2026-12-27",
+    "cover": 1,
+    "width": 900,
+    "height": 1599,
+    "synopsis": [
+      "Celeste times her steps to a smith’s hammer as she leaves the High Seat.",
+      "Al salir del Trono, Celeste acompasa sus pasos al martillo de un herrero."
+    ],
+    "panels": [
+      [
+        "Celeste carries her upright staff just clear of the stone as she passes through a dwarven doorway.",
+        "Celeste pasa por un portal enano con el bastón vertical, sin que la punta toque la piedra."
+      ]
+    ]
   }
 ];
 

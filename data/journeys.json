@@ -917,13 +917,63 @@
       "es": "Nivel 13 en Darnassus"
     },
     "summary": {
-      "en": "Character sheet places Celeste in Darnassus.",
-      "es": "La ficha sitúa a Celeste en Darnassus."
+      "en": "At 23:36 the v1.4.0 sheet records Gritroot Staff, an empty head slot, Herbalism 74/150 and Skinning 44/75.",
+      "es": "A las 23:36, la ficha v1.4.0 registra Gritroot Staff, la ranura de cabeza vacía, Herboristería en 74/150 y Desuello en 44/75."
     },
     "relatedContent": [
       "#celeste",
       "#a-bundle-for-orgrimmar"
     ],
     "source": "22 December player character-sheet excerpts."
+  },
+  {
+    "id": "celeste-level14",
+    "locationId": null,
+    "characters": [
+      "celeste"
+    ],
+    "date": "2026-12-26",
+    "level": 14,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 14 in Mist’s Edge, Darkshore",
+      "es": "Nivel 14 en Costa Oscura"
+    },
+    "summary": {
+      "en": "Gritroot Staff equipped. Starlight Wrath 5/5, Herbalism 77/150 and Skinning 62/75.",
+      "es": "Con Gritroot Staff equipado. Starlight Wrath en 5/5, Herboristería en 77/150 y Desuello en 62/75."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#the-floor-at-the-high-seat"
+    ],
+    "source": "2026-12-26 player character-sheet excerpt."
+  },
+  {
+    "id": "celeste-level16",
+    "locationId": null,
+    "characters": [
+      "celeste"
+    ],
+    "date": "2026-12-27",
+    "level": 16,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 16 in the High Seat, Ironforge",
+      "es": "Nivel 16 en el Trono de Forjaz"
+    },
+    "summary": {
+      "en": "Golemheart Stave equipped. Moonglow 3/3.",
+      "es": "Con Golemheart Stave equipado y Moonglow en 3/3."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#the-floor-at-the-high-seat"
+    ],
+    "source": "2026-12-27 player character-sheet excerpt."
   }
 ]
