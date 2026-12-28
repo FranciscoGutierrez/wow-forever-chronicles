@@ -975,5 +975,55 @@
       "#the-floor-at-the-high-seat"
     ],
     "source": "2026-12-27 player character-sheet excerpt."
+  },
+  {
+    "id": "celeste-level17",
+    "locationId": "loch-modan",
+    "characters": [
+      "celeste"
+    ],
+    "date": "2026-12-27",
+    "level": 17,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 17 at Silver Stream Mine",
+      "es": "Nivel 17 en la mina de Loch Modan"
+    },
+    "summary": {
+      "en": "20:31. Golemheart Stave equipped; Herbalism 80/150, Skinning 75/75, Fishing 78/150. Two talent points available.",
+      "es": "20:31. Golemheart Stave equipado, Herboristería 80/150, Desuello 75/75 y Pesca 78/150. Dos puntos de talento disponibles."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#the-crow-that-rode-sideways"
+    ],
+    "source": "2026-12-27 player character-sheet excerpt."
+  },
+  {
+    "id": "celeste-level18",
+    "locationId": null,
+    "characters": [
+      "celeste"
+    ],
+    "date": "2026-12-28",
+    "level": 18,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 18 at the Molsen Farm",
+      "es": "Nivel 18 en la granja de los Molsen"
+    },
+    "summary": {
+      "en": "00:52. Westfall. Nature’s Majesty 2/2 with one point still available.",
+      "es": "00:52. Páramos de Poniente. Nature’s Majesty en 2/2 y un punto todavía disponible."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#the-crow-that-rode-sideways"
+    ],
+    "source": "2026-12-28 player character-sheet excerpt."
   }
 ]

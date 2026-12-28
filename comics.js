@@ -202,6 +202,29 @@ const comicStrips = [
         "Celeste pasa por un portal enano con el bastón vertical, sin que la punta toque la piedra."
       ]
     ]
+  },
+  {
+    "id": "comic-three-fence-posts",
+    "folder": "three-fence-posts",
+    "character": "Celeste Dreamshard",
+    "title": [
+      "Three Fence Posts",
+      "Tres postes de cerca"
+    ],
+    "published": "2026-12-28",
+    "cover": 1,
+    "width": 900,
+    "height": 1599,
+    "synopsis": [
+      "Celeste waits for the crow to reach the red wool before crossing the field.",
+      "Celeste espera a que el cuervo llegue a la hebra roja antes de cruzar el trigal."
+    ],
+    "panels": [
+      [
+        "Celeste slips through a gap in the fence as a crow rides away above the standing wheat.",
+        "Celeste se cuela por un hueco en la cerca mientras el cuervo se aleja por encima del trigal."
+      ]
+    ]
   }
 ];
 
