@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "rawFiles": [
     {
       "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
@@ -309,6 +309,7 @@
     "24 Dec: checked raw imports, saved files and retrieved player conversation excerpts. No new full exporter text available. No city or exact blended cost verified for the wool purchases. The separate Celeste adventure on 23 Dec was a narrative simulation; it supplies no server progression or inventory.",
     "26 Dec: checked repository imports, the published archive, saved-file search and available player-conversation excerpts. Celeste sheets at levels 5, 12 and 13 and spell lists were referenced; no complete additional original text was returned. No new 25–26 Dec play was verified. The canal scene draws on Aveline’s archived 15 Dec export and records no catch or progression.",
     "27 Dec: compared repository imports, saved files and player conversation retrieval. The 26 Dec 21:13 and 27 Dec 01:59 Celeste sheets were referenced with selected fields. No complete verbatim export returned. Acquisition of Golemheart Stave, dungeon participation and later purchases are unconfirmed.",
-    "28 Dec: compared repository raw imports, published archive, available player conversation excerpts and saved-file search. Retrieved selected fields for Celeste at levels 17 and 18, but neither full export nor another unarchived original was available verbatim. No subsequent talent assignment verified. The farm crossing is editorial fiction."
+    "28 Dec: compared repository raw imports, published archive, available player conversation excerpts and saved-file search. Retrieved selected fields for Celeste at levels 17 and 18, but neither full export nor another unarchived original was available verbatim. No subsequent talent assignment verified. The farm crossing is editorial fiction.",
+    "29 Dec: checked indexed imports, published chronicles, saved files and available player-conversation excerpts. The Celeste level-17 and level-18 exports were identified as v1.4.0; their full literal bodies were not returned. No later gameplay confirmed. This edition draws on the Witherstorm siblings’ profiles and recorded Hillsbrad locations; the portrait sitting is fiction."
   ]
 }

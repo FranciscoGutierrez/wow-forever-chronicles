@@ -225,6 +225,29 @@ const comicStrips = [
         "Celeste se cuela por un hueco en la cerca mientras el cuervo se aleja por encima del trigal."
       ]
     ]
+  },
+  {
+    "id": "comic-hold-that-angle",
+    "folder": "hold-that-angle",
+    "character": "Rosaline Witherstorm",
+    "title": [
+      "Hold That Angle",
+      "Quédate así"
+    ],
+    "published": "2026-12-29",
+    "cover": 1,
+    "width": 900,
+    "height": 1439,
+    "synopsis": [
+      "Rosaline sits for a portrait by lamplight at Tarren Mill.",
+      "En Molino Tarren, Rosaline posa para su hermano a la luz del farol."
+    ],
+    "panels": [
+      [
+        "Rayven raises a lantern beside Rosaline to cast her profile onto paper on a shutter.",
+        "Rayven levanta el farol junto a Rosaline para proyectar su perfil sobre el papel en un postigo."
+      ]
+    ]
   }
 ];
 
