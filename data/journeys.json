@@ -1025,5 +1025,30 @@
       "#the-crow-that-rode-sideways"
     ],
     "source": "2026-12-28 player character-sheet excerpt."
+  },
+  {
+    "id": "rowan-ghostfang-dun-morogh",
+    "locationId": null,
+    "characters": [
+      "rowan"
+    ],
+    "date": "2026-11-22",
+    "level": null,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Ghostfang in Dun Morogh",
+      "es": "Ghostfang en Dun Morogh"
+    },
+    "summary": {
+      "en": "Rowan found Ghostfang with Garfield still active, stabled Garfield in Kharanos and returned to tame Ghostfang.",
+      "es": "Rowan encontró a Ghostfang cuando aún iba con Garfield. Dejó a Garfield en el establo de Kharanos y volvió para domesticar a Ghostfang."
+    },
+    "relatedContent": [
+      "#rowan",
+      "#the-long-way-back-to-ghostfang"
+    ],
+    "source": "Player conversation, 22 November 2026, including confirmation of the tame."
   }
 ]

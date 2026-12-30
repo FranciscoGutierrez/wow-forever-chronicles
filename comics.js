@@ -248,6 +248,29 @@ const comicStrips = [
         "Rayven levanta el farol junto a Rosaline para proyectar su perfil sobre el papel en un postigo."
       ]
     ]
+  },
+  {
+    "id": "comic-the-open-palm",
+    "folder": "the-open-palm",
+    "character": "Rowan Ravenshade",
+    "title": [
+      "An Open Palm",
+      "La mano abierta"
+    ],
+    "published": "2026-12-30",
+    "cover": 1,
+    "width": 900,
+    "height": 1439,
+    "synopsis": [
+      "Back on the snowy slope, Rowan gives Ghostfang room to approach.",
+      "De vuelta en la cuesta nevada, Rowan le deja espacio a Ghostfang para acercarse."
+    ],
+    "panels": [
+      [
+        "Kneeling beneath snowy firs, Rowan holds out a bare hand toward Ghostfang.",
+        "Arrodillado entre abetos nevados, Rowan le tiende la mano desnuda a Ghostfang."
+      ]
+    ]
   }
 ];
 
