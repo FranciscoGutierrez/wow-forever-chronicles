@@ -271,6 +271,29 @@ const comicStrips = [
         "Arrodillado entre abetos nevados, Rowan le tiende la mano desnuda a Ghostfang."
       ]
     ]
+  },
+  {
+    "id": "comic-the-ring-on-the-awl",
+    "folder": "the-ring-on-the-awl",
+    "character": "Luna Dreamshard",
+    "title": [
+      "The Ring on the Awl",
+      "El anillo en la lezna"
+    ],
+    "published": "2026-12-31",
+    "cover": 1,
+    "width": 900,
+    "height": 1599,
+    "synopsis": [
+      "Two women finish a quiet inspection at a leather stall on the Tradesmen’s Terrace.",
+      "En un puesto del Bancal de los Mercaderes, dos mujeres terminan de examinar un anillo."
+    ],
+    "panels": [
+      [
+        "A leatherworker tips an awl so the ring slips into Luna’s waiting hand.",
+        "Una talabartera inclina la lezna para deslizar el anillo hasta la mano de Luna."
+      ]
+    ]
   }
 ];
 
