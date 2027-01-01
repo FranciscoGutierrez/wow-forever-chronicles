@@ -294,6 +294,29 @@ const comicStrips = [
         "Una talabartera inclina la lezna para deslizar el anillo hasta la mano de Luna."
       ]
     ]
+  },
+  {
+    "id": "comic-two-cups-of-water",
+    "folder": "two-cups-of-water",
+    "character": "Aurora Dreamshard",
+    "title": [
+      "Two Cups of Water",
+      "Dos tazas de agua"
+    ],
+    "published": "2027-01-01",
+    "cover": 1,
+    "width": 900,
+    "height": 1599,
+    "synopsis": [
+      "With the cork still in place, Aurora finds a way to put a little colour into the toast.",
+      "Con la botella todavía sellada, Aurora encuentra cómo darle un poco de color al brindis."
+    ],
+    "panels": [
+      [
+        "Aurora holds the wine bottle up to the fire, casting a plum-red patch of light into the troll’s cup.",
+        "Aurora sostiene la botella a contraluz y una mancha color ciruela cae sobre la taza del trol."
+      ]
+    ]
   }
 ];
 

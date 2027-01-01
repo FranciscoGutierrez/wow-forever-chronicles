@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "rawFiles": [
     {
       "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
@@ -317,6 +317,7 @@
     "28 Dec: compared repository raw imports, published archive, available player conversation excerpts and saved-file search. Retrieved selected fields for Celeste at levels 17 and 18, but neither full export nor another unarchived original was available verbatim. No subsequent talent assignment verified. The farm crossing is editorial fiction.",
     "29 Dec: checked indexed imports, published chronicles, saved files and available player-conversation excerpts. The Celeste level-17 and level-18 exports were identified as v1.4.0; their full literal bodies were not returned. No later gameplay confirmed. This edition draws on the Witherstorm siblings’ profiles and recorded Hillsbrad locations; the portrait sitting is fiction.",
     "30 Dec: checked raw imports, published profiles and archives, saved files and player-conversation excerpts. Recovered Rowan’s November account of stabling Garfield in Kharanos and taming Ghostfang in Dun Morogh. No later WoW progression or new full exporter text was returned. The snow, bucket, poses and animal designs in this edition are illustrative.",
-    "31 Dec: consulted archived Luna sheets, latest profiles, published editions, saved-file search and available player-conversation excerpts. No new complete exporter text or Forever progression was recovered. Source for today’s fiction: Luna’s 13 Dec 11:33 Darnassus sheet. The ring inscription is documented; the initials are not identified."
+    "31 Dec: consulted archived Luna sheets, latest profiles, published editions, saved-file search and available player-conversation excerpts. No new complete exporter text or Forever progression was recovered. Source for today’s fiction: Luna’s 13 Dec 11:33 Darnassus sheet. The ring inscription is documented; the initials are not identified.",
+    "1 Jan: consulted existing character and inventory imports, published profiles, archives, saved files and recoverable player conversations. No additional complete Forever exporter text or new gameplay milestone was recovered. The two 18 Dec 23:29 Aurora records establish the location and inventory; the New Year edition’s campfire scene is fiction."
   ]
 }
