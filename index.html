@@ -64,10 +64,10 @@ header{margin-bottom:18px}
 #episode{border-top:1px solid #3a4944;max-width:none;margin-bottom:16px}
 #daily{color:#dfbc80;font:500 12px system-ui;letter-spacing:.16em;text-transform:uppercase;margin:23px 0 16px}
 @media(max-width:690px){#heroes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 5px}.house{grid-column:span 2}.house:first-child{grid-column:span 3}.house:last-child{grid-area:1/4/2/5}#heroes :is(img,i){width:min(15vw,64px)}#heroes b{font-size:15px}}
-</style>
+#languages{display:flex;gap:2px;margin-left:auto}#languages button{padding:10px 8px;color:#afbeb8;font-size:13px}#languages button[aria-pressed=true]{color:#efca88;box-shadow:inset 0 -2px #e1bd82}header{align-items:center;gap:12px}@media(max-width:455px){header small{display:none}}</style>
 <main>
 
-<header><h1>Personajes</h1><small>WoW Forever</small></header>
+<header><h1>Personajes</h1><small>WoW Forever</small><div id="languages" role="group" aria-label="Idioma / Language"><button lang="en" aria-label="English">EN</button><button lang="es" aria-label="Español">ES</button></div></header>
 <div id="heroes" role="group" aria-label="Seleccionar personaje"></div>
 <details id="celeste" name="roster">
 <summary><i aria-hidden="true" style="background:url('./comics/the-loose-stem/1.webp') 36% 0 / 214% auto no-repeat"></i><span><b>Celeste Dreamshard</b><small>Druida · Balance</small></span><strong>Nv. 20</strong></summary>
@@ -171,7 +171,46 @@ header{margin-bottom:18px}
 </figure>
 <footer><a href="archivo.html#chronicles">Archivo de crónicas</a></footer>
 </main>
-<script src="comics.js?v=armory1"></script>
+<script>(()=>{
+const words={
+'Personajes':'Characters','Seleccionar personaje':'Select a character','Archivo de crónicas':'Chronicle archive','Historietas':'Comics','Anterior':'Previous','Al azar':'Random','Siguiente':'Next','Daily Pic':'Daily Pic',
+'Druida':'Druid','Maga':'Mage','Arcano':'Arcane','Chamana':'Shaman','Guerrera':'Warrior','Protección':'Protection','Cazador':'Hunter','Puntería':'Marksmanship','Pícaro':'Rogue','Sutileza':'Subtlety','Paladina':'Paladin','Sacerdotisa':'Priest','Disciplina prevista':'Discipline (planned)','Nv.':'Lv.',
+'Origen':'Origin','Registro':'Recorded','Ubicación':'Location','Hermandad':'Guild','Experiencia':'Experience','Oro':'Gold','Recursos':'Resources','Atributos':'Attributes','Hechizos':'Spells','Maná cada 5 s':'Mana per 5 sec','Cuerpo a cuerpo':'Melee','Profesiones':'Professions','Talentos':'Talents','Equipo':'Equipment','Elfa de la noche':'Night Elf','Alianza':'Alliance','Horda':'Horde','Humana':'Human','Humano':'Human','Renegado':'Forsaken','Renegada':'Forsaken',' de descanso':' rested','1 ene 2027':'Jan 1, 2027','15 dic 2026':'Dec 15, 2026','17 dic 2026':'Dec 17, 2026',
+'Vida':'Health','Maná':'Mana','Armadura':'Armor','Energía':'Energy','Ira':'Rage','Fuerza':'Strength','Agilidad':'Agility','Aguante':'Stamina','Intelecto':'Intellect','Espíritu':'Spirit','Daño y sanación':'Damage and healing','Crítico':'Crit','Golpe':'Hit','fuera de lanzamiento':'while not casting','al lanzar':'while casting','Poder de ataque':'Attack power','Daño':'Damage','nivel':'level','Nivel de objeto':'Item level','Nivel':'Level','Sin equipo registrado':'No equipment recorded','Evolución':'Progression','Escala de 0 a 100 · — sin registro':'Scale 0–100 · — not recorded','Sin atributos registrados.':'No attributes recorded.','Se necesitan dos niveles con mediciones para mostrar la evolución.':'Progression requires measurements at two levels.','Última captura por nivel disponible. Los beneficios temporales pueden cambiar los valores.':'Latest snapshot at each recorded level. Temporary buffs may affect these values.',
+'Cabeza':'Head','Cuello':'Neck','Hombros':'Shoulders','Espalda':'Back','Pecho':'Chest','Muñecas':'Wrists','Manos':'Hands','Cintura':'Waist','Piernas':'Legs','Pies':'Feet','Anillo':'Ring','Abalorio':'Trinket','Mano principal':'Main hand','Mano secundaria':'Off hand','A distancia':'Ranged','Aguante e intelecto':'Stamina and intellect','Intelecto y espíritu':'Intellect and spirit','daño y sanación con hechizos':'spell damage and healing','daño':'damage','Velocidad':'Speed'};
+const keys=Object.keys(words).sort((a,b)=>b.length-a.length);
+const pattern=new RegExp(keys.map(k=>k.replaceAll('.','\\.')).join('|'),'g');
+let lang='es';try{if(localStorage.getItem('chronicles-language')==='en')lang='en'}catch{}
+const tr=t=>lang==='en'?t.replace(pattern,k=>words[k]):t;
+const originals=new WeakMap();
+function apply(root){
+ const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=tree.nextNode()){
+   if(n.parentElement.closest('summary,#daily,#caption,#edition,#languages,script,style'))continue;
+   if(!originals.has(n))originals.set(n,n.data);
+   n.data=tr(originals.get(n));
+ }
+ for(const el of root.querySelectorAll('[aria-label],[title]')){
+   if(el.closest('#languages'))continue;
+   for(const a of ['aria-label','title'])if(el.hasAttribute(a)){
+     const key='data-base-'+a;
+     if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(a));
+     el.setAttribute(a,tr(el.getAttribute(key)));
+   }
+ }
+}
+function change(next){
+ lang=next;document.documentElement.lang=lang;
+ document.title=tr('Personajes · WoW Forever');
+ try{localStorage.setItem('chronicles-language',lang)}catch{}
+ for(const b of document.querySelectorAll('#languages button'))b.setAttribute('aria-pressed',b.lang===lang);
+ document.getElementById('daily').textContent=lang==='en'?'Daily Pic':'Imagen del día';
+ apply(document.querySelector('main'));
+ window.dispatchEvent(new Event('armorylanguage'));
+}
+document.querySelectorAll('#languages button').forEach(b=>b.onclick=()=>change(b.lang));
+window.armoryLocale={tr,apply,init:()=>change(lang)};
+})();</script><script src="comics.js?v=bilingual2"></script>
 <script>
 const heroes=document.getElementById('heroes');
 const cards=[...document.querySelectorAll('details[name=roster]')];
@@ -231,6 +270,19 @@ function hide(){tip.hidden=true;owner?.removeAttribute('aria-describedby');owner
 addEventListener('scroll',hide,true);addEventListener('resize',hide);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 document.addEventListener('pointerdown',e=>{if(!owner?.contains(e.target))hide()});
+function tooltipText(t){
+ if(document.documentElement.lang==='en')return armoryLocale.tr(t);
+ if(t.startsWith('"Deep dents'))return '«Los arañazos y las abolladuras deslucen el intrincado diseño kaldorei. En el interior aún se lee: Siempre con amor, KG».';
+ if(t.startsWith('"Dwarves'))return '«Los enanos no son famosos por su sutileza».';
+ if(t.startsWith('(4) Set'))return '(4) Conjunto: Al bajar del 15% de maná, recuperas 200 de maná en 10 s, el doble en zonas embrujadas y baldías. Una vez cada 5 min.';
+ if(t.startsWith('(5) Set'))return '(5) Conjunto: Tus hechizos de sanación pueden restaurar 40 de vida adicionales cada 3 s durante 15 s.';
+ return t.replace('Increases damage and healing done by magical spells and effects by up to','Aumenta el daño y la sanación de tus hechizos hasta en')
+ .replace('Increases damage done by Arcane spells and effects by up to','Aumenta el daño arcano hasta en').replace('Increases damage done by Nature spells and effects by up to','Aumenta el daño de naturaleza hasta en')
+ .replace('Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects.','Aumenta la sanación hasta en 11 y el daño de hechizos hasta en 4.')
+ .replace('Increases your chance to Block attacks with a shield by 1.0%.','Aumenta un 1.0% la probabilidad de bloquear con escudo.')
+ .replace('Requires Level','Requiere nivel').replace('Enchanted:','Encantamiento:').replace('Equip:','Equipar:').replace('Restores','Recupera').replace('per 5 sec.','cada 5 s.').replace('damage per second','daño por segundo').replace('Arcane Damage','Daño arcano').replace('Fire Resistance','Resistencia al Fuego').replace('Shadow Resistance','Resistencia a las Sombras').replace('Set:','Conjunto:').replace(' and ',' y ')
+ .replace(/\b(Head|Neck|Shoulder|Back|Chest|Wrist|Hands|Waist|Legs|Feet|Finger|Main Hand|Off Hand|Two-Hand|One-Hand|Ranged|Wand|Staff|Cloth|Leather|Mail|Strength|Spirit|Stamina|Intellect|Agility|Armor|Mana|Health|Damage|Speed|Mace|Shield|Block|Relic|Totem|Classes|Shaman|Unique-Equipped|Axe|Gun)\b/g,k=>({'Main Hand':'Mano principal','Off Hand':'Mano secundaria','Two-Hand':'Dos manos','One-Hand':'Una mano','Unique-Equipped':'Único equipado',Head:'Cabeza',Neck:'Cuello',Shoulder:'Hombros',Back:'Espalda',Chest:'Pecho',Wrist:'Muñecas',Hands:'Manos',Waist:'Cintura',Legs:'Piernas',Feet:'Pies',Finger:'Dedo',Ranged:'A distancia',Wand:'Varita',Staff:'Bastón',Cloth:'Tela',Leather:'Cuero',Mail:'Malla',Strength:'Fuerza',Spirit:'Espíritu',Stamina:'Aguante',Intellect:'Intelecto',Agility:'Agilidad',Armor:'Armadura',Mana:'Maná',Health:'Vida',Damage:'Daño',Speed:'Velocidad',Mace:'Maza',Shield:'Escudo',Block:'Bloqueo',Relic:'Reliquia',Totem:'Tótem',Classes:'Clases',Shaman:'Chamán',Axe:'Hacha',Gun:'Arma de fuego'})[k]);
+}
 function render(card){
  if(!card.open||card.querySelector('.sheet'))return;
  const id=card.id, eq=gear[id]||{}, rows=historyData[id], summary=card.querySelector('summary');
@@ -240,7 +292,7 @@ function render(card){
  const col=list=>'<div class="slotcol">'+list.map(slot).join('')+'</div>';
  panel.innerHTML='<div class="doll">'+col([0,1,2,3,4,5,6,14])+'<div class="portrait"><div>'+summary.querySelector('b').textContent+'<small>'+summary.querySelector('strong').textContent+' · '+summary.querySelector('small').textContent+'</small></div></div>'+col([7,8,9,10,11,12,13,15,16])+'</div><output aria-live="polite">Sin equipo registrado</output><div class="charts"><div><h3>Atributos'+(id==='rosaline'?' · Nv. 23':'')+'</h3></div><div><h3>Evolución</h3></div></div>';
  panel.style.setProperty('--art',src?'url("'+src+'")':'radial-gradient(circle,#65404a,#20151c)');
- const select=b=>{panel.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));const i=b.dataset.slot;panel.querySelector('output').textContent=slots[i]+' · '+eq[i]};
+ const select=b=>{panel.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));const i=b.dataset.slot;const out=panel.querySelector('output');out.textContent=slots[i]+' · '+eq[i];armoryLocale.apply(out)};
  for(const b of panel.querySelectorAll('button:enabled')){
  const key=b.dataset.slot,v=itemDB[id]?.[key];if(!v)continue;
  const color=['#999','#fff','#1eff00','#459eff','#bd69ff'][v.q]||'#fff';
@@ -250,7 +302,7 @@ function render(card){
  img.src='https://wow.zamimg.com/images/wow/icons/large/'+v.icon+'.jpg';b.append(img);
  function show(){
  hide();owner=b;tip.replaceChildren();
- function line(t,c,tag='div'){const el=document.createElement(tag);el.textContent=t;el.style.color=c;tip.append(el)}
+ function line(t,c,tag='div'){const el=document.createElement(tag);el.textContent=tooltipText(t);el.style.color=c;tip.append(el)}
  line(eq[key],color,'strong');if(v.itemLevel)line('Nivel de objeto '+v.itemLevel,'#ffd100');
  line(slots[key],'#ccc');
  for(const t of (v.tooltip||[]).flatMap(x=>x.split(' | ')))line(t,/^(Equip:|Enchanted:|Use:|Equipar:)/.test(t)?'#1eff00':'white');
@@ -264,7 +316,7 @@ function render(card){
  const first=panel.querySelector('button:enabled');if(first)select(first);
  panel.onclick=e=>{const b=e.target.closest('button:enabled');if(b)select(b)};
  const [radar,lines]=panel.querySelector('.charts').children;
- const attr=[...card.querySelectorAll('dt')].find(d=>d.textContent.startsWith('Atributos'))?.nextElementSibling.textContent||'';
+ const attr=card.dataset.radar;
  const labels=['Fuerza','Agilidad','Aguante','Intelecto','Espíritu'],values=labels.map(l=>Number(attr.split(l+' ')[1]?.split(' ')[0]));
  const point=(i,r)=>[155+Math.sin(i*2*Math.PI/5)*r,128-Math.cos(i*2*Math.PI/5)*r];
  const poly=(v,style)=>'<polygon points="'+v.map((n,i)=>point(i,n*.84).join(',')).join(' ')+'" '+style+'/>';
@@ -281,7 +333,9 @@ function render(card){
  lines.innerHTML+='<div class="trend">'+label+'<span>'+start[k]+' → '+end[k]+'</span><svg viewBox="0 0 290 79" role="img" aria-label="'+pts.map(r=>'Nivel '+r[0]+': '+r[k]).join(', ')+'"><path d="M12 57H278" stroke="#48534d"/><polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" stroke="'+color+'" stroke-width="2" fill="none"/>'+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'"><title>Nv. '+pts[i][0]+' · '+pts[i][k]+'</title></circle>').join('')+'<text x="7" y="74">Nv. '+start[0]+'</text><text text-anchor="end" x="283" y="74">Nv. '+end[0]+'</text></svg></div>';
  }
  lines.innerHTML+='<small>'+(rows.length<2?'Se necesitan dos niveles con mediciones para mostrar la evolución.':'Última captura por nivel disponible. Los beneficios temporales pueden cambiar los valores.')+'</small>';
- card.querySelector('dl').before(panel);
+ card.querySelector('dl').before(panel);armoryLocale.apply(panel);
 }
+cards.forEach(d=>{d.dataset.radar=[...d.querySelectorAll('dt')].find(t=>t.textContent.startsWith('Atributos'))?.nextElementSibling.textContent||''});
+armoryLocale.init();
 document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=>render(d));render(d)});
 })();</script></html>
