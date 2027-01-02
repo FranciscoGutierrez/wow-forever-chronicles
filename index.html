@@ -45,15 +45,27 @@ footer{text-align:center;margin-top:32px}footer a{color:#b5c4bd}h1{font-size:28p
 .slotcol button[aria-pressed=true]{outline:1px solid #ffe3a6}
 .itemtip{position:fixed;z-index:100;pointer-events:none;padding:10px 13px;width:min(286px,94vw);background:#060a1af7;border:2px solid #99958c;border-radius:6px;box-shadow:0 4px 15px #000b;color:white;font:14px/1.4 Arial,sans-serif;text-shadow:1px 1px #000;box-sizing:border-box}
 .itemtip strong{display:block;white-space:normal;font-weight:bold;font-size:16px}
+
+main{padding-top:clamp(24px,4vw,46px)}
+header{margin-bottom:18px}
+#heroes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 4px;margin:0 -4px 24px}
+#heroes button{display:grid;justify-items:center;gap:3px;color:var(--paper,#f4ebd9);padding:5px 0;min-width:0;border-radius:6px}
+#heroes :is(img,i){width:min(8vw,68px);height:auto;aspect-ratio:1;margin-bottom:5px;transition:box-shadow .15s}
+#heroes button:hover :is(img,i),#heroes button[aria-expanded=true] :is(img,i){box-shadow:0 0 0 3px #101917,0 0 0 5px #dbb77e}
+#heroes button[aria-expanded=true]{color:#edca90}
+#heroes b{font:normal 16px Georgia,serif}
+#heroes small{font-size:12px}
+.ready details{border:0}
+.ready summary,.ready details:not([open]){display:none}
+.ready dl{margin-left:0}
+#episode{border-top:1px solid #3a4944;max-width:none;margin-bottom:16px}
+#daily{color:#dfbc80;font:500 12px system-ui;letter-spacing:.16em;text-transform:uppercase;margin:23px 0 16px}
+@media(max-width:690px){#heroes{grid-template-columns:repeat(4,minmax(0,1fr))}#heroes :is(img,i){width:min(15vw,64px)}#heroes b{font-size:15px}}
 </style>
 <main>
-<figure id="episode">
-<img id="illustration" alt="">
-<figcaption id="caption" aria-live="polite"></figcaption>
-<small id="edition"></small>
-<nav aria-label="Historietas"><button id="prev">← Anterior</button><button id="shuffle">Al azar</button><button id="next">Siguiente →</button></nav>
-</figure>
+
 <header><h1>Personajes</h1><small>WoW Forever</small></header>
+<div id="heroes" role="group" aria-label="Seleccionar personaje"></div>
 <details id="celeste" name="roster">
 <summary><i aria-hidden="true" style="background:url('./comics/the-loose-stem/1.webp') 36% 0 / 214% auto no-repeat"></i><span><b>Celeste Dreamshard</b><small>Druida · Balance</small></span><strong>Nv. 19</strong></summary>
 <dl><dt>Origen</dt><dd>Elfa de la noche · Alianza</dd>
@@ -145,25 +157,55 @@ footer{text-align:center;margin-top:32px}footer a{color:#b5c4bd}h1{font-size:28p
 <dl><dt>Origen</dt><dd>Renegada · Horda</dd>
 <dt>Profesiones</dt><dd>Tailoring · Enchanting</dd></dl>
 </details>
+<figure id="episode" aria-labelledby="daily"><h2 id="daily">Daily Pic</h2>
+<img id="illustration" alt="">
+<figcaption id="caption" aria-live="polite"></figcaption>
+<small id="edition"></small>
+<nav aria-label="Historietas"><button id="prev">← Anterior</button><button id="shuffle">Al azar</button><button id="next">Siguiente →</button></nav>
+</figure>
 <footer><a href="archivo.html#chronicles">Archivo de crónicas</a></footer>
 </main>
 <script src="comics.js?v=armory1"></script>
 <script>
+const heroes=document.getElementById('heroes');
+const cards=[...document.querySelectorAll('details[name=roster]')];
+function choose(active){
+ cards.forEach((card,i)=>{
+   card.open=card===active;
+   heroes.children[i].setAttribute('aria-expanded',String(card.open));
+ });
+}
+for(const card of cards){
+ const summary=card.querySelector('summary'), button=document.createElement('button');
+ const name=summary.querySelector('b').textContent, role=summary.querySelector('small').textContent, level=summary.querySelector('strong').textContent;
+ const label=document.createElement('b'),sub=document.createElement('small');
+ label.textContent=name.split(' ')[0];sub.textContent=level;
+ button.append(summary.firstElementChild.cloneNode(true),label,sub);
+ button.title=name+' · '+role;button.setAttribute('aria-label',button.title+' · '+level);
+ button.setAttribute('aria-controls',card.id);
+ card.setAttribute('aria-label',name);
+ button.onclick=()=>{
+   choose(card.open?null:card);
+   history.replaceState(null,'',location.pathname+location.search+(card.open?'#'+card.id:''));
+ };
+ heroes.append(button);
+}
+document.querySelector('main').classList.add('ready');
 function reveal(){
  const key=location.hash.slice(1).split('?')[0];
- const card=document.getElementById(key);
- if(key&&!card&&!key.startsWith('comic-')&&!['characters','latest-comic','market-intelligence'].includes(key)){
+ const card=cards.find(d=>d.id===key);
+ if(key.startsWith('comic-')||key==='latest-comic'||key==='comics'){
+   if(!heroes.firstChild.hasAttribute('aria-expanded'))choose(null);
+   document.getElementById('episode').scrollIntoView();return;
+ }
+ if(key&&!card&&!['characters','market-intelligence'].includes(key)){
    location.replace('archivo.html'+location.hash);return;
  }
- document.querySelectorAll('details').forEach(d=>d.open=d===card);
- if(card)card.scrollIntoView();
+ choose(card);
+ if(card||key==='characters')window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',reveal);
 reveal();
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
- if(d.open)history.replaceState(null,'','#'+d.id);
- else if(location.hash==='#'+d.id)history.replaceState(null,'',location.pathname+location.search);
-}));
 </script><script>(()=>{
 const historyData={"celeste":[[18,954,570,1015],[19,823,570,949]],"rayven":[[15,868,null,null,49],[18,640,null,null,65],[19,661,null,null,67],[25,923,627,null,85]],"rosaline":[[14,302,null,375],[20,701,null,852],[23,669,1151,1164]],"rowan":[[25,1662,null,826]],"scarlet":[],"luna":[[1,51,null,225,24],[8,167,null,436,25],[10,202,255,516,26],[11,217,123,520,26],[13,282,247,636,26],[15,657,280,876,27],[17,422,185,880,27],[18,497,342,1191,32],[19,607,300,1143,27],[20,547,319,1111,28]],"aurora":[[1,62,50,75,23],[8,226,null,228,null],[10,342,330,390,29],[12,374,351,451,27],[13,396,353,483,28],[14,703,361,561,28],[15,860,363,685,29],[17,530,372,711,31],[19,894,415,786,32],[20,530,959,825,31],[23,704,1150,1188,40],[25,680,994,1110,33]],"aveline":[[17,824,901],[25,1569,1759,null,47]]}, gear={"celeste":{"14":"Golemheart Stave · Nv. 18"},"rowan":{"14":"Gleaming Claymore of the Tiger","16":"Short Ash Bow"},"rosaline":{"14":"Cavalier Two-hander of the Gorilla · Nv. 23"},"luna":{"1":"Ephemeral Choker · Nv. 20","3":"Buccaneer's Cape of Arcane Wrath · Nv. 20","4":"Robes of the Disgraced Thane · Nv. 20","5":"Windsong Bangles · Nv. 20","6":"Buccaneer's Gloves of the Sorcerer · Nv. 20","7":"Novice Arcanist's Sash · Nv. 20","8":"Leggings of the People's Militia · Nv. 20","9":"Empyrean Shoes · Nv. 20","10":"Ancient Heirloom · Nv. 20","14":"Emberstone Staff · Nv. 20","16":"Greater Magic Wand · Nv. 20"},"aurora":{"0":"Taurajo Headband","2":"Slime-encrusted Pads","3":"Robust Cloak of Nature's Wrath","4":"Rotmender's Garb","5":"Inscribed Leather Bracers","6":"Rigid Gloves of Nature's Wrath","7":"Wrangler's Belt of Nature's Wrath","8":"Rigid Leggings of Nature's Wrath","9":"Wrangler's Boots of Nature's Wrath","10":"Zircon Band of the Bear","11":"Loop of Sacrifice","14":"Scepter of the Abandoned","15":"Mirror of Rath'mael","16":"Totem of Charged Flames"},"aveline":{"1":"Ephemeral Choker","2":"Rough Bronze Shoulders","3":"Lambent Scale Cloak","4":"Golemguard Chest","5":"Cryptwalker Bracers","6":"Ogre Grips","7":"Raider's Belt of the Owl","8":"Chausses of Westfall","9":"Alacritous Treads","10":"Ring of Iron Will","11":"Seal of Wrynn","14":"Smite's Reaver","15":"Repurposed Rack","16":"Dwarven Fishing Pole"}};
 const icons=['M3 17V9Q12 -3 21 9V17L15 20V13L19 10H5L9 13V20Z','M2 3Q12 24 22 3M12 12L16 16L12 21L8 16Z','M2 14L4 6L12 3L20 6L22 14L16 17L12 11L8 17ZM4 10L12 6L20 10','M8 3H16L21 21L12 18L3 21Z','M3 6L9 3Q12 10 15 3L21 6L17 12V21H7V12ZM7 15H17','M6 4H18L16 20H8ZM7 8H17M8 16H16','M6 21L2 10L6 12V4H17V14L14 21Z','M2 8H22V16H2ZM9 7H15V17H9Z','M5 3H19L21 21H14L12 10L10 21H3Z','M6 3H16V14L21 17V21H5ZM5 8H17','M12 8A6 6 0 1 0 12.1 8M8 5L12 2L16 5L12 9Z',10,1,1,'M3 21L10 14M5 11L13 19M8 12L17 3H21V7L12 16','M3 5L12 2L21 5Q21 16 12 22Q3 16 3 5ZM12 3V20','M3 3Q22 2 21 21ZM4 20L18 6M13 6H18V11'];
