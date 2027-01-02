@@ -19,6 +19,26 @@ strong{font-size:15px;font-weight:500;white-space:nowrap}dl{margin:0 0 28px 76px
 figcaption{margin:16px auto 8px;max-width:46ch;font:19px/1.45 Georgia,serif;text-wrap:balance}
 nav{display:flex;justify-content:center;gap:12px}button,footer a{color:#edca90;background:none;border:0;font:14px system-ui;cursor:pointer;padding:12px 5px}button:disabled{opacity:.42;cursor:default}
 footer{text-align:center;margin-top:32px}footer a{color:#b5c4bd}h1{font-size:28px}
+ 
+.sheet{--gold:#e6be7c;background:#111919;border:1px solid #65563d;margin:0 0 24px;border-radius:6px;overflow:hidden}
+.doll{display:grid;grid-template-columns:40px 1fr 40px;gap:9px;padding:14px;background:radial-gradient(ellipse,#425744,#131818 73%)}
+.slotcol{display:grid;gap:5px;align-content:center}
+.slotcol button{padding:4px;border:1px solid #615844;background:#171d1c;border-radius:4px;color:#99876b;height:39px}
+.slotcol button:disabled{opacity:.45}
+.slotcol button:enabled{background:linear-gradient(#304837,#142b23);border-color:#80ae7a;color:#b8e6ac}
+.slotcol button[aria-pressed=true]{box-shadow:0 0 9px #ffcb65;border-color:#ffe3a6;color:#ffe3a6}
+.slotcol svg{width:26px;height:26px}
+.portrait{display:grid;place-items:end center;background:linear-gradient(transparent 54%,#101614 100%),var(--art) center 24%/cover;border-radius:4px;text-align:center;padding:18px 5px;color:#f4d398;font:24px Georgia}
+.portrait small{margin-top:5px;color:white;font:14px system-ui}
+.sheet output{display:block;text-align:center;padding:9px;color:#c0e6af;font-size:14px;border-block:1px solid #464637}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:16px;align-items:center}
+.charts svg{display:block;width:100%;max-width:330px;margin:auto;overflow:visible}
+.sheet h3{font:20px Georgia;color:var(--gold);margin:0 0 8px}
+.charts text{fill:#e5e6d8;font:13px system-ui}
+.charts small{font-size:12px}
+.trend{margin:10px 0;font-size:14px}
+.trend span{float:right;color:var(--gold)}
+@media(max-width:610px){.charts{grid-template-columns:1fr}.doll{padding:6px;gap:5px;grid-template-columns:35px 1fr 35px}.portrait{font-size:19px}}
 </style>
 <main>
 <figure id="episode">
@@ -138,4 +158,41 @@ document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>
  if(d.open)history.replaceState(null,'','#'+d.id);
  else if(location.hash==='#'+d.id)history.replaceState(null,'',location.pathname+location.search);
 }));
-</script></html>
+</script><script>(()=>{
+const historyData={"celeste":[[18,954,570,1015],[19,823,570,949]],"rayven":[[15,868,null,null,49],[18,640,null,null,65],[19,661,null,null,67],[25,923,627,null,85]],"rosaline":[[14,302,null,375],[20,701,null,852],[23,669,1151,1164]],"rowan":[[25,1662,null,826]],"scarlet":[],"luna":[[1,51,null,225,24],[8,167,null,436,25],[10,202,255,516,26],[11,217,123,520,26],[13,282,247,636,26],[15,657,280,876,27],[17,422,185,880,27],[18,497,342,1191,32],[19,607,300,1143,27],[20,547,319,1111,28]],"aurora":[[1,62,50,75,23],[8,226,null,228,null],[10,342,330,390,29],[12,374,351,451,27],[13,396,353,483,28],[14,703,361,561,28],[15,860,363,685,29],[17,530,372,711,31],[19,894,415,786,32],[20,530,959,825,31],[23,704,1150,1188,40],[25,680,994,1110,33]],"aveline":[[17,824,901],[25,1569,1759,null,47]]}, gear={"celeste":{"14":"Golemheart Stave · Nv. 18"},"rowan":{"14":"Gleaming Claymore of the Tiger","16":"Short Ash Bow"},"rosaline":{"14":"Cavalier Two-hander of the Gorilla · Nv. 23"},"luna":{"1":"Ephemeral Choker · Nv. 20","3":"Buccaneer's Cape of Arcane Wrath · Nv. 20","4":"Robes of the Disgraced Thane · Nv. 20","5":"Windsong Bangles · Nv. 20","6":"Buccaneer's Gloves of the Sorcerer · Nv. 20","7":"Novice Arcanist's Sash · Nv. 20","8":"Leggings of the People's Militia · Nv. 20","9":"Empyrean Shoes · Nv. 20","10":"Ancient Heirloom · Nv. 20","14":"Emberstone Staff · Nv. 20","16":"Greater Magic Wand · Nv. 20"},"aurora":{"0":"Taurajo Headband","2":"Slime-encrusted Pads","3":"Robust Cloak of Nature's Wrath","4":"Rotmender's Garb","5":"Inscribed Leather Bracers","6":"Rigid Gloves of Nature's Wrath","7":"Wrangler's Belt of Nature's Wrath","8":"Rigid Leggings of Nature's Wrath","9":"Wrangler's Boots of Nature's Wrath","10":"Zircon Band of the Bear","11":"Loop of Sacrifice","14":"Scepter of the Abandoned","15":"Mirror of Rath'mael","16":"Totem of Charged Flames"},"aveline":{"1":"Ephemeral Choker","2":"Rough Bronze Shoulders","3":"Lambent Scale Cloak","4":"Golemguard Chest","5":"Cryptwalker Bracers","6":"Ogre Grips","7":"Raider's Belt of the Owl","8":"Chausses of Westfall","9":"Alacritous Treads","10":"Ring of Iron Will","11":"Seal of Wrynn","14":"Smite's Reaver","15":"Repurposed Rack","16":"Dwarven Fishing Pole"}};
+const icons=['M3 17V9Q12 -3 21 9V17L15 20V13L19 10H5L9 13V20Z','M2 3Q12 24 22 3M12 12L16 16L12 21L8 16Z','M2 14L4 6L12 3L20 6L22 14L16 17L12 11L8 17ZM4 10L12 6L20 10','M8 3H16L21 21L12 18L3 21Z','M3 6L9 3Q12 10 15 3L21 6L17 12V21H7V12ZM7 15H17','M6 4H18L16 20H8ZM7 8H17M8 16H16','M6 21L2 10L6 12V4H17V14L14 21Z','M2 8H22V16H2ZM9 7H15V17H9Z','M5 3H19L21 21H14L12 10L10 21H3Z','M6 3H16V14L21 17V21H5ZM5 8H17','M12 8A6 6 0 1 0 12.1 8M8 5L12 2L16 5L12 9Z',10,1,1,'M3 21L10 14M5 11L13 19M8 12L17 3H21V7L12 16','M3 5L12 2L21 5Q21 16 12 22Q3 16 3 5ZM12 3V20','M3 3Q22 2 21 21ZM4 20L18 6M13 6H18V11'];
+const slots='Cabeza|Cuello|Hombros|Espalda|Pecho|Muñecas|Manos|Cintura|Piernas|Pies|Anillo 1|Anillo 2|Abalorio 1|Abalorio 2|Mano principal|Mano secundaria|A distancia'.split('|');
+function render(card){
+ if(!card.open||card.querySelector('.sheet'))return;
+ const id=card.id, eq=gear[id]||{}, rows=historyData[id], summary=card.querySelector('summary');
+ const src=id==='celeste'?'comics/the-loose-stem/1.webp':summary.querySelector('img')?.getAttribute('src');
+ const panel=document.createElement('section');panel.className='sheet';
+ const slot=i=>'<button data-slot="'+i+'" aria-label="'+slots[i]+'" title="'+slots[i]+'" '+(eq[i]?'':'disabled')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="'+(typeof icons[i]==='number'?icons[icons[i]]:icons[i])+'"/></svg></button>';
+ const col=list=>'<div class="slotcol">'+list.map(slot).join('')+'</div>';
+ panel.innerHTML='<div class="doll">'+col([0,1,2,3,4,5,6,14])+'<div class="portrait"><div>'+summary.querySelector('b').textContent+'<small>'+summary.querySelector('strong').textContent+' · '+summary.querySelector('small').textContent+'</small></div></div>'+col([7,8,9,10,11,12,13,15,16])+'</div><output aria-live="polite">Sin equipo registrado</output><div class="charts"><div><h3>Atributos'+(id==='rosaline'?' · Nv. 23':'')+'</h3></div><div><h3>Evolución</h3></div></div>';
+ panel.style.setProperty('--art',src?'url("'+src+'")':'radial-gradient(circle,#65404a,#20151c)');
+ const select=b=>{panel.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));const i=b.dataset.slot;panel.querySelector('output').textContent=slots[i]+' · '+eq[i]};
+ const first=panel.querySelector('button:enabled');if(first)select(first);
+ panel.onclick=e=>{const b=e.target.closest('button:enabled');if(b)select(b)};
+ const [radar,lines]=panel.querySelector('.charts').children;
+ const attr=[...card.querySelectorAll('dt')].find(d=>d.textContent.startsWith('Atributos'))?.nextElementSibling.textContent||'';
+ const labels=['Fuerza','Agilidad','Aguante','Intelecto','Espíritu'],values=labels.map(l=>Number(attr.split(l+' ')[1]?.split(' ')[0]));
+ const point=(i,r)=>[155+Math.sin(i*2*Math.PI/5)*r,128-Math.cos(i*2*Math.PI/5)*r];
+ const poly=(v,style)=>'<polygon points="'+v.map((n,i)=>point(i,n*.84).join(',')).join(' ')+'" '+style+'/>';
+ let chart=[25,50,75,100].map(n=>poly(labels.map(()=>n),'stroke="#44554e" fill="none"')).join('');
+ if(values.every(Number.isFinite))chart+=poly(values,'stroke="#e6be7c" fill="#be994655" stroke-width="2"');
+ labels.forEach((l,i)=>{const [x,y]=point(i,110),[a,b]=point(i,84);
+ chart+='<path d="M155 128L'+a+' '+b+'" stroke="#647266"/><text text-anchor="middle" x="'+x+'" y="'+y+'">'+l+'<tspan x="'+x+'" dy="16">'+(values[i]||'—')+'</tspan></text>';
+ if(values[i]){const [u,v]=point(i,values[i]*.84);chart+='<circle cx="'+u+'" cy="'+v+'" r="4" fill="#efc47b"/>'}});
+ radar.innerHTML+=attr?'<svg viewBox="0 0 310 240" aria-label="'+attr+'" role="img">'+chart+'</svg><small>Escala de 0 a 100 · — sin registro</small>':'<small>Sin atributos registrados.</small>';
+ for(const [k,label,color] of [[1,'Vida','#99cf93'],[3,'Maná','#84bfee'],[2,'Armadura','#e4bb7c'],[4,'Agilidad','#ccb1eb']]){
+ const pts=rows.filter(r=>Number.isFinite(r[k]));if(pts.length<2)continue;
+ const start=pts[0],end=pts.at(-1),max=Math.max(...pts.map(r=>r[k]));
+ const coords=pts.map(r=>[12+266*(r[0]-start[0])/(end[0]-start[0]),57-48*r[k]/max]);
+ lines.innerHTML+='<div class="trend">'+label+'<span>'+start[k]+' → '+end[k]+'</span><svg viewBox="0 0 290 79" role="img" aria-label="'+pts.map(r=>'Nivel '+r[0]+': '+r[k]).join(', ')+'"><path d="M12 57H278" stroke="#48534d"/><polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" stroke="'+color+'" stroke-width="2" fill="none"/>'+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'"><title>Nv. '+pts[i][0]+' · '+pts[i][k]+'</title></circle>').join('')+'<text x="7" y="74">Nv. '+start[0]+'</text><text text-anchor="end" x="283" y="74">Nv. '+end[0]+'</text></svg></div>';
+ }
+ lines.innerHTML+='<small>'+(rows.length<2?'Se necesitan dos niveles con mediciones para mostrar la evolución.':'Última captura por nivel disponible. Los beneficios temporales pueden cambiar los valores.')+'</small>';
+ card.querySelector('dl').before(panel);
+}
+document.querySelectorAll('details').forEach(d=>{d.addEventListener('toggle',()=>render(d));render(d)});
+})();</script></html>
