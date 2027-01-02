@@ -1,5 +1,5 @@
 {
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "rawFiles": [
     {
       "path": "imports/characters/aveline/2026-12-15T233400-0600.txt",
@@ -248,7 +248,7 @@
     "celeste": {
       "profile": "index.html#celeste",
       "role": "Mother of Luna and Aurora",
-      "level": 18,
+      "level": 20,
       "professionPlan": {
         "decidedOn": "2026-12-22",
         "throughLevel": 25,
@@ -259,28 +259,31 @@
         "atLevel25": "Reconsider Alchemy",
         "status": "professions confirmed; Alchemy decision pending"
       },
-      "reportedDate": "2026-12-28",
+      "reportedDate": "2027-01-01",
       "lastDocumentedLocation": {
-        "level": 18,
-        "zone": "Westfall",
-        "subzone": "The Molsen Farm"
+        "level": 20,
+        "zone": "Elwynn Forest"
       },
       "professions": {
         "Herbalism": "81/150",
-        "Skinning": "75/150"
+        "Skinning": "85/150"
       },
       "reportedSnapshot": {
-        "capturedAt": "2026-12-28T00:52:00-06:00",
+        "capturedAt": "2027-01-01T22:58:00-06:00",
         "mainHand": "Golemheart Stave",
         "talents": {
           "Starlight Wrath": "5/5",
           "Moonglow": "3/3",
-          "Nature’s Majesty": "2/2"
+          "Nature’s Majesty": "2/2",
+          "Nature’s Reach": "2/2",
+          "Moon and Stars": "1/2"
         },
-        "unspentTalentPoints": 1,
-        "fishing": "78/150"
+        "health": 1073,
+        "mana": 1019,
+        "armor": 654,
+        "goldCopper": 28017
       },
-      "source": "Dated player sheet excerpts; see data/journeys.json for earlier milestones."
+      "source": "Published Armory and available player character-sheet excerpts from 1 January."
     },
     "scarlet": {
       "profile": "index.html#scarlet",
@@ -318,6 +321,7 @@
     "29 Dec: checked indexed imports, published chronicles, saved files and available player-conversation excerpts. The Celeste level-17 and level-18 exports were identified as v1.4.0; their full literal bodies were not returned. No later gameplay confirmed. This edition draws on the Witherstorm siblings’ profiles and recorded Hillsbrad locations; the portrait sitting is fiction.",
     "30 Dec: checked raw imports, published profiles and archives, saved files and player-conversation excerpts. Recovered Rowan’s November account of stabling Garfield in Kharanos and taming Ghostfang in Dun Morogh. No later WoW progression or new full exporter text was returned. The snow, bucket, poses and animal designs in this edition are illustrative.",
     "31 Dec: consulted archived Luna sheets, latest profiles, published editions, saved-file search and available player-conversation excerpts. No new complete exporter text or Forever progression was recovered. Source for today’s fiction: Luna’s 13 Dec 11:33 Darnassus sheet. The ring inscription is documented; the initials are not identified.",
-    "1 Jan: consulted existing character and inventory imports, published profiles, archives, saved files and recoverable player conversations. No additional complete Forever exporter text or new gameplay milestone was recovered. The two 18 Dec 23:29 Aurora records establish the location and inventory; the New Year edition’s campfire scene is fiction."
+    "1 Jan: consulted existing character and inventory imports, published profiles, archives, saved files and recoverable player conversations. No additional complete Forever exporter text or new gameplay milestone was recovered. The two 18 Dec 23:29 Aurora records establish the location and inventory; the New Year edition’s campfire scene is fiction.",
+    "2 Jan: reconciled the public Armory, the chronicle archive, indexed imports, saved-file search and available character-conversation excerpts. The 1 Jan 19:12 Lake Everstill and 22:58 Elwynn sheets were referenced without their full verbatim bodies. Learning Starfire and asking about Clearcasting are documented; the letter is fiction."
   ]
 }

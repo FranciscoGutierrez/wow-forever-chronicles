@@ -317,6 +317,29 @@ const comicStrips = [
         "Aurora sostiene la botella a contraluz y una mancha color ciruela cae sobre la taza del trol."
       ]
     ]
+  },
+  {
+    "id": "comic-leave-room-for-the-answer",
+    "folder": "leave-room-for-the-answer",
+    "character": "Celeste Dreamshard",
+    "title": [
+      "Room for an Answer",
+      "Sitio para la respuesta"
+    ],
+    "published": "2027-01-02",
+    "cover": 1,
+    "width": 900,
+    "height": 1600,
+    "synopsis": [
+      "Celeste folds a sketch into the letter she is writing to Luna in Elwynn.",
+      "Celeste guarda un dibujo dentro de la carta que le escribe a Luna en Elwynn."
+    ],
+    "panels": [
+      [
+        "Celeste tucks her small drawing into a half-folded letter beside a camp lantern.",
+        "Celeste mete el dibujo en la carta a medio doblar junto al farol del campamento."
+      ]
+    ]
   }
 ];
 

@@ -64,7 +64,8 @@ header{margin-bottom:18px}
 #episode{border-top:1px solid #3a4944;max-width:none;margin-bottom:16px}
 #daily{color:#dfbc80;font:500 12px system-ui;letter-spacing:.16em;text-transform:uppercase;margin:23px 0 16px}
 @media(max-width:690px){#heroes{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 5px}.house{grid-column:span 2}.house:first-child{grid-column:span 3}.house:last-child{grid-area:1/4/2/5}#heroes :is(img,i){width:min(15vw,64px)}#heroes b{font-size:15px}}
-#languages{display:flex;gap:2px;margin-left:auto}#languages button{padding:10px 8px;color:#afbeb8;font-size:13px}#languages button[aria-pressed=true]{color:#efca88;box-shadow:inset 0 -2px #e1bd82}header{align-items:center;gap:12px}@media(max-width:455px){header small{display:none}}#luna .portrait{background-position:center,37% 8%}</style>
+#languages{display:flex;gap:2px;margin-left:auto}#languages button{padding:10px 8px;color:#afbeb8;font-size:13px}#languages button[aria-pressed=true]{color:#efca88;box-shadow:inset 0 -2px #e1bd82}header{align-items:center;gap:12px}@media(max-width:455px){header small{display:none}}#luna .portrait{background-position:center,37% 8%}#chronicle-preview{max-width:580px;margin:auto}#chronicle-preview a{display:flex;align-items:center;gap:1rem;color:inherit;text-decoration:none}#chronicle-preview img{width:100px;height:70px;border:0;border-radius:3px;object-fit:cover}html[lang=en] #chronicle-preview [lang=es],html[lang=es] #chronicle-preview [lang=en]{display:none}
+</style>
 <main>
 
 <header><h1>Personajes</h1><small>WoW Forever</small><div id="languages" role="group" aria-label="Idioma / Language"><button lang="en" aria-label="English">EN</button><button lang="es" aria-label="Español">ES</button></div></header>
@@ -191,6 +192,7 @@ header{margin-bottom:18px}
 <small id="edition"></small>
 <nav aria-label="Historietas"><button id="prev">← Anterior</button><button id="shuffle">Al azar</button><button id="next">Siguiente →</button></nav>
 </figure>
+<article id="chronicle-preview"><a href="archivo.html#a-question-for-my-daughter"><img src="./chronicles/a-question-for-my-daughter/1.webp" alt="" width="1200" height="800" loading="lazy"><div><small><span lang="en">Chronicle · 2 Jan</span><span lang="es">Crónica · 2 ene</span></small><b><span lang="en">A Question for My Daughter</span><span lang="es">Una pregunta para mi hija</span></b></div></a></article>
 <footer><a href="archivo.html#chronicles">Archivo de crónicas</a></footer>
 </main>
 <script>(()=>{
@@ -202,13 +204,13 @@ const words={
 'Cabeza':'Head','Cuello':'Neck','Hombros':'Shoulders','Espalda':'Back','Pecho':'Chest','Muñecas':'Wrists','Manos':'Hands','Cintura':'Waist','Piernas':'Legs','Pies':'Feet','Anillo':'Ring','Abalorio':'Trinket','Mano principal':'Main hand','Mano secundaria':'Off hand','A distancia':'Ranged','Aguante e intelecto':'Stamina and intellect','Intelecto y espíritu':'Intellect and spirit','daño y sanación con hechizos':'spell damage and healing','daño':'damage','Velocidad':'Speed'};
 const keys=Object.keys(words).sort((a,b)=>b.length-a.length);
 const pattern=new RegExp(keys.map(k=>k.replaceAll('.','\\.')).join('|'),'g');
-let lang='es';try{if(localStorage.getItem('chronicles-language')==='en')lang='en'}catch{}
+let lang='en';try{if(localStorage.getItem('chronicles-language')==='es')lang='es'}catch{}
 const tr=t=>lang==='en'?t.replace(pattern,k=>words[k]):t;
 const originals=new WeakMap();
 function apply(root){
  const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=tree.nextNode()){
-   if(n.parentElement.closest('summary,#daily,#caption,#edition,#languages,script,style'))continue;
+   if(n.parentElement.closest('summary,#daily,#caption,#edition,#languages,#chronicle-preview,script,style'))continue;
    if(!originals.has(n))originals.set(n,n.data);
    n.data=tr(originals.get(n));
  }
@@ -232,7 +234,7 @@ function change(next){
 }
 document.querySelectorAll('#languages button').forEach(b=>b.onclick=()=>change(b.lang));
 window.armoryLocale={tr,apply,init:()=>change(lang)};
-})();</script><script src="comics.js?v=bilingual2"></script>
+})();</script><script src="comics.js?v=20270102"></script>
 <script>
 const heroes=document.getElementById('heroes');
 const cards=[...document.querySelectorAll('details[name=roster]')];

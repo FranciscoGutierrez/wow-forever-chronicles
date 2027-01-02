@@ -1050,5 +1050,55 @@
       "#the-long-way-back-to-ghostfang"
     ],
     "source": "Player conversation, 22 November 2026, including confirmation of the tame."
+  },
+  {
+    "id": "celeste-level19",
+    "locationId": null,
+    "characters": [
+      "celeste"
+    ],
+    "date": "2027-01-01",
+    "level": 19,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 19 in Lake Everstill",
+      "es": "Nivel 19 en el lago Sempiterno"
+    },
+    "summary": {
+      "en": "19:12 · Redridge Mountains. Nature’s Reach 1/2.",
+      "es": "19:12 · Montañas Crestagrana. Nature’s Reach 1/2."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#a-question-for-my-daughter"
+    ],
+    "source": "1 Jan player character-sheet excerpt."
+  },
+  {
+    "id": "celeste-level20",
+    "locationId": "elwynn",
+    "characters": [
+      "celeste"
+    ],
+    "date": "2027-01-01",
+    "level": 20,
+    "category": "milestone",
+    "origin": "gameplay",
+    "status": "published",
+    "title": {
+      "en": "Level 20 in Elwynn Forest",
+      "es": "Nivel 20 en el bosque de Elwynn"
+    },
+    "summary": {
+      "en": "22:58 · Balance 13/0/0. Starfire learned.",
+      "es": "22:58 · Balance 13/0/0. Aprendió Starfire."
+    },
+    "relatedContent": [
+      "#celeste",
+      "#a-question-for-my-daughter"
+    ],
+    "source": "1 Jan player character-sheet excerpt."
   }
 ]
