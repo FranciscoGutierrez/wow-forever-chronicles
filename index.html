@@ -14,8 +14,20 @@ summary:hover b,summary:focus-visible b,details[open] b,strong,i{color:#edca90}
 img,i{display:grid;place-items:center;width:60px;height:60px;object-fit:cover;border-radius:50%;background:#293f39;border:1px solid #586456}
 strong{font-size:15px;font-weight:500;white-space:nowrap}dl{margin:0 0 28px 76px;display:grid;grid-template-columns:128px 1fr;gap:9px 12px;font-size:15px}dt{color:#acc0b6}dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:570px){summary{gap:9px}img,i{width:42px;height:42px;font-size:16px}b{font-size:18px}small,strong{font-size:13px}dl{margin-left:0;grid-template-columns:1fr;gap:2px}dt{margin-top:9px;font-size:13px}header{gap:8px}}
+#episode{margin:0 auto 42px;text-align:center;max-width:580px}
+#illustration{width:100%;height:clamp(300px,53svh,530px);object-fit:contain;border:0;border-radius:0;background:none;display:block}
+figcaption{margin:16px auto 8px;max-width:46ch;font:19px/1.45 Georgia,serif;text-wrap:balance}
+nav{display:flex;justify-content:center;gap:12px}button,footer a{color:#edca90;background:none;border:0;font:14px system-ui;cursor:pointer;padding:12px 5px}button:disabled{opacity:.42;cursor:default}
+footer{text-align:center;margin-top:32px}footer a{color:#b5c4bd}h1{font-size:28px}
 </style>
-<main><header><h1>Personajes</h1><small>WoW Forever</small></header>
+<main>
+<figure id="episode">
+<img id="illustration" alt="">
+<figcaption id="caption" aria-live="polite"></figcaption>
+<small id="edition"></small>
+<nav aria-label="Historietas"><button id="prev">← Anterior</button><button id="shuffle">Al azar</button><button id="next">Siguiente →</button></nav>
+</figure>
+<header><h1>Personajes</h1><small>WoW Forever</small></header>
 <details id="celeste" name="roster">
 <summary><i aria-hidden="true">CD</i><span><b>Celeste Dreamshard</b><small>Druida · Balance</small></span><strong>Nv. 19</strong></summary>
 <dl><dt>Origen</dt><dd>Elfa de la noche · Alianza</dd>
@@ -107,10 +119,16 @@ strong{font-size:15px;font-weight:500;white-space:nowrap}dl{margin:0 0 28px 76px
 <dl><dt>Origen</dt><dd>Renegada · Horda</dd>
 <dt>Profesiones</dt><dd>Tailoring · Enchanting</dd></dl>
 </details>
+<footer><a href="archivo.html#chronicles">Archivo de crónicas</a></footer>
 </main>
+<script src="comics.js?v=armory1"></script>
 <script>
 function reveal(){
- const card=document.getElementById(location.hash.slice(1));
+ const key=location.hash.slice(1).split('?')[0];
+ const card=document.getElementById(key);
+ if(key&&!card&&!key.startsWith('comic-')&&!['characters','latest-comic','market-intelligence'].includes(key)){
+   location.replace('archivo.html'+location.hash);return;
+ }
  document.querySelectorAll('details').forEach(d=>d.open=d===card);
  if(card)card.scrollIntoView();
 }
