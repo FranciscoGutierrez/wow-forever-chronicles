@@ -321,6 +321,44 @@ const comicStrips = [
 ];
 
 (() => {
+  if(document.getElementById('episode')){
+    const image=document.getElementById('illustration');
+    const captions={
+      'comic-blue-feather':'Rowan guarda en su carcaj la pluma azul que dejó un arrendajo.',
+      'comic-2026-12-06':'Aveline les presta a dos soldados el único techo seco del campamento, su escudo.',
+      'comic-98-chests':'Rayven solo quería envenenar sus dagas y ya va por el cofre número 98.',
+      'comic-six-customers':'Aurora improvisa una reparación para un charco que pierde agua en Los Baldíos.',
+      'comic-the-taurajo-headband':'Aurora se acomoda la banda en Camp Taurajo mientras Sorrow Wing espera.',
+      'comic-the-ring-on-the-awl':'Luna extiende la mano para recoger el anillo que resbala por la lezna de la talabartera.',
+      'comic-two-cups-of-water':'Aurora le pone vino a la taza del trol sin destapar la botella, tan solo acercándola al fuego.'
+    };
+    const last=comicStrips.length-1;
+    let pos=last;
+    function show(n){
+      pos=n;
+      const strip=comicStrips[n];
+      image.alt=strip.panels[strip.cover-1]?.[1]||strip.title[1];
+      image.src='comics/'+strip.folder+'/'+strip.cover+'.webp';
+      document.getElementById('caption').textContent=captions[strip.id]||strip.synopsis[1].split(/(?<=\.)\s/)[0];
+      document.getElementById('prev').disabled=n===0;
+      document.getElementById('next').disabled=n===last;
+      document.getElementById('edition').textContent=new Date(strip.published+'T12:00:00').toLocaleDateString('es-MX',{dateStyle:'medium'});
+    }
+    function readHash(){
+      const i=comicStrips.findIndex(s=>s.id===location.hash.slice(1).split('?')[0]);
+      if(i>=0||!location.hash)show(i<0?last:i);
+    }
+    document.querySelector('#episode nav').onclick=e=>{
+      const id=e.target.id;
+      if(!['prev','shuffle','next'].includes(id))return;
+      const n=id==='shuffle'?(pos+1+Math.floor(Math.random()*last))%comicStrips.length:pos+(id==='prev'?-1:1);
+      location.hash=comicStrips[n].id;
+    };
+    show(last);
+    readHash();
+    window.addEventListener('hashchange',readHash);
+    return;
+  }
   const main = document.querySelector('main');
   const gallery = document.querySelector('#comics');
   const localized = ([en, es]) => `<span lang="en">${en}</span><span lang="es">${es}</span>`;
