@@ -337,12 +337,22 @@ const comicStrips = [
     function show(n){
       pos=n;
       const strip=comicStrips[n];
-      image.alt=strip.panels[strip.cover-1]?.[1]||strip.title[1];
+      const en=document.documentElement.lang==='en', i=en?0:1;
+      const english={
+       'comic-blue-feather':'Rowan tucks a blue jay’s feather into his quiver.',
+       'comic-2026-12-06':'Aveline lends two soldiers the only dry roof in camp, her shield.',
+       'comic-98-chests':'Rayven only wanted to poison his daggers, and he’s already on chest number 98.',
+       'comic-six-customers':'Aurora improvises a fix for a leaking puddle in the Barrens.',
+       'comic-the-taurajo-headband':'Aurora adjusts her headband at Camp Taurajo while Sorrow Wing waits.',
+       'comic-the-ring-on-the-awl':'Luna holds out her hand as the ring slips off the leatherworker’s awl.',
+       'comic-two-cups-of-water':'Aurora pours wine into the troll’s cup without uncorking the bottle, just by holding it near the fire.'
+      };
+      image.alt=strip.panels[strip.cover-1]?.[i]||strip.title[i];
       image.src='comics/'+strip.folder+'/'+strip.cover+'.webp';
-      document.getElementById('caption').textContent=captions[strip.id]||strip.synopsis[1].split(/(?<=\.)\s/)[0];
+      document.getElementById('caption').textContent=(en?english:captions)[strip.id]||strip.synopsis[i].split(/(?<=\.)\s/)[0];
       document.getElementById('prev').disabled=n===0;
       document.getElementById('next').disabled=n===last;
-      document.getElementById('edition').textContent=new Date(strip.published+'T12:00:00').toLocaleDateString('es-MX',{dateStyle:'medium'});
+      document.getElementById('edition').textContent=new Date(strip.published+'T12:00:00').toLocaleDateString(en?'en-US':'es-MX',{dateStyle:'medium'});
     }
     function readHash(){
       const i=comicStrips.findIndex(s=>s.id===location.hash.slice(1).split('?')[0]);
@@ -354,6 +364,7 @@ const comicStrips = [
       const n=id==='shuffle'?(pos+1+Math.floor(Math.random()*last))%comicStrips.length:pos+(id==='prev'?-1:1);
       location.hash=comicStrips[n].id;
     };
+    window.addEventListener('armorylanguage',()=>show(pos));
     show(last);
     readHash();
     window.addEventListener('hashchange',readHash);
